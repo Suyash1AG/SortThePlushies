@@ -98,6 +98,10 @@ public class PlayerInteraction : MonoBehaviour
                     }
                 }
             }
+            else if(hit.collider.TryGetComponent<IInteractable>(out IInteractable interactable))
+            {
+                interactable.Interact();
+            }
         }
     }
 

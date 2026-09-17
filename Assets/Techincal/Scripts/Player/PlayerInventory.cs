@@ -92,6 +92,8 @@ public class PlayerInventory : MonoBehaviour
         newItem.transform.localPosition = hiddenBottomPoint.localPosition;
         newItem.gameObject.SetActive(true);
 
+        GameManager.Instance.UnregisterGroundItem(newItem);
+
         AnimateToPoint(newItem.gameObject, activeHandPoint);
         OnInventoryChanged?.Invoke();
     }
@@ -118,12 +120,14 @@ public class PlayerInventory : MonoBehaviour
         {
             rb.AddForce(cameraTransform.forward * throwForce, ForceMode.Impulse);
 
-            // Now that it has velocity, tell the manager to watch it
+            // Now that it has velocity, tell the sleep manager to watch it
             if (SleepManager.Instance != null)
             {
                 SleepManager.Instance.MonitorSingleItem(rb);
             }
         }
+
+        GameManager.Instance.RegisterGroundItem(itemToThrow);
 
         // 5. Readjust the active index and show the next item (if any)
         if (heldItems.Count > 0)
@@ -174,6 +178,8 @@ public class PlayerInventory : MonoBehaviour
 
         return itemToExtract;
     }
+
+    public void RefreshUI() => OnInventoryChanged?.Invoke();
 
     public bool CanAddItem() => heldItems.Count < maxCapacity;
 
