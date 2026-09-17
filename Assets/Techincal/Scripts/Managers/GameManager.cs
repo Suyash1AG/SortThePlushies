@@ -5,10 +5,14 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [Header("Economy")]
-    public int currentCurrency = 0;
+    [Header("Economy & Stats")]
+    public float currentCurrency = 0f;
+    public int totalItems = 0;
+    public int placedItems = 0;
+    public int totalRows = 0;
+    public int filledRows = 0;
 
-    public event Action<int> OnCurrencyChanged;
+    public event Action OnStatsChanged;
 
     private void Awake()
     {
@@ -16,18 +20,19 @@ public class GameManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void AddCurrency(int amount)
+    private void Start()
     {
-        currentCurrency += amount;
-        OnCurrencyChanged?.Invoke(currentCurrency);
-        Debug.Log($"Currency Added! Total: {currentCurrency}");
+        // Auto-count everything in the scene on startup
+        totalItems = FindObjectsByType<InteractableItem>().Length;
+        totalRows = FindObjectsByType<ShelfRow>().Length;
+        NotifyUI();
     }
 
-    public void RemoveCurrency(int amount)
-    {
-        currentCurrency -= amount;
-        if (currentCurrency < 0) currentCurrency = 0;
-        OnCurrencyChanged?.Invoke(currentCurrency);
-        Debug.Log($"Currency Removed! Total: {currentCurrency}");
-    }
+    public void AddCurrency(float amount) { currentCurrency += amount; NotifyUI(); }
+    public void RemoveCurrency(float amount) { currentCurrency -= amount; NotifyUI(); }
+
+    public void UpdatePlacedItems(int amount) { placedItems += amount; NotifyUI(); }
+    public void UpdateFilledRows(int amount) { filledRows += amount; NotifyUI(); }
+
+    public void NotifyUI() => OnStatsChanged?.Invoke();
 }

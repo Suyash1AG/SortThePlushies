@@ -40,57 +40,95 @@ public class PlayerInteraction : MonoBehaviour
         {
             IInteractable interactable = hit.collider.GetComponent<IInteractable>();
 
-            // If we are looking at something new
             if (interactable != currentHoverTarget)
             {
-                currentHoverTarget?.OnHoverExit(); // Tell old target we looked away
+                currentHoverTarget?.OnHoverExit();
                 currentHoverTarget = interactable;
-                currentHoverTarget.OnHoverEnter(); // Tell new target we are looking
+                currentHoverTarget.OnHoverEnter();
+            }
+
+            // Push the interactable's prompt to the UI
+            if (currentHoverTarget != null && UIManager.Instance != null)
+            {
+                UIManager.Instance.ShowPrompt(currentHoverTarget.GetInteractionPrompt());
             }
         }
         else
         {
-            // If we look at nothing, clear the target
             if (currentHoverTarget != null)
             {
                 currentHoverTarget.OnHoverExit();
                 currentHoverTarget = null;
+
+                // Hide the prompt when looking at nothing
+                if (UIManager.Instance != null) UIManager.Instance.HidePrompt();
             }
         }
     }
 
-    private void HandleInteract()
+    private void HandleInteract() // Left Click
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactableLayer))
         {
-            if (hit.collider.TryGetComponent<IInteractable>(out IInteractable interactable))
+            // If clicking a ground item -> Pick up
+            if (hit.collider.TryGetComponent<InteractableItem>(out InteractableItem item) && item.currentState == ItemState.OnGround)
             {
-                if (hit.collider.TryGetComponent<InteractableItem>(out InteractableItem item) && item.currentState == ItemState.OnGround)
+                if (inventory.CanAddItem())
                 {
-                    inventory.AddItem(item); // Left-click ground item -> Pick up
+                    SleepManager.Instance.WakeItemsAtPosition(item.transform.position);
+                    inventory.AddItem(item);
+                }
+            }
+            // If clicking a shelf row -> Place
+            else if (hit.collider.TryGetComponent<ShelfRow>(out ShelfRow row))
+            {
+                if (inventory.heldItems.Count > 0)
+                {
+                    InteractableItem peekItem = inventory.heldItems[inventory.heldItems.Count - 1];
+
+                    if (row.CanAcceptItem(peekItem.data.itemType))
+                    {
+                        InteractableItem itemToPlace = inventory.ExtractCurrentItem();
+                        row.PlaceItem(itemToPlace);
+                    }
+                    else
+                    {
+                        Debug.Log("Shelf rejected this item type!");
+                    }
+                }
+            }
+        }
+    }
+
+    private void HandleThrow() // Right Click
+    {
+        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+        if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactableLayer))
+        {
+            // If right-clicking a shelf row -> Take
+            if (hit.collider.TryGetComponent<ShelfRow>(out ShelfRow row))
+            {
+                if (inventory.CanAddItem())
+                {
+                    InteractableItem takenItem = row.TakeItem();
+                    if (takenItem != null)
+                    {
+                        inventory.AddItem(takenItem);
+                    }
                 }
                 else
                 {
-                    interactable.Interact(); // Left-click ShelfRow -> Place
+                    Debug.Log("Cannot take item: Inventory full!");
                 }
-            }
-        }
-    }
-
-    private void HandleThrow()
-    {
-        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactableLayer))
-        {
-            if (hit.collider.TryGetComponent<ShelfRow>(out ShelfRow row))
-            {
-                row.PopItemOffShelf(); // Right-click ShelfRow -> Take item back
                 return;
             }
         }
 
         // If not looking at a shelf, throw normally
-        inventory.ThrowCurrentItem(throwForce, playerCamera.transform);
+        if (inventory.heldItems.Count > 0)
+        {
+            inventory.ThrowCurrentItem(throwForce, playerCamera.transform);
+        }
     }
 }

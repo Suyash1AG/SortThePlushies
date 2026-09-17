@@ -17,6 +17,10 @@ public class PlayerInventory : MonoBehaviour
     private int activeIndex = 0;
     private InputManager inputManager;
 
+    public event System.Action OnInventoryChanged;
+
+    public int ActiveIndex {  get { return activeIndex; } private set { } }
+
     private void Awake()
     {
         inputManager = GetComponent<InputManager>();
@@ -59,6 +63,7 @@ public class PlayerInventory : MonoBehaviour
         nextItem.transform.localPosition = startTarget.localPosition;
 
         AnimateToPoint(nextItem, activeHandPoint);
+        OnInventoryChanged?.Invoke();
     }
 
     public void AddItem(InteractableItem newItem)
@@ -88,6 +93,7 @@ public class PlayerInventory : MonoBehaviour
         newItem.gameObject.SetActive(true);
 
         AnimateToPoint(newItem.gameObject, activeHandPoint);
+        OnInventoryChanged?.Invoke();
     }
 
     public void ThrowCurrentItem(float throwForce, Transform cameraTransform)
@@ -111,6 +117,12 @@ public class PlayerInventory : MonoBehaviour
         if (rb != null)
         {
             rb.AddForce(cameraTransform.forward * throwForce, ForceMode.Impulse);
+
+            // Now that it has velocity, tell the manager to watch it
+            if (SleepManager.Instance != null)
+            {
+                SleepManager.Instance.MonitorSingleItem(rb);
+            }
         }
 
         // 5. Readjust the active index and show the next item (if any)
@@ -129,6 +141,8 @@ public class PlayerInventory : MonoBehaviour
         {
             activeIndex = 0;
         }
+
+        OnInventoryChanged?.Invoke();
     }
 
     public InteractableItem ExtractCurrentItem()
@@ -156,8 +170,12 @@ public class PlayerInventory : MonoBehaviour
             activeIndex = 0;
         }
 
+        OnInventoryChanged?.Invoke();
+
         return itemToExtract;
     }
+
+    public bool CanAddItem() => heldItems.Count < maxCapacity;
 
     private void AnimateToPoint(GameObject obj, Transform target)
     {

@@ -19,14 +19,12 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
     private InteractableItem[] placedItems;
     private int currentItemCount = 0;
-    private PlayerInventory playerInventory;
 
     // Dynamic Locking
     private ItemType lockedType = ItemType.None;
 
     private void Start()
     {
-        playerInventory = FindAnyObjectByType<PlayerInventory>();
         placedItems = new InteractableItem[itemsPerRow * depthRows];
 
         if (highlightPrefab != null)
@@ -36,73 +34,45 @@ public class ShelfRow : MonoBehaviour, IInteractable
         }
     }
 
-    public void Interact()
+    // The player asks the shelf if it can take this specific item
+    public bool CanAcceptItem(ItemType typeToPlace)
     {
-        // If hand is empty, we cannot place anything
-        if (playerInventory.heldItems.Count == 0)
-        {
-            return;
-        }
-
-        if (currentItemCount >= placedItems.Length)
-        {
-            Debug.Log("Row is full!");
-            return;
-        }
-
-        // Peek at the active item in inventory 
-        // (Assuming the active item is the last one in the list based on our inventory logic)
-        InteractableItem itemToPeek = playerInventory.heldItems[playerInventory.heldItems.Count - 1];
+        if (currentItemCount >= placedItems.Length) return false; // Row full
 
         if (currentItemCount == 0)
         {
-            // First item: Must be accepted by the parent shelf
-            if (parentShelf != null && !parentShelf.acceptedTypes.Contains(itemToPeek.data.itemType))
-            {
-                Debug.Log("Parent shelf rejects this type!");
-                return;
-            }
+            return parentShelf != null && parentShelf.acceptedTypes.Contains(typeToPlace);
         }
-        else
-        {
-            // Subsequent items: Must match the locked type for this row[cite: 2]
-            if (itemToPeek.data.itemType != lockedType)
-            {
-                Debug.Log($"This row is locked to {lockedType}!");
-                return;
-            }
-        }
-
-        // If it passed the checks, extract and place it!
-        InteractableItem itemToPlace = playerInventory.ExtractCurrentItem();
-        if (itemToPlace == null) return;
-
-        if (currentItemCount == 0) lockedType = itemToPlace.data.itemType;
-
-        PlaceItem(itemToPlace);
+        return typeToPlace == lockedType;
     }
 
-    private void PlaceItem(InteractableItem item)
+    // The player forces the shelf to take the item
+    public void PlaceItem(InteractableItem item)
     {
-        Vector3 targetLocalPos = GetSlotPosition(currentItemCount);
+        if (currentItemCount == 0) lockedType = item.data.itemType;
 
+        Vector3 targetLocalPos = GetSlotPosition(currentItemCount);
         placedItems[currentItemCount] = item;
         currentItemCount++;
 
         item.transform.SetParent(transform);
         item.currentRow = this;
 
-        // Economy Check[cite: 2]
-        bool isCorrect = true;
-        if (parentShelf != null)
-        {
-            isCorrect = parentShelf.acceptedTypes.Contains(item.data.itemType);
-        }
-
+        // Economy & Stats Check
+        bool isCorrect = parentShelf != null && parentShelf.acceptedTypes.Contains(item.data.itemType);
         ItemState newState = isCorrect ? ItemState.CorrectlyPlacedOnShelf : ItemState.IncorrectlyPlacedOnShelf;
         item.UpdatePhysics(newState);
 
-        // Award currency for correct placement[cite: 2]
+        if (newState == ItemState.CorrectlyPlacedOnShelf)
+        {
+            GameManager.Instance.AddCurrency(item.data.currencyValue);
+            GameManager.Instance.UpdatePlacedItems(1);
+        }
+
+        // If this placement filled the row, notify the manager
+        if (currentItemCount == placedItems.Length) GameManager.Instance.UpdateFilledRows(1);
+
+        // Award currency for correct placement
         if (newState == ItemState.CorrectlyPlacedOnShelf)
         {
             GameManager.Instance.AddCurrency(item.data.currencyValue);
@@ -117,16 +87,20 @@ public class ShelfRow : MonoBehaviour, IInteractable
         UpdateHighlightPosition();
     }
 
-    public void PopItemOffShelf()
+    // The player forces the shelf to give up its top item
+    public InteractableItem TakeItem()
     {
-        if (currentItemCount <= 0) return;
+        if (currentItemCount <= 0) return null;
+
+        // If the row was completely full before we took this, subtract a filled row
+        if (currentItemCount == placedItems.Length) GameManager.Instance.UpdateFilledRows(-1);
 
         InteractableItem itemToTake = placedItems[currentItemCount - 1];
 
-        // Deduct currency if it was placed correctly[cite: 2]
         if (itemToTake.currentState == ItemState.CorrectlyPlacedOnShelf)
         {
             GameManager.Instance.RemoveCurrency(itemToTake.data.currencyValue);
+            GameManager.Instance.UpdatePlacedItems(-1);
         }
 
         placedItems[currentItemCount - 1] = null;
@@ -136,8 +110,13 @@ public class ShelfRow : MonoBehaviour, IInteractable
         // Unlock row if empty
         if (currentItemCount == 0) lockedType = ItemType.None;
 
-        playerInventory.AddItem(itemToTake);
         UpdateHighlightPosition();
+        return itemToTake;
+    }
+
+    public void Interact()
+    {
+        // Intentionally left blank. PlayerInteraction handles the execution.
     }
 
     private Vector3 GetSlotPosition(int index)

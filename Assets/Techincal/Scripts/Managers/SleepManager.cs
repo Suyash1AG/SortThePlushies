@@ -1,95 +1,108 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using NUnit.Framework.Constraints;
 
 public class SleepManager : MonoBehaviour
 {
     public static SleepManager Instance { get; private set; }
 
     [Header("Settings")]
-    public Transform playerTransform;
-    public float wakeDistance = 7f;      // How close the player needs to be to wake up physics
-    public float checkInterval = 0.5f;   // How often we run the check
+    public float wakeRadius = 4f;
+    public float minAwakeTime = 0.5f; // Grace period before sleep is allowed
+    public float maxAwakeTime = 4f;   // Hard timeout limit
+    public LayerMask interactableLayer;
 
-    private List<InteractableItem> groundItems = new List<InteractableItem>();
-    private float sqrWakeDistance;
-    private WaitForSeconds waitForCheckInterval;
+    private WaitForSeconds waitForHalfSecond;
+    private bool isMonitoring = false;
+
+    private struct TrackedItem
+    {
+        public Rigidbody rb;
+        public float wakeTimestamp;
+    }
+
+    private List<TrackedItem> awakeItems = new List<TrackedItem>();
 
     private void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
 
-        // Pre-calculate squared distance for faster math
-        sqrWakeDistance = wakeDistance * wakeDistance;
-
-        waitForCheckInterval = new WaitForSeconds(checkInterval);
+        waitForHalfSecond = new WaitForSeconds(0.5f);
     }
 
-    private void Start()
+    public void WakeItemsAtPosition(Vector3 position)
     {
-        StartCoroutine(ManageSleepStates());
-    }
+        Collider[] colliders = Physics.OverlapSphere(position, wakeRadius, interactableLayer);
 
-    public void RegisterItem(InteractableItem item)
-    {
-        if (!groundItems.Contains(item)) groundItems.Add(item);
-    }
-
-    public void UnregisterItem(InteractableItem item)
-    {
-        groundItems.Remove(item);
-    }
-
-    private IEnumerator ManageSleepStates()
-    {
-        while (true)
+        foreach (Collider col in colliders)
         {
-            yield return waitForCheckInterval;
-
-            if (playerTransform == null) continue;
-
-            Vector3 playerPos = playerTransform.position;
-
-            // Iterate backwards so we can safely remove nulls if items are destroyed
-            for (int i = groundItems.Count - 1; i >= 0; i--)
+            if (col.TryGetComponent<InteractableItem>(out InteractableItem item) && item.currentState == ItemState.OnGround)
             {
-                InteractableItem item = groundItems[i];
-
-                if (item == null)
+                Rigidbody rb = item.GetComponent<Rigidbody>();
+                if (rb != null && rb.isKinematic)
                 {
-                    groundItems.RemoveAt(i);
-                    continue;
-                }
-
-                // We only care about items on the ground
-                if (item.currentState == ItemState.OnGround)
-                {
-                    float sqrDist = (item.transform.position - playerPos).sqrMagnitude;
-                    Rigidbody rb = item.GetComponent<Rigidbody>();
-
-                    if (rb != null)
-                    {
-                        if (sqrDist > sqrWakeDistance)
-                        {
-                            // Only freeze it if it has basically stopped moving (so thrown items don't freeze mid-air)
-                            if (!rb.isKinematic && rb.linearVelocity.sqrMagnitude < 0.1f)
-                            {
-                                rb.isKinematic = true;
-                            }
-                        }
-                        else
-                        {
-                            // Player is close, wake it up!
-                            if (rb.isKinematic)
-                            {
-                                rb.isKinematic = false;
-                            }
-                        }
-                    }
+                    rb.isKinematic = false;
+                    AddTrackedItem(rb);
                 }
             }
         }
+
+        if (!isMonitoring && awakeItems.Count > 0) StartCoroutine(MonitorAwakeItems());
+    }
+
+    public void MonitorSingleItem(Rigidbody rb)
+    {
+        if (rb != null)
+        {
+            AddTrackedItem(rb);
+            if (!isMonitoring && awakeItems.Count > 0) StartCoroutine(MonitorAwakeItems());
+        }
+    }
+
+    private void AddTrackedItem(Rigidbody rb)
+    {
+        for (int i = 0; i < awakeItems.Count; i++)
+        {
+            if (awakeItems[i].rb == rb) return;
+        }
+
+        awakeItems.Add(new TrackedItem { rb = rb, wakeTimestamp = Time.time });
+    }
+
+    private IEnumerator MonitorAwakeItems()
+    {
+        isMonitoring = true;
+
+        while (awakeItems.Count > 0)
+        {
+            for (int i = awakeItems.Count - 1; i >= 0; i--)
+            {
+                TrackedItem item = awakeItems[i];
+
+                if (item.rb == null || item.rb.isKinematic)
+                {
+                    awakeItems.RemoveAt(i);
+                    continue;
+                }
+
+                float elapsedTime = Time.time - item.wakeTimestamp;
+
+                bool hasTimedOut = elapsedTime >= maxAwakeTime;
+                bool isPastMinTime = elapsedTime >= minAwakeTime;
+                bool hasStoppedMoving = item.rb.linearVelocity.sqrMagnitude < 0.2f && item.rb.angularVelocity.sqrMagnitude < 0.2f;
+
+                // Force sleep if it timed out, OR if it passed the minimum time AND stopped moving
+                if (hasTimedOut || (isPastMinTime && hasStoppedMoving))
+                {
+                    item.rb.isKinematic = true;
+                    awakeItems.RemoveAt(i);
+                }
+            }
+
+            yield return waitForHalfSecond;
+        }
+
+        isMonitoring = false;
     }
 }

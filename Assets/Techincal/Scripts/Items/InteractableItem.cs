@@ -15,31 +15,13 @@ public class InteractableItem : MonoBehaviour, IInteractable
         col = GetComponent<Collider>();
     }
 
-    private void Start()
-    {
-        // Tell the manager this item exists
-        if (SleepManager.Instance != null)
-        {
-            SleepManager.Instance.RegisterItem(this);
-        }
-    }
-
-    private void OnDestroy()
-    {
-        // Tell the manager to stop tracking it if it gets destroyed
-        if (SleepManager.Instance != null)
-        {
-            SleepManager.Instance.UnregisterItem(this);
-        }
-    }
-
     public void UpdatePhysics(ItemState state)
     {
         currentState = state;
         if (state == ItemState.InHand || state == ItemState.HiddenInInventory || state == ItemState.CorrectlyPlacedOnShelf || state == ItemState.IncorrectlyPlacedOnShelf)
         {
             rb.isKinematic = true;
-            col.enabled = false; // Disabled so shelf colliders handle the clicks!
+            col.enabled = false;
         }
         else if (state == ItemState.OnGround)
         {
