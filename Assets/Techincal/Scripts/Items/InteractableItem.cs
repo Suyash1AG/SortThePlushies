@@ -23,10 +23,20 @@ public class InteractableItem : MonoBehaviour, IInteractable
             rb.isKinematic = true;
             col.enabled = false;
         }
-        else if (state == ItemState.OnGround)
+        else if (state == ItemState.OnGround || state == ItemState.Thrown)
         {
             rb.isKinematic = false;
             col.enabled = true;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        // The moment a thrown item hits a physical object, it's just a ground item again
+        if (currentState == ItemState.Thrown)
+        {
+            currentState = ItemState.OnGround;
+            GameManager.Instance.RegisterGroundItem(this);
         }
     }
 

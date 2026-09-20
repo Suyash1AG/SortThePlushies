@@ -66,6 +66,11 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
+    public void RefreshHoveredShelf()
+    {
+        if (currentHoverTarget is ShelfRow row) row.UpdateHighlightPosition();
+    }
+
     private void HandleInteract() // Left Click
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
@@ -85,7 +90,7 @@ public class PlayerInteraction : MonoBehaviour
             {
                 if (inventory.heldItems.Count > 0)
                 {
-                    InteractableItem peekItem = inventory.heldItems[inventory.heldItems.Count - 1];
+                    InteractableItem peekItem = inventory.heldItems[inventory.ActiveIndex];
 
                     if (row.CanAcceptItem(peekItem.data.itemType))
                     {
@@ -108,9 +113,10 @@ public class PlayerInteraction : MonoBehaviour
     private void HandleThrow() // Right Click
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+
+        // If right-clicking a shelf row -> Take
         if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactableLayer))
         {
-            // If right-clicking a shelf row -> Take
             if (hit.collider.TryGetComponent<ShelfRow>(out ShelfRow row))
             {
                 if (inventory.CanAddItem())

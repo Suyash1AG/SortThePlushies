@@ -1,3 +1,4 @@
+using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider))]
@@ -20,11 +21,16 @@ public class ShelfRow : MonoBehaviour, IInteractable
     private InteractableItem[] placedItems;
     private int currentItemCount = 0;
 
+    public int CurrentItemCount { get { return currentItemCount; } private set { } }
+
     // Dynamic Locking
     private ItemType lockedType = ItemType.None;
 
+    private PlayerInventory inventory;
+
     private void Start()
     {
+        inventory = FindAnyObjectByType<PlayerInventory>();
         placedItems = new InteractableItem[itemsPerRow * depthRows];
 
         if (highlightPrefab != null)
@@ -63,6 +69,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         ItemState newState = isCorrect ? ItemState.CorrectlyPlacedOnShelf : ItemState.IncorrectlyPlacedOnShelf;
         item.UpdatePhysics(newState);
 
+        // Award currency for correct placement
         if (newState == ItemState.CorrectlyPlacedOnShelf)
         {
             GameManager.Instance.AddCurrency(item.data.currencyValue);
@@ -72,11 +79,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         // If this placement filled the row, notify the manager
         if (currentItemCount == placedItems.Length) GameManager.Instance.UpdateFilledRows(1);
 
-        // Award currency for correct placement
-        if (newState == ItemState.CorrectlyPlacedOnShelf)
-        {
-            GameManager.Instance.AddCurrency(item.data.currencyValue);
-        }
+        GameManager.Instance.UnregisterGroundItem(item);
 
         // Explicitly cancel any lingering inventory tweens!
         LeanTween.cancel(item.gameObject);
@@ -126,14 +129,31 @@ public class ShelfRow : MonoBehaviour, IInteractable
         return startOffset + new Vector3(col * spacing.x, 0, row * spacing.z);
     }
 
-    private void UpdateHighlightPosition()
+    public void UpdateHighlightPosition()
     {
         if (currentHighlight == null || !isHovered)
         {
             if (currentHighlight != null) currentHighlight.SetActive(false);
             return;
         }
+        
+        // 1. If hands are empty, no highlight
+        if (inventory == null || inventory.heldItems.Count == 0)
+        {
+            currentHighlight.SetActive(false);
+            return;
+        }
 
+        // 2. Check if the currently equipped item matches this shelf
+        InteractableItem currentItem = inventory.heldItems[inventory.ActiveIndex];
+
+        if (!CanAcceptItem(currentItem.data.itemType))
+        {
+            currentHighlight.SetActive(false);
+            return;
+        }
+
+        // 3. If it matches, find the next empty slot
         for (int i = 0; i < placedItems.Length; i++)
         {
             if (placedItems[i] == null)

@@ -16,6 +16,7 @@ public class PlayerInventory : MonoBehaviour
     public List<InteractableItem> heldItems = new List<InteractableItem>();
     private int activeIndex = 0;
     private InputManager inputManager;
+    private PlayerInteraction playerInteraction;
 
     public event System.Action OnInventoryChanged;
 
@@ -24,6 +25,7 @@ public class PlayerInventory : MonoBehaviour
     private void Awake()
     {
         inputManager = GetComponent<InputManager>();
+        playerInteraction = GetComponent<PlayerInteraction>();
     }
 
     private void OnEnable()
@@ -61,6 +63,8 @@ public class PlayerInventory : MonoBehaviour
 
         nextItem.SetActive(true);
         nextItem.transform.localPosition = startTarget.localPosition;
+
+        playerInteraction.RefreshHoveredShelf();
 
         AnimateToPoint(nextItem, activeHandPoint);
         OnInventoryChanged?.Invoke();
@@ -112,7 +116,7 @@ public class PlayerInventory : MonoBehaviour
         // 3. Unparent and reactivate physics
         itemToThrow.transform.SetParent(null);
         itemToThrow.gameObject.SetActive(true); // In case it was hidden
-        itemToThrow.UpdatePhysics(ItemState.OnGround);
+        itemToThrow.UpdatePhysics(ItemState.Thrown);
 
         // 4. Apply the throw force
         Rigidbody rb = itemToThrow.GetComponent<Rigidbody>();
@@ -126,8 +130,6 @@ public class PlayerInventory : MonoBehaviour
                 SleepManager.Instance.MonitorSingleItem(rb);
             }
         }
-
-        GameManager.Instance.RegisterGroundItem(itemToThrow);
 
         // 5. Readjust the active index and show the next item (if any)
         if (heldItems.Count > 0)

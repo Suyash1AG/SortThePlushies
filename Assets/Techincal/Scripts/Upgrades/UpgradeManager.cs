@@ -77,7 +77,7 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.Sprint: hasSprint = true; break;
             case UpgradeType.InventoryExpansion:
                 capacityLevel++;
-                inventory.maxCapacity = Mathf.Min(15, inventory.maxCapacity + 2);
+                inventory.maxCapacity = Mathf.Min(15, inventory.maxCapacity + 1);
                 inventory.RefreshUI();
                 break;
             case UpgradeType.LongerReach:

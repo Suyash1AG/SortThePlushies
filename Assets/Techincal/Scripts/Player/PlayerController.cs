@@ -110,6 +110,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleSprint()
     {
+        if (!UpgradeManager.Instance.hasSprint) return;
         bool isHoldMode = PlayerPrefs.GetInt("IsSprintHold", 1) == 1;
         bool pressedThisFrame = sprintInputActive && !wasSprintInputActive;
 

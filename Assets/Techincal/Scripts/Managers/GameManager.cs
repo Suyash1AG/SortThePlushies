@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
     public int totalRows = 0;
     public int filledRows = 0;
 
-    [Header("Global Item Tracking")]
+    [Header("Global Item Tracking"), HideInInspector]
     public List<InteractableItem> groundItems = new List<InteractableItem>();
 
     public event Action OnStatsChanged;
@@ -30,18 +30,15 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        if(groundItems == null)
-        {
-            InteractableItem[] allItems = FindObjectsByType<InteractableItem>();
-            totalItems = allItems.Length;
-            totalRows = FindObjectsByType<ShelfRow>().Length;
+        InteractableItem[] allItems = FindObjectsByType<InteractableItem>();
+        totalItems = allItems.Length;
+        totalRows = FindObjectsByType<ShelfRow>().Length;
 
-            foreach (var item in allItems)
+        foreach (var item in allItems)
+        {
+            if (item.currentState == ItemState.OnGround)
             {
-                if (item.currentState == ItemState.OnGround)
-                {
-                    groundItems.Add(item);
-                }
+                groundItems.Add(item);
             }
         }
 
