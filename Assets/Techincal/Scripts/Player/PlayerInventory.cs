@@ -123,12 +123,6 @@ public class PlayerInventory : MonoBehaviour
         if (rb != null)
         {
             rb.AddForce(cameraTransform.forward * throwForce, ForceMode.Impulse);
-
-            // Now that it has velocity, tell the sleep manager to watch it
-            if (SleepManager.Instance != null)
-            {
-                SleepManager.Instance.MonitorSingleItem(rb);
-            }
         }
 
         // 5. Readjust the active index and show the next item (if any)

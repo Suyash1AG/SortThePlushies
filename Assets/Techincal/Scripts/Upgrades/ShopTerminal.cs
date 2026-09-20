@@ -5,7 +5,6 @@ public class ShopTerminal : MonoBehaviour, IInteractable
     public void Interact()
     {
         UpgradeUIManager.Instance.OpenMenu();
-        Debug.Log("hello");
     }
 
     public string GetInteractionPrompt() => "Open Upgrades PC";

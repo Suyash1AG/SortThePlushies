@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 public class GameManager : MonoBehaviour
 {
@@ -16,8 +17,17 @@ public class GameManager : MonoBehaviour
     public int totalRows = 0;
     public int filledRows = 0;
 
+    [Header("Global Materials")]
+    public Material masterItemBaseMaterial;
+    public Material masterItemHighlightMaterial;
+    public Material masterShelfBaseMaterial;
+    public Material masterShelfHighlightMaterial;
+
     [Header("Global Item Tracking"), HideInInspector]
     public List<InteractableItem> groundItems = new List<InteractableItem>();
+
+    [Header("Global Lists"), HideInInspector]
+    public List<ShelfManager> allShelves = new List<ShelfManager>();
 
     public event Action OnStatsChanged;
     private InputManager inputManager;
@@ -41,6 +51,8 @@ public class GameManager : MonoBehaviour
                 groundItems.Add(item);
             }
         }
+
+        allShelves = FindObjectsByType<ShelfManager>().ToList();
 
         inputManager = FindAnyObjectByType<InputManager>();
         if (inputManager != null)

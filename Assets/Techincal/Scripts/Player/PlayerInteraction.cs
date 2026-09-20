@@ -81,7 +81,6 @@ public class PlayerInteraction : MonoBehaviour
             {
                 if (inventory.CanAddItem())
                 {
-                    SleepManager.Instance.WakeItemsAtPosition(item.transform.position);
                     inventory.AddItem(item);
                 }
             }

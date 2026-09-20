@@ -153,6 +153,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  rb: {fileID: 5841268661439588150}
+  col: {fileID: 5248450499345624543}
+  itemRenderer: {fileID: 7271340336117030412}
+  activeTweenId: -1
+  isTaped: 0
   data: {fileID: 11400000, guid: a71dda08aeea80243acadc675275e9e4, type: 2}
   currentState: 0
   currentRow: {fileID: 0}

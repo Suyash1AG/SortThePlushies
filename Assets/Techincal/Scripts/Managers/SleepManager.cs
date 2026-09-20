@@ -1,108 +1,78 @@
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 
 public class SleepManager : MonoBehaviour
 {
     public static SleepManager Instance { get; private set; }
 
     [Header("Settings")]
-    public float wakeRadius = 4f;
-    public float minAwakeTime = 0.5f; // Grace period before sleep is allowed
-    public float maxAwakeTime = 4f;   // Hard timeout limit
-    public LayerMask interactableLayer;
+    public Transform player;
+    public float activeRadius = 10f;
+    public float sleepRadius = 15f;
+    public float checkInterval = 0.5f;
 
-    private WaitForSeconds waitForHalfSecond;
-    private bool isMonitoring = false;
-
-    private struct TrackedItem
-    {
-        public Rigidbody rb;
-        public float wakeTimestamp;
-    }
-
-    private List<TrackedItem> awakeItems = new List<TrackedItem>();
+    private WaitForSeconds waitInterval;
 
     private void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
 
-        waitForHalfSecond = new WaitForSeconds(0.5f);
+        waitInterval = new WaitForSeconds(checkInterval);
     }
 
-    public void WakeItemsAtPosition(Vector3 position)
+    private void Start()
     {
-        Collider[] colliders = Physics.OverlapSphere(position, wakeRadius, interactableLayer);
-
-        foreach (Collider col in colliders)
+        if (player == null)
         {
-            if (col.TryGetComponent<InteractableItem>(out InteractableItem item) && item.currentState == ItemState.OnGround)
+            PlayerController pc = FindAnyObjectByType<PlayerController>();
+            if (pc != null) player = pc.transform;
+        }
+
+        StartCoroutine(DistanceMonitorRoutine());
+    }
+
+    private IEnumerator DistanceMonitorRoutine()
+    {
+        while (true)
+        {
+            yield return waitInterval;
+
+            if (player == null || GameManager.Instance == null) continue;
+
+            Vector3 playerPos = player.position;
+            float sqrWake = activeRadius * activeRadius;
+            float sqrSleep = sleepRadius * sleepRadius;
+
+            for (int i = GameManager.Instance.groundItems.Count - 1; i >= 0; i--)
             {
-                Rigidbody rb = item.GetComponent<Rigidbody>();
-                if (rb != null && rb.isKinematic)
-                {
-                    rb.isKinematic = false;
-                    AddTrackedItem(rb);
-                }
-            }
-        }
+                InteractableItem item = GameManager.Instance.groundItems[i];
 
-        if (!isMonitoring && awakeItems.Count > 0) StartCoroutine(MonitorAwakeItems());
-    }
-
-    public void MonitorSingleItem(Rigidbody rb)
-    {
-        if (rb != null)
-        {
-            AddTrackedItem(rb);
-            if (!isMonitoring && awakeItems.Count > 0) StartCoroutine(MonitorAwakeItems());
-        }
-    }
-
-    private void AddTrackedItem(Rigidbody rb)
-    {
-        for (int i = 0; i < awakeItems.Count; i++)
-        {
-            if (awakeItems[i].rb == rb) return;
-        }
-
-        awakeItems.Add(new TrackedItem { rb = rb, wakeTimestamp = Time.time });
-    }
-
-    private IEnumerator MonitorAwakeItems()
-    {
-        isMonitoring = true;
-
-        while (awakeItems.Count > 0)
-        {
-            for (int i = awakeItems.Count - 1; i >= 0; i--)
-            {
-                TrackedItem item = awakeItems[i];
-
-                if (item.rb == null || item.rb.isKinematic)
-                {
-                    awakeItems.RemoveAt(i);
+                if (item == null || item.currentState != ItemState.OnGround || item.isTaped || item.activeTweenId != -1)
                     continue;
-                }
 
-                float elapsedTime = Time.time - item.wakeTimestamp;
+                Rigidbody rb = item.GetComponent<Rigidbody>();
+                if (rb == null) continue;
 
-                bool hasTimedOut = elapsedTime >= maxAwakeTime;
-                bool isPastMinTime = elapsedTime >= minAwakeTime;
-                bool hasStoppedMoving = item.rb.linearVelocity.sqrMagnitude < 0.2f && item.rb.angularVelocity.sqrMagnitude < 0.2f;
+                float sqrDist = (item.transform.position - playerPos).sqrMagnitude;
 
-                // Force sleep if it timed out, OR if it passed the minimum time AND stopped moving
-                if (hasTimedOut || (isPastMinTime && hasStoppedMoving))
+                if (sqrDist > sqrSleep)
                 {
-                    item.rb.isKinematic = true;
-                    awakeItems.RemoveAt(i);
+                    // Only force it to sleep if it has actually stopped moving!
+                    if (!rb.isKinematic && rb.linearVelocity.sqrMagnitude < 0.1f)
+                    {
+                        rb.isKinematic = true;
+                    }
+                }
+                else if (sqrDist < sqrWake)
+                {
+                    if (rb.isKinematic)
+                    {
+                        rb.isKinematic = false;
+                        rb.WakeUp();
+                    }
                 }
             }
-
-            yield return waitForHalfSecond;
         }
-
-        isMonitoring = false;
     }
 }
