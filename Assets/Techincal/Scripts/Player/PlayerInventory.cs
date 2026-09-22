@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem; // Assuming you are using New Input System
+using UnityEngine.InputSystem;
 
 public class PlayerInventory : MonoBehaviour
 {
@@ -11,7 +11,7 @@ public class PlayerInventory : MonoBehaviour
 
     [Header("Settings")]
     public int maxCapacity = 5;
-    public float tweenDuration = 0.25f;
+    public float tweenDuration = 0.3f;
 
     public List<InteractableItem> heldItems = new List<InteractableItem>();
     private int activeIndex = 0;
@@ -91,9 +91,6 @@ public class PlayerInventory : MonoBehaviour
         // Prepare the new item
         newItem.UpdatePhysics(ItemState.InHand);
         newItem.transform.SetParent(activeHandPoint.parent);
-
-        // Start the new item at the bottom and animate it into the hand
-        newItem.transform.localPosition = hiddenBottomPoint.localPosition;
         newItem.gameObject.SetActive(true);
 
         GameManager.Instance.UnregisterGroundItem(newItem);

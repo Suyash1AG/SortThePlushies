@@ -1134,8 +1134,8 @@ MonoBehaviour:
   parentShelf: {fileID: 2138025027}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: 0, z: 0.5}
-  spacing: {x: 0.5, y: 0, z: -0.5}
+  startOffset: {x: -1, y: -0.1, z: 0.25}
+  spacing: {x: 0.5, y: 0, z: -0.4}
   highlightPrefab: {fileID: 413054548837221679, guid: 5b045973a8b0a314585e7dddc31f5902, type: 3}
 --- !u!1 &127956272
 GameObject:
@@ -6308,8 +6308,8 @@ MonoBehaviour:
   parentShelf: {fileID: 1087085111}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: 0, z: 0.5}
-  spacing: {x: 0.5, y: 0, z: -0.5}
+  startOffset: {x: -1, y: -0.1, z: 0.25}
+  spacing: {x: 0.5, y: 0, z: -0.4}
   highlightPrefab: {fileID: 413054548837221679, guid: 5b045973a8b0a314585e7dddc31f5902, type: 3}
 --- !u!65 &537581371
 BoxCollider:
@@ -6791,7 +6791,7 @@ MonoBehaviour:
   hiddenTopPoint: {fileID: 1699271594}
   hiddenBottomPoint: {fileID: 352688069}
   maxCapacity: 5
-  tweenDuration: 0.5
+  tweenDuration: 0.3
   heldItems: []
 --- !u!114 &558482319
 MonoBehaviour:
@@ -13673,8 +13673,8 @@ MonoBehaviour:
   parentShelf: {fileID: 1087085111}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: 0, z: 0.5}
-  spacing: {x: 0.5, y: 0, z: -0.5}
+  startOffset: {x: -1, y: -0.1, z: 0.25}
+  spacing: {x: 0.5, y: 0, z: -0.4}
   highlightPrefab: {fileID: 413054548837221679, guid: 5b045973a8b0a314585e7dddc31f5902, type: 3}
 --- !u!65 &1325187640
 BoxCollider:
@@ -16864,8 +16864,8 @@ MonoBehaviour:
   parentShelf: {fileID: 2138025027}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: 0, z: 0.5}
-  spacing: {x: 0.5, y: 0, z: -0.5}
+  startOffset: {x: -1, y: -0.1, z: 0.25}
+  spacing: {x: 0.5, y: 0, z: -0.4}
   highlightPrefab: {fileID: 413054548837221679, guid: 5b045973a8b0a314585e7dddc31f5902, type: 3}
 --- !u!65 &1582928093
 BoxCollider:
@@ -18380,8 +18380,8 @@ MonoBehaviour:
   parentShelf: {fileID: 1087085111}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: 0, z: 0.5}
-  spacing: {x: 0.5, y: 0, z: -0.5}
+  startOffset: {x: -1, y: -0.1, z: 0.25}
+  spacing: {x: 0.5, y: 0, z: -0.4}
   highlightPrefab: {fileID: 413054548837221679, guid: 5b045973a8b0a314585e7dddc31f5902, type: 3}
 --- !u!65 &1780098078
 BoxCollider:
@@ -20221,8 +20221,8 @@ MonoBehaviour:
   parentShelf: {fileID: 2138025027}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: 0, z: 0.5}
-  spacing: {x: 0.5, y: 0, z: -0.5}
+  startOffset: {x: -1, y: -0.1, z: 0.25}
+  spacing: {x: 0.5, y: 0, z: -0.4}
   highlightPrefab: {fileID: 413054548837221679, guid: 5b045973a8b0a314585e7dddc31f5902, type: 3}
 --- !u!65 &1989941593
 BoxCollider:

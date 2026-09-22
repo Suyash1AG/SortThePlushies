@@ -4,13 +4,13 @@ using UnityEngine.InputSystem;
 public class PlayerInteraction : MonoBehaviour
 {
     [Header("References")]
-    public Camera playerCamera;
-    public PlayerInventory inventory;
+    [SerializeField] private Camera playerCamera;
+    [SerializeField] private PlayerInventory inventory;
 
     [Header("Settings")]
     public float interactionDistance = 3f;
-    public float throwForce = 10f;
-    public LayerMask interactableLayer; // Assign this to an "Interactable" layer in Unity
+    [SerializeField] private float throwForce = 10f;
+    [SerializeField] private LayerMask interactableLayer; // Assign this to an "Interactable" layer in Unity
 
     private IInteractable currentHoverTarget;
     private InputManager inputManager;
