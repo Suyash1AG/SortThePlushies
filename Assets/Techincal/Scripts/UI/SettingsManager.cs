@@ -1,0 +1,189 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
+
+public class SettingsManager : MonoBehaviour
+{
+    [Header("Main UI")]
+    [SerializeField] private GameObject[] tabPanels; // 0=Gameplay, 1=Audio, 2=Controls, 3=Graphics
+
+    [Header("Gameplay UI")]
+    [SerializeField] private Slider sensitivitySlider;
+    [SerializeField] private Toggle sprintToggleUI; // Checked = Toggle, Unchecked = Hold
+    [SerializeField] private Toggle crouchToggleUI; // Checked = Toggle, Unchecked = Hold
+
+    [Header("Audio UI")]
+    [SerializeField] private Slider masterSlider;
+    [SerializeField] private Slider envSlider;
+    [SerializeField] private Slider uiSlider;
+    [SerializeField] private Slider musicSlider;
+
+    [Header("Graphics UI")]
+    [SerializeField] private TMP_Dropdown qualityDropdown;
+    [SerializeField] private TMP_Dropdown resolutionDropdown;
+    [SerializeField] private Toggle fullscreenToggle;
+    [SerializeField] private Toggle vsyncToggle;
+
+    private Resolution[] resolutions;
+
+    private void Awake()
+    {
+        InitializeResolutionDropdown();
+    }
+
+    private void OnEnable()
+    {
+        LoadSettings();
+        SwitchTab(0); // Default to Gameplay tab
+    }
+
+    // --- Window & Tab Navigation --- 
+
+    public void ApplySettings()
+    {
+        SaveSettings();
+    }
+
+    public void SwitchTab(int tabIndex)
+    {
+        for (int i = 0; i < tabPanels.Length; i++)
+        {
+            if (tabPanels[i] != null) tabPanels[i].SetActive(i == tabIndex);
+        }
+    }
+
+    // --- Graphics Initialization ---
+
+    private void InitializeResolutionDropdown()
+    {
+        if (resolutionDropdown == null) return;
+
+        resolutions = Screen.resolutions;
+        resolutionDropdown.ClearOptions();
+
+        List<string> options = new List<string>();
+        int currentResIndex = 0;
+
+        for (int i = 0; i < resolutions.Length; i++)
+        {
+            options.Add($"{resolutions[i].width} x {resolutions[i].height}");
+
+            if (resolutions[i].width == Screen.currentResolution.width &&
+                resolutions[i].height == Screen.currentResolution.height)
+            {
+                currentResIndex = i;
+            }
+        }
+
+        resolutionDropdown.AddOptions(options);
+        resolutionDropdown.value = currentResIndex;
+        resolutionDropdown.RefreshShownValue();
+    }
+
+    // --- Data Management (Save/Load) ---
+
+    private void LoadSettings()
+    {
+        // Load Audio (Default to 1 for max volume)
+        float masterVol = PlayerPrefs.GetFloat("MasterVol", 1f);
+        float envVol = PlayerPrefs.GetFloat("EnvVol", 1f);
+        float uiVol = PlayerPrefs.GetFloat("UIVol", 1f);
+        float musicVol = PlayerPrefs.GetFloat("MusicVol", 1f);
+
+        // Load Graphics
+        int qualIndex = PlayerPrefs.GetInt("QualityLevel", QualitySettings.GetQualityLevel());
+        int isFullscreen = PlayerPrefs.GetInt("Fullscreen", Screen.fullScreen ? 1 : 0);
+        int isVsync = PlayerPrefs.GetInt("VSync", QualitySettings.vSyncCount > 0 ? 1 : 0);
+        int resIndex = PlayerPrefs.GetInt("ResolutionIndex", resolutionDropdown != null ? resolutionDropdown.value : 0);
+
+        // Update UI to match loaded logic
+        if (sensitivitySlider != null) sensitivitySlider.value = PlayerPrefs.GetFloat("LookSensitivity", 0.015f);
+        if (sprintToggleUI != null) sprintToggleUI.isOn = PlayerPrefs.GetInt("IsSprintHold", 1) == 0;
+        if (crouchToggleUI != null) crouchToggleUI.isOn = PlayerPrefs.GetInt("IsCrouchHold", 1) == 0;
+
+        if (masterSlider != null) masterSlider.value = masterVol;
+        if (envSlider != null) envSlider.value = envVol;
+        if (uiSlider != null) uiSlider.value = uiVol;
+        if (musicSlider != null) musicSlider.value = musicVol;
+
+        if (qualityDropdown != null) qualityDropdown.value = qualIndex;
+        if (fullscreenToggle != null) fullscreenToggle.isOn = isFullscreen == 1;
+        if (vsyncToggle != null) vsyncToggle.isOn = isVsync == 1;
+        if (resolutionDropdown != null) resolutionDropdown.value = resIndex;
+
+        ApplyAudio(masterVol, envVol, uiVol, musicVol);
+        ApplyGraphics(qualIndex, isFullscreen == 1, isVsync == 1, resIndex);
+    }
+
+    private void SaveSettings()
+    {
+        float masterVol = masterSlider != null ? masterSlider.value : 1f;
+        float envVol = envSlider != null ? envSlider.value : 1f;
+        float uiVol = uiSlider != null ? uiSlider.value : 1f;
+        float musicVol = musicSlider != null ? musicSlider.value : 1f;
+
+        int qualIndex = qualityDropdown != null ? qualityDropdown.value : QualitySettings.GetQualityLevel();
+        bool isFullscreen = fullscreenToggle != null ? fullscreenToggle.isOn : Screen.fullScreen;
+        bool isVsync = vsyncToggle != null ? vsyncToggle.isOn : QualitySettings.vSyncCount > 0;
+        int resIndex = resolutionDropdown != null ? resolutionDropdown.value : 0;
+
+        // 1. Set Quality Level
+        QualitySettings.SetQualityLevel(qualIndex);
+
+        // 2. Set VSync (0 = Off, 1 = On)
+        QualitySettings.vSyncCount = isVsync ? 1 : 0;
+
+        // 3. Set Resolution and Fullscreen
+        if (resolutions != null && resIndex >= 0 && resIndex < resolutions.Length)
+        {
+            Resolution selectedRes = resolutions[resIndex];
+            Screen.SetResolution(selectedRes.width, selectedRes.height, isFullscreen);
+        }
+        else Screen.fullScreen = isFullscreen;
+
+        // Save Gameplay & Audio
+        PlayerPrefs.SetFloat("LookSensitivity", sensitivitySlider.value);
+        PlayerPrefs.SetInt("IsSprintHold", sprintToggleUI.isOn ? 0 : 1);
+        PlayerPrefs.SetInt("IsCrouchHold", crouchToggleUI.isOn ? 0 : 1);
+
+        PlayerPrefs.SetFloat("MasterVol", masterVol);
+        PlayerPrefs.SetFloat("EnvVol", envVol);
+        PlayerPrefs.SetFloat("UIVol", uiVol);
+        PlayerPrefs.SetFloat("MusicVol", musicVol);
+
+        // Save Graphics
+        PlayerPrefs.SetInt("QualityLevel", qualIndex);
+        PlayerPrefs.SetInt("Fullscreen", isFullscreen ? 1 : 0);
+        PlayerPrefs.SetInt("VSync", isVsync ? 1 : 0);
+        PlayerPrefs.SetInt("ResolutionIndex", resIndex);
+
+        PlayerPrefs.Save();
+
+        ApplyAudio(masterVol, envVol, uiVol, musicVol);
+        ApplyGraphics(qualIndex, isFullscreen, isVsync, resIndex);
+
+        GameManager.Instance?.playerController.UpdateSensitivity(sensitivitySlider.value);
+    }
+
+    private void ApplyAudio(float master, float env, float ui, float music)
+    {
+        // TODO: Hook this up to your Unity AudioMixer parameters when you do the Audio pass
+        AudioListener.volume = master;
+    }
+
+    private void ApplyGraphics(int qualityIndex, bool isFullscreen, bool isVsync, int resIndex)
+    {
+        QualitySettings.SetQualityLevel(qualityIndex);
+        QualitySettings.vSyncCount = isVsync ? 1 : 0;
+
+        if (resolutions != null && resIndex >= 0 && resIndex < resolutions.Length)
+        {
+            Screen.SetResolution(resolutions[resIndex].width, resolutions[resIndex].height, isFullscreen);
+        }
+        else
+        {
+            Screen.fullScreen = isFullscreen;
+        }
+    }
+}

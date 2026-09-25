@@ -1,22 +1,37 @@
 using UnityEngine;
 using TMPro;
 using System.Text;
+using UnityEngine.UI;
+using System.Collections;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance { get; private set; }
 
     [Header("Crosshair Prompts")]
-    public TextMeshProUGUI promptText;
+    [SerializeField] private TextMeshProUGUI promptText;
 
     [Header("Top Left Stats")]
-    public TextMeshProUGUI itemStatsText;
-    public TextMeshProUGUI rowStatsText;
-    public TextMeshProUGUI currencyText;
+    [SerializeField] private TextMeshProUGUI itemStatsText;
+    [SerializeField] private TextMeshProUGUI rowStatsText;
+    [SerializeField] private TextMeshProUGUI currencyText;
 
     [Header("Inventory List")]
-    public TextMeshProUGUI inventoryListText;
-    public TextMeshProUGUI inventoryCapacityText;
+    [SerializeField] private TextMeshProUGUI inventoryListText;
+    [SerializeField] private TextMeshProUGUI inventoryCapacityText;
+
+    [Header("Ability Cooldown Overlays (Image Type: Filled)")]
+    [SerializeField] private Image piperFill;
+    [SerializeField] private Image magnetFill;
+    [SerializeField] private Image tapeFill;
+    [SerializeField] private Image scannerFill;
+
+    [Header("Abilities Icons")]
+    [SerializeField] private GameObject piperIcon;
+    [SerializeField] private GameObject magnetIcon;
+    [SerializeField] private GameObject tapeIcon;
+    [SerializeField] private GameObject scannerIcon;
+    [SerializeField] private HorizontalLayoutGroup horizontalLayoutGroup;
 
     private PlayerInventory playerInventory;
 
@@ -24,6 +39,12 @@ public class UIManager : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
+
+        // Ensure all overlays start invisible/empty
+        if (piperFill) piperFill.fillAmount = 0;
+        if (magnetFill) magnetFill.fillAmount = 0;
+        if (tapeFill) tapeFill.fillAmount = 0;
+        if (scannerFill) scannerFill.fillAmount = 0;
     }
 
     private void Start()
@@ -42,7 +63,23 @@ public class UIManager : MonoBehaviour
             UpdateInventoryList();
         }
 
+        UpdateAbilityIcons();
         HidePrompt();
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnStatsChanged -= UpdateTopLeftStats;
+            GameManager.Instance.NotifyUI();
+        }
+
+        if (playerInventory != null)
+        {
+            playerInventory.OnInventoryChanged -= UpdateInventoryList;
+            UpdateInventoryList();
+        }
     }
 
     private void UpdateTopLeftStats()
@@ -75,6 +112,65 @@ public class UIManager : MonoBehaviour
 
         inventoryListText.text = listBuilder.ToString();
         inventoryCapacityText.text = $"{playerInventory.heldItems.Count}/{playerInventory.maxCapacity}";
+    }
+
+    public void UpdateAbilityIcons()
+    {
+        if (UpgradeManager.Instance.hasPiedPiper) piperIcon.SetActive(true);
+        else piperIcon.SetActive(false);
+        if (UpgradeManager.Instance.hasMagnet) magnetIcon.SetActive(true);
+        else magnetIcon.SetActive(false);
+        if (UpgradeManager.Instance.hasStickyTape) tapeIcon.SetActive(true);
+        else tapeIcon.SetActive(false);
+        if (UpgradeManager.Instance.hasScanner) scannerIcon.SetActive(true);
+        else scannerIcon.SetActive(false);
+
+        int activeAbilities = 0;
+        for (int i = 0; i < horizontalLayoutGroup.transform.childCount; i++)
+        {
+            if (horizontalLayoutGroup.transform.GetChild(i).gameObject.activeSelf) activeAbilities++;
+        }
+
+        horizontalLayoutGroup.spacing = activeAbilities switch
+        {
+            2 => -1650,
+            3 => -1525,
+            4 => -1400,
+            _ => -1650
+        };
+    }
+
+    public void TriggerCooldown(int abilityIndex, float cooldownTime)
+    {
+        Image targetFill = abilityIndex switch
+        {
+            1 => piperFill,
+            2 => magnetFill,
+            3 => tapeFill,
+            4 => scannerFill,
+            _ => null
+        };
+
+        if (targetFill != null)
+        {
+            StartCoroutine(CooldownRoutine(targetFill, cooldownTime));
+        }
+    }
+
+    private IEnumerator CooldownRoutine(Image fillImage, float duration)
+    {
+        float elapsed = 0f;
+        fillImage.fillAmount = 1f; // Fully darkened
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            // Shrink the dark overlay like a clock wiping away
+            fillImage.fillAmount = 1f - (elapsed / duration);
+            yield return null;
+        }
+
+        fillImage.fillAmount = 0f; // Ready
     }
 
     public void ShowPrompt(string message)

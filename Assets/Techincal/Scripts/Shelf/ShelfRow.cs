@@ -47,7 +47,8 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
         if (currentItemCount == 0)
         {
-            return parentShelf != null && parentShelf.acceptedTypes.Contains(typeToPlace);
+            //return parentShelf != null && parentShelf.acceptedTypes.Contains(typeToPlace);
+            return true;
         }
         return typeToPlace == lockedType;
     }

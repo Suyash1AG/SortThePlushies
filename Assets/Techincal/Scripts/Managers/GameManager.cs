@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
     public List<ShelfManager> allShelves = new List<ShelfManager>();
 
     public event Action OnStatsChanged;
+    public event Action<bool> OnPauseStateChanged;
+    [HideInInspector] public PlayerController playerController;
     private InputManager inputManager;
 
     private void Awake()
@@ -55,6 +57,7 @@ public class GameManager : MonoBehaviour
         allShelves = FindObjectsByType<ShelfManager>().ToList();
 
         inputManager = FindAnyObjectByType<InputManager>();
+        playerController = FindAnyObjectByType<PlayerController>();
         if (inputManager != null)
         {
             inputManager.OnPausePressed += TogglePause;
@@ -83,19 +86,11 @@ public class GameManager : MonoBehaviour
 
     private void TogglePause()
     {
-        if (isPaused)
-        {
-            ResumeGame();
-            // TODO: Hide your regular Pause Menu UI here
-        }
-        else
-        {
-            PauseGame();
-            // TODO: Show your regular Pause Menu UI here
-        }
+        if (isPaused) ResumeGame(true);
+        else PauseGame(true);
     }
 
-    public void PauseGame()
+    public void PauseGame(bool isGlobalPause)
     {
         isPaused = true;
         Time.timeScale = 0f;
@@ -103,9 +98,10 @@ public class GameManager : MonoBehaviour
         Cursor.visible = true;
 
         if (inputManager != null) inputManager.EnableUIMode();
+        if (isGlobalPause) OnPauseStateChanged?.Invoke(true);
     }
 
-    public void ResumeGame()
+    public void ResumeGame(bool isGlobalPause)
     {
         isPaused = false;
         Time.timeScale = 1f;
@@ -113,6 +109,7 @@ public class GameManager : MonoBehaviour
         Cursor.visible = false;
 
         if (inputManager != null) inputManager.EnablePlayerMode();
+        if(isGlobalPause) OnPauseStateChanged?.Invoke(false);
     }
 
     public void AddCurrency(float amount) { currentCurrency += amount; NotifyUI(); }

@@ -1,25 +1,26 @@
 using UnityEngine;
 using TMPro;
-
+using UnityEngine.UI;
 public class UpgradeUIManager : MonoBehaviour
 {
     public static UpgradeUIManager Instance { get; private set; }
 
     [Header("UI References")]
-    public GameObject shopPanel;
+    [SerializeField] private GameObject shopPanel;
 
     [Header("Button Text Elements")]
-    public TextMeshProUGUI sprintText;
-    public TextMeshProUGUI capacityText;
-    public TextMeshProUGUI reachText;
-    public TextMeshProUGUI autoSortText;
-    public TextMeshProUGUI piedPiperText;
-    public TextMeshProUGUI magnetText;
-    public TextMeshProUGUI stickyTapeText;
-    public TextMeshProUGUI scannerText;
-    public TextMeshProUGUI catText;
-    public TextMeshProUGUI feedCatText;
+    [SerializeField] private TextMeshProUGUI sprintText;
+    [SerializeField] private TextMeshProUGUI capacityText;
+    [SerializeField] private TextMeshProUGUI reachText;
+    [SerializeField] private TextMeshProUGUI autoSortText;
+    [SerializeField] private TextMeshProUGUI piedPiperText;
+    [SerializeField] private TextMeshProUGUI magnetText;
+    [SerializeField] private TextMeshProUGUI stickyTapeText;
+    [SerializeField] private TextMeshProUGUI scannerText;
+    [SerializeField] private TextMeshProUGUI catText;
+    [SerializeField] private TextMeshProUGUI feedCatText;
 
+    private PlayerInventory inventory;
     public bool IsMenuOpen { get; private set; } = false;
 
     private void Awake()
@@ -31,15 +32,17 @@ public class UpgradeUIManager : MonoBehaviour
     private void Start()
     {
         shopPanel.SetActive(false);
+        inventory = FindAnyObjectByType<PlayerInventory>();
+        RefreshAllButtonTextsAndUI();
     }
 
     public void OpenMenu()
     {
         IsMenuOpen = true;
         shopPanel.SetActive(true);
-        RefreshAllButtonTexts();
+        RefreshAllButtonTextsAndUI();
 
-        GameManager.Instance.PauseGame(); // Centralized call
+        GameManager.Instance.PauseGame(false); // Centralized call
     }
 
     // Link this method to your UI "Close" Button in the inspector!
@@ -48,7 +51,7 @@ public class UpgradeUIManager : MonoBehaviour
         IsMenuOpen = false;
         shopPanel.SetActive(false);
 
-        GameManager.Instance.ResumeGame(); // Centralized call
+        GameManager.Instance.ResumeGame(false); // Centralized call
     }
 
     // --- BUTTON CLICK METHODS ---
@@ -68,7 +71,7 @@ public class UpgradeUIManager : MonoBehaviour
         bool success = UpgradeManager.Instance.TryPurchase(type);
         if (success)
         {
-            RefreshAllButtonTexts();
+            RefreshAllButtonTextsAndUI();
         }
         else
         {
@@ -77,9 +80,10 @@ public class UpgradeUIManager : MonoBehaviour
         }
     }
 
-    private void RefreshAllButtonTexts()
+    private void RefreshAllButtonTextsAndUI()
     {
         UpgradeManager um = UpgradeManager.Instance;
+        UIManager uIManager = UIManager.Instance;
 
         // One-time passive upgrades
         sprintText.text = um.hasSprint ? "MAX" : $"$ {um.sprintCost}";
@@ -87,8 +91,7 @@ public class UpgradeUIManager : MonoBehaviour
         autoSortText.text = um.hasThrowAutoSort ? "MAX" : $"$ {um.autoSortCost}";
 
         // Scaling passive upgrade (Max 15 capacity per GDD)
-        PlayerInventory inv = FindAnyObjectByType<PlayerInventory>();
-        capacityText.text = (inv != null && inv.maxCapacity >= 15) ? "MAX" : $"$ {um.capacityBaseCost * um.capacityLevel}";
+        capacityText.text = (inventory != null && inventory.maxCapacity >= 15) ? "MAX" : $"$ {um.capacityBaseCost * um.capacityLevel}";
 
         // Active Abilities
         piedPiperText.text = um.hasPiedPiper ? "MAX" : $"$ {um.piedPiperCost}";
@@ -100,5 +103,7 @@ public class UpgradeUIManager : MonoBehaviour
         catText.text = um.hasCat ? "MAX" : $"$ {um.catCost}";
         // Assuming max feed cat level is 9 to bring 10s cooldown down to 1s
         feedCatText.text = (um.feedCatLevel >= 9) ? "MAX" : $"$ {um.feedCatBaseCost * (um.feedCatLevel + 1)}";
+
+        uIManager.UpdateAbilityIcons();
     }
 }

@@ -62,6 +62,8 @@ public class PlayerController : MonoBehaviour
 
         cameraYaw = playerCamera.eulerAngles.y;
         cameraPitch = playerCamera.eulerAngles.x;
+
+        mouseSensitivity = PlayerPrefs.GetFloat("Sensitivity", mouseSensitivity);
     }
 
     private void Update()
@@ -125,6 +127,7 @@ public class PlayerController : MonoBehaviour
         bool pressedThisFrame = crouchInputActive && !wasCrouchInputActive;
 
         isCrouching = isHoldMode ? crouchInputActive : (pressedThisFrame ? !isCrouching : isCrouching);
+        if (isSprinting && isCrouching) isSprinting = false;
 
         if (wasCrouching != isCrouching)
         {
@@ -136,4 +139,6 @@ public class PlayerController : MonoBehaviour
         wasCrouching = isCrouching;
         wasCrouchInputActive = crouchInputActive;
     }
+
+    public void UpdateSensitivity(float value) => mouseSensitivity = value;
 }

@@ -79,7 +79,8 @@ public class PlayerAbilities : MonoBehaviour
     private IEnumerator PiedPiperRoutine()
     {
         isPiperOnCooldown = true;
-        
+        UIManager.Instance?.TriggerCooldown(1, piperCooldown);
+
         // 1. Identify the search target
         InteractableItem currentItem = inventory.heldItems[inventory.ActiveIndex];
         ItemType searchType = currentItem.data.itemType;
@@ -137,6 +138,7 @@ public class PlayerAbilities : MonoBehaviour
     private IEnumerator MagnetRoutine(int maxToPull)
     {
         isMagnetOnCooldown = true;
+        UIManager.Instance?.TriggerCooldown(2, magnetCooldown);
 
         // Define the target type based on the active held item
         ItemType targetType = inventory.heldItems[inventory.ActiveIndex].data.itemType;
@@ -207,6 +209,7 @@ public class PlayerAbilities : MonoBehaviour
     private IEnumerator StickyTapeRoutine(Vector3 hitPoint)
     {
         isTapeOnCooldown = true;
+        UIManager.Instance?.TriggerCooldown(3, tapeCooldown);
 
         // 1. Find and sort the closest ground items within radius
         List<InteractableItem> validItems = new List<InteractableItem>();
@@ -318,6 +321,7 @@ public class PlayerAbilities : MonoBehaviour
     private IEnumerator ScannerRoutine()
     {
         isScannerOnCooldown = true;
+        UIManager.Instance?.TriggerCooldown(4, scannerCooldown);
 
         // 1. Get the type of the currently held plushie
         ItemType searchType = inventory.heldItems[inventory.ActiveIndex].data.itemType;
