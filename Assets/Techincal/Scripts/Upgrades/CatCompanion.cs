@@ -7,18 +7,26 @@ public class CatCompanion : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform mouthPoint;
-    [SerializeField] private Animator animator; // Assign your Cat's Animator here
+    [SerializeField] private Animator animator;
 
     [Header("Settings")]
     [SerializeField] private float baseCooldown = 10f;
     [SerializeField] private float minCooldown = 1f;
     [SerializeField] private float walkSpeed = 0.325f;
     [SerializeField] private float runSpeed = 1.25f;
-    [SerializeField] private float ignoreDistance = 1f; // Ignore items already this close to a matching shelf
+    [SerializeField] private float ignoreDistance = 1f;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource catAudioSource;
+    [SerializeField] private AudioClip[] pawStepClips;
+    [SerializeField] private AudioClip[] meowClips;
+    [SerializeField] private float baseStepInterval = 0.4f;
 
     private NavMeshAgent agent;
     private float currentCooldown;
     private bool isWorking = false;
+    private float stepTimer;
+
     private WaitForSeconds waitForCatCooldown;
     private WaitForSeconds waitForOneSecond;
     private WaitForSeconds waitForTwoSeconds;
@@ -44,12 +52,56 @@ public class CatCompanion : MonoBehaviour
 
     private void Update()
     {
-        // Feed the agent's actual speed directly into the Blend Tree.
-        // If the agent resets its path, velocity naturally drops to 0, blending back to Idle.
+        float currentSpeed = agent.velocity.magnitude;
+
         if (animator != null)
         {
-            animator.SetFloat(SpeedParam, agent.velocity.magnitude);
+            animator.SetFloat(SpeedParam, currentSpeed);
         }
+
+        HandlePawSteps(currentSpeed);
+    }
+
+    private void HandlePawSteps(float currentSpeed)
+    {
+        // Only trigger steps if physically moving
+        if (currentSpeed > 0.05f)
+        {
+            stepTimer -= Time.deltaTime;
+
+            if (stepTimer <= 0f)
+            {
+                PlayPawStep();
+
+                // Scale interval based on speed (run = faster steps)
+                float speedMultiplier = walkSpeed / currentSpeed;
+                stepTimer = baseStepInterval * speedMultiplier;
+            }
+        }
+        else
+        {
+            stepTimer = 0f;
+        }
+    }
+
+    private void PlayPawStep()
+    {
+        if (pawStepClips == null || pawStepClips.Length == 0 || catAudioSource == null) return;
+
+        AudioClip clip = pawStepClips[Random.Range(0, pawStepClips.Length)];
+        catAudioSource.pitch = Random.Range(0.9f, 1.15f);
+
+        // Paws are quieter than human boots
+        catAudioSource.PlayOneShot(clip, 0.3f);
+    }
+
+    private void PlayMeow()
+    {
+        if (meowClips == null || meowClips.Length == 0 || catAudioSource == null) return;
+
+        AudioClip clip = meowClips[Random.Range(0, meowClips.Length)];
+        catAudioSource.pitch = Random.Range(0.9f, 1.1f);
+        catAudioSource.PlayOneShot(clip, 0.7f);
     }
 
     public void FeedCat(float reductionAmount)
@@ -96,16 +148,13 @@ public class CatCompanion : MonoBehaviour
             {
                 if (shelf != null && shelf.CanAcceptItem(item.data.itemType))
                 {
-                    // Check how close the item already is to this valid shelf
                     float sqrDistanceToShelf = (item.transform.position - shelf.transform.position).sqrMagnitude;
 
                     if (sqrDistanceToShelf <= sqrIgnoreDist)
                     {
-                        // It's already close enough! Break the shelf loop and check the next item on the ground.
-                        break; 
+                        break;
                     }
 
-                    // We found an item that needs moving
                     targetItem = item;
                     targetShelf = shelf;
                     return true;
@@ -118,7 +167,7 @@ public class CatCompanion : MonoBehaviour
     private IEnumerator FetchRoutine(InteractableItem targetItem, ShelfManager targetShelf)
     {
         isWorking = true;
-        agent.speed = runSpeed; // Set sorting speed
+        agent.speed = runSpeed;
 
         // PHASE 1: Run to the item
         agent.SetDestination(targetItem.transform.position);
@@ -128,14 +177,14 @@ public class CatCompanion : MonoBehaviour
         {
             if (Time.time > timeout || targetItem.currentState != ItemState.OnGround)
             {
-                agent.ResetPath(); // EXPLICIT STOP ON ABORT
+                agent.ResetPath();
                 isWorking = false;
                 yield break;
             }
             yield return null;
         }
 
-        agent.ResetPath(); // EXPLICIT STOP TO PICK UP ITEM
+        agent.ResetPath();
 
         // PHASE 2: Pick it up
         Rigidbody rb = targetItem.GetComponent<Rigidbody>();
@@ -146,6 +195,9 @@ public class CatCompanion : MonoBehaviour
         targetItem.transform.localPosition = Vector3.zero;
 
         GameManager.Instance.UnregisterGroundItem(targetItem);
+
+        // Meow when successfully grabbing a plushie
+        PlayMeow();
 
         // PHASE 3: Run to the shelf
         Vector3 dropPoint = targetShelf.transform.position + (targetShelf.transform.forward * 2f);
@@ -158,7 +210,7 @@ public class CatCompanion : MonoBehaviour
             yield return null;
         }
 
-        agent.ResetPath(); // EXPLICIT STOP TO DROP ITEM
+        agent.ResetPath();
 
         // PHASE 4: Drop the item
         targetItem.transform.SetParent(null);
@@ -178,7 +230,7 @@ public class CatCompanion : MonoBehaviour
 
     private IEnumerator WanderRoutine()
     {
-        agent.speed = walkSpeed; // Set wandering speed
+        agent.speed = walkSpeed;
 
         Vector3 randomDirection = Random.insideUnitSphere * 5f;
         randomDirection += transform.position;
@@ -190,6 +242,6 @@ public class CatCompanion : MonoBehaviour
 
         yield return new WaitForSeconds(Random.Range(3f, 6f));
 
-        agent.ResetPath(); // EXPLICIT STOP AFTER WANDERING
+        agent.ResetPath();
     }
 }

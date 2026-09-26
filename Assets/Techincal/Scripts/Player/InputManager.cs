@@ -12,6 +12,7 @@ public class InputManager : MonoBehaviour
     public event Action<Vector2> OnLookInput;
     public event Action<bool> OnSprintInput;
     public event Action<bool> OnCrouchInput;
+    public event Action OnJumpPressed;
 
     // Interaction Events
     public event Action OnInteractPressed;
@@ -25,7 +26,7 @@ public class InputManager : MonoBehaviour
     public event Action OnAbility4Pressed;
     public event Action OnPausePressed;
 
-    private InputAction IA_Move, IA_Look, IA_Sprint, IA_Crouch;
+    private InputAction IA_Move, IA_Look, IA_Sprint, IA_Crouch, IA_Jump;
     private InputAction IA_Interact, IA_Throw, IA_Cycle;
     private InputAction IA_Ability1, IA_Ability2, IA_Ability3, IA_Ability4, IA_Pause;
 
@@ -41,6 +42,7 @@ public class InputManager : MonoBehaviour
         IA_Look = playerMap.FindAction("Look");
         IA_Sprint = playerMap.FindAction("Sprint");
         IA_Crouch = playerMap.FindAction("Crouch");
+        IA_Jump = playerMap.FindAction("Jump");
 
         IA_Interact = playerMap.FindAction("Interact");
         IA_Throw = playerMap.FindAction("Throw");
@@ -76,6 +78,7 @@ public class InputManager : MonoBehaviour
         OnCrouchInput?.Invoke(IA_Crouch.IsPressed());
 
         // Broadcast single-frame button presses
+        if (IA_Jump.WasPressedThisFrame()) OnJumpPressed?.Invoke();
         if (IA_Interact.WasPressedThisFrame()) OnInteractPressed?.Invoke();
         if (IA_Throw.WasPressedThisFrame()) OnThrowPressed?.Invoke();
 
@@ -87,7 +90,7 @@ public class InputManager : MonoBehaviour
         if (IA_Ability3.WasPressedThisFrame()) OnAbility3Pressed?.Invoke();
         if (IA_Ability4.WasPressedThisFrame()) OnAbility4Pressed?.Invoke();
 
-        // Handle Pausing (Player Map) and Unpausing (UI Map) smoothly
+        // Handle Pausing
         bool pausePressed = IA_Pause != null && IA_Pause.WasPressedThisFrame();
         bool unpausePressed = IA_UnPause != null && IA_UnPause.WasPressedThisFrame();
 

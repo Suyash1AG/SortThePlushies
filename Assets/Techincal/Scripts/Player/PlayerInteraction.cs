@@ -76,15 +76,16 @@ public class PlayerInteraction : MonoBehaviour
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactableLayer))
         {
-            // If clicking a ground item -> Pick up
+            // Pick up ground item
             if (hit.collider.TryGetComponent<InteractableItem>(out InteractableItem item) && item.currentState == ItemState.OnGround)
             {
                 if (inventory.CanAddItem())
                 {
                     inventory.AddItem(item);
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlayGrabSound();
                 }
             }
-            // If clicking a shelf row -> Place
+            // Place item on shelf row
             else if (hit.collider.TryGetComponent<ShelfRow>(out ShelfRow row))
             {
                 if (inventory.heldItems.Count > 0)
@@ -95,6 +96,7 @@ public class PlayerInteraction : MonoBehaviour
                     {
                         InteractableItem itemToPlace = inventory.ExtractCurrentItem();
                         row.PlaceItem(itemToPlace);
+                        if (AudioManager.Instance != null) AudioManager.Instance.PlayPlaceSound();
                     }
                     else
                     {
@@ -102,7 +104,8 @@ public class PlayerInteraction : MonoBehaviour
                     }
                 }
             }
-            else if(hit.collider.TryGetComponent<IInteractable>(out IInteractable interactable))
+            // General Interaction
+            else if (hit.collider.TryGetComponent<IInteractable>(out IInteractable interactable))
             {
                 interactable.Interact();
             }
@@ -113,7 +116,7 @@ public class PlayerInteraction : MonoBehaviour
     {
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
 
-        // If right-clicking a shelf row -> Take
+        // Take item from shelf row
         if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance, interactableLayer))
         {
             if (hit.collider.TryGetComponent<ShelfRow>(out ShelfRow row))
@@ -124,6 +127,8 @@ public class PlayerInteraction : MonoBehaviour
                     if (takenItem != null)
                     {
                         inventory.AddItem(takenItem);
+                        RefreshHoveredShelf();
+                        if (AudioManager.Instance != null) AudioManager.Instance.PlayGrabSound();
                     }
                 }
                 else
@@ -134,10 +139,11 @@ public class PlayerInteraction : MonoBehaviour
             }
         }
 
-        // If not looking at a shelf, throw normally
+        // Throw normally if not looking at a shelf
         if (inventory.heldItems.Count > 0)
         {
             inventory.ThrowCurrentItem(throwForce, playerCamera.transform);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayThrowSound();
         }
     }
 }

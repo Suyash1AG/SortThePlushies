@@ -14,7 +14,6 @@ public class ShelfRow : MonoBehaviour, IInteractable
     public Vector3 spacing = new Vector3(0.5f, 0, -0.5f);
 
     [Header("Visuals")]
-    public GameObject highlightPrefab;
     private GameObject currentHighlight;
     private bool isHovered = false;
 
@@ -33,9 +32,9 @@ public class ShelfRow : MonoBehaviour, IInteractable
         inventory = FindAnyObjectByType<PlayerInventory>();
         placedItems = new InteractableItem[itemsPerRow * depthRows];
 
-        if (highlightPrefab != null)
+        if (parentShelf.highlightPrefab != null)
         {
-            currentHighlight = Instantiate(highlightPrefab, transform);
+            currentHighlight = Instantiate(parentShelf.highlightPrefab, transform);
             currentHighlight.SetActive(false);
         }
     }

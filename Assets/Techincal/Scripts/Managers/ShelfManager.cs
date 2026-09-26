@@ -6,6 +6,9 @@ public class ShelfManager : MonoBehaviour
     [Header("Allowed Types for this Entire Shelf")]
     public List<ItemType> acceptedTypes;
 
+    [Header("Highlight for placeable items in a row")]
+    public GameObject highlightPrefab;
+
     private int originalLayer;
     private int outlineLayer;
 

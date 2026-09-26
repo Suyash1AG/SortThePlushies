@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
@@ -14,6 +15,7 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Toggle crouchToggleUI; // Checked = Toggle, Unchecked = Hold
 
     [Header("Audio UI")]
+    [SerializeField] private AudioMixer mainMixer;
     [SerializeField] private Slider masterSlider;
     [SerializeField] private Slider envSlider;
     [SerializeField] private Slider uiSlider;
@@ -168,8 +170,14 @@ public class SettingsManager : MonoBehaviour
 
     private void ApplyAudio(float master, float env, float ui, float music)
     {
-        // TODO: Hook this up to your Unity AudioMixer parameters when you do the Audio pass
-        AudioListener.volume = master;
+        if (mainMixer == null) return;
+
+        // Convert linear slider values to logarithmic decibels.
+        // We use Mathf.Max(0.0001f) because Log10(0) is -Infinity, which breaks the mixer.
+        mainMixer.SetFloat("MasterVol", Mathf.Log10(Mathf.Max(0.0001f, master)) * 20f);
+        mainMixer.SetFloat("EnvVol", Mathf.Log10(Mathf.Max(0.0001f, env)) * 20f);
+        mainMixer.SetFloat("UIVol", Mathf.Log10(Mathf.Max(0.0001f, ui)) * 20f);
+        mainMixer.SetFloat("MusicVol", Mathf.Log10(Mathf.Max(0.0001f, music)) * 20f);
     }
 
     private void ApplyGraphics(int qualityIndex, bool isFullscreen, bool isVsync, int resIndex)

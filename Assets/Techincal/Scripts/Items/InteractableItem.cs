@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class InteractableItem : MonoBehaviour, IInteractable
 {
-    [Header("Refrences")]
+    [Header("References")]
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Collider col;
     [SerializeField] private MeshRenderer itemRenderer;
@@ -11,10 +11,10 @@ public class InteractableItem : MonoBehaviour, IInteractable
     [HideInInspector] public int activeTweenId = -1;
     [HideInInspector] public bool isTaped = false;
 
-    private bool wasKinematicBeforeHover = false;
     private float originalY;
     private int originalLayer;
     private int outlineLayer;
+    private float lastImpactTime;
 
     public ItemData data;
     public ItemState currentState = ItemState.OnGround;
@@ -23,7 +23,6 @@ public class InteractableItem : MonoBehaviour, IInteractable
 
     private void Start()
     {
-        // Cache the original layer where your item starts (e.g., "Interactable")
         if (itemRenderer != null)
         {
             originalLayer = itemRenderer.gameObject.layer;
@@ -37,17 +36,14 @@ public class InteractableItem : MonoBehaviour, IInteractable
 
         if (rb != null)
         {
-            wasKinematicBeforeHover = rb.isKinematic;
             rb.isKinematic = true;
         }
 
-        // Swap Layer
         if (itemRenderer != null && outlineLayer != -1)
         {
             itemRenderer.gameObject.layer = outlineLayer;
         }
 
-        // Cache the floor height
         originalY = transform.position.y;
 
         activeTweenId = LeanTween.moveY(gameObject, originalY + 2f, 1.5f)
@@ -59,25 +55,21 @@ public class InteractableItem : MonoBehaviour, IInteractable
     {
         bool wasHovering = (activeTweenId != -1);
 
-        // 1. Kill the ping-pong hover
         if (wasHovering)
         {
             LeanTween.cancel(activeTweenId);
             activeTweenId = -1;
         }
 
-        // Revert Layer
         if (itemRenderer != null)
         {
             itemRenderer.gameObject.layer = originalLayer;
         }
 
-        // 3. Smoothly drop it back down (Only if it's still on the floor and wasn't picked up mid-air)
         if (wasHovering && currentState == ItemState.OnGround && !isTaped)
         {
             LeanTween.moveY(gameObject, originalY, 0.5f).setEaseOutQuad().setOnComplete(() =>
             {
-                // Once it touches down, wake up the physics engine
                 if (rb != null && currentState == ItemState.OnGround)
                 {
                     rb.isKinematic = false;
@@ -90,7 +82,7 @@ public class InteractableItem : MonoBehaviour, IInteractable
     public void UpdatePhysics(ItemState state)
     {
         currentState = state;
-        ResetVisuals(); // Instantly strips visuals if picked up mid-hover
+        ResetVisuals();
 
         if (state == ItemState.InHand || state == ItemState.HiddenInInventory || state == ItemState.CorrectlyPlacedOnShelf || state == ItemState.IncorrectlyPlacedOnShelf)
         {
@@ -110,6 +102,18 @@ public class InteractableItem : MonoBehaviour, IInteractable
         {
             currentState = ItemState.OnGround;
             GameManager.Instance.RegisterGroundItem(this);
+        }
+
+        // Global dynamic impact audio
+        if (AudioManager.Instance != null)
+        {
+            float impactForce = collision.relativeVelocity.sqrMagnitude;
+
+            if (impactForce > 0.5f && Time.time > lastImpactTime + 0.1f)
+            {
+                AudioManager.Instance.PlayItemImpact(transform.position, impactForce);
+                lastImpactTime = Time.time;
+            }
         }
     }
 

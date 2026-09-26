@@ -24,8 +24,8 @@ public class PlayerAbilities : MonoBehaviour
     private bool isTapeOnCooldown = false;
 
     [Header("Tape Visuals")]
-    [SerializeField] private LineRenderer tapeLine; // Drag your LineRenderer component here
-    [SerializeField] private Transform leftHandPoint; // The origin point for the tape
+    [SerializeField] private LineRenderer tapeLine;
+    [SerializeField] private Transform leftHandPoint;
 
     [Header("Ability 4: Scanner")]
     public float scannerCooldown = 12f;
@@ -34,6 +34,37 @@ public class PlayerAbilities : MonoBehaviour
 
     private InputManager inputManager;
     private PlayerInventory inventory;
+
+    // Cached WaitForSeconds to prevent memory allocation during runtime
+    private WaitForSeconds waitForPiperDuration;
+    private WaitForSeconds waitForPiperCooldown;
+
+    private WaitForSeconds waitForMagnetPullSpeed;
+    private WaitForSeconds waitForMagnetCooldown;
+
+    private WaitForSeconds waitForTapeShootDuration;
+    private WaitForSeconds waitForTapePullDuration;
+    private WaitForSeconds waitForTapeCooldown;
+
+    private WaitForSeconds waitForScannerDuration;
+    private WaitForSeconds waitForScannerCooldown;
+
+    private void Awake()
+    {
+        // Cache all durations and cooldown calculations once at startup
+        waitForPiperDuration = new WaitForSeconds(piperDuration);
+        waitForPiperCooldown = new WaitForSeconds(piperCooldown - piperDuration);
+
+        waitForMagnetPullSpeed = new WaitForSeconds(magnetPullSpeed);
+        waitForMagnetCooldown = new WaitForSeconds(magnetCooldown);
+
+        waitForTapeShootDuration = new WaitForSeconds(tapeShootDuration);
+        waitForTapePullDuration = new WaitForSeconds(tapePullDuration);
+        waitForTapeCooldown = new WaitForSeconds(tapeCooldown - (tapeShootDuration + tapePullDuration));
+
+        waitForScannerDuration = new WaitForSeconds(scannerDuration);
+        waitForScannerCooldown = new WaitForSeconds(scannerCooldown - scannerDuration);
+    }
 
     private void Start()
     {
@@ -70,7 +101,7 @@ public class PlayerAbilities : MonoBehaviour
         if (inventory.heldItems.Count == 0)
         {
             if (UIManager.Instance != null) UIManager.Instance.ShowPrompt("<color=red>Hold a plushie to play a tune!</color>");
-            return; 
+            return;
         }
 
         StartCoroutine(PiedPiperRoutine());
@@ -100,7 +131,7 @@ public class PlayerAbilities : MonoBehaviour
         }
 
         // 3. Wait for the duration of the song
-        yield return new WaitForSeconds(piperDuration);
+        yield return waitForPiperDuration;
 
         // 4. Clean up the hover effects gracefully
         foreach (InteractableItem item in affectedItems)
@@ -109,7 +140,7 @@ public class PlayerAbilities : MonoBehaviour
         }
 
         // 5. Finish cooldown
-        yield return new WaitForSeconds(piperCooldown - piperDuration);
+        yield return waitForPiperCooldown;
         isPiperOnCooldown = false;
     }
 
@@ -142,7 +173,7 @@ public class PlayerAbilities : MonoBehaviour
 
         // Define the target type based on the active held item
         ItemType targetType = inventory.heldItems[inventory.ActiveIndex].data.itemType;
-
+        
         List<InteractableItem> validItems = new List<InteractableItem>();
         foreach (InteractableItem item in GameManager.Instance.groundItems)
         {
@@ -175,15 +206,16 @@ public class PlayerAbilities : MonoBehaviour
                 {
                     if (col != null) col.enabled = true;
                     inventory.AddItem(item);
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlayGrabSound();
                 });
 
             itemsPulled++;
 
             // 3. Sequential pulling: Wait for the current item to arrive before starting the next
-            yield return new WaitForSeconds(magnetPullSpeed);
+            yield return waitForMagnetPullSpeed;
         }
 
-        yield return new WaitForSeconds(magnetCooldown);
+        yield return waitForMagnetCooldown;
         isMagnetOnCooldown = false;
     }
 
@@ -253,7 +285,7 @@ public class PlayerAbilities : MonoBehaviour
                     tapeLine.SetPosition(1, val);
                 });
 
-            yield return new WaitForSeconds(tapeShootDuration);
+            yield return waitForTapeShootDuration;
 
             // 3. PHASE 2: Retract Tape & Drag Items
             int itemsPulled = 0;
@@ -295,11 +327,11 @@ public class PlayerAbilities : MonoBehaviour
                 })
                 .setOnComplete(() => tapeLine.enabled = false);
 
-            yield return new WaitForSeconds(tapePullDuration);
+            yield return waitForTapePullDuration;
         }
 
         // 4. Finish Cooldown
-        yield return new WaitForSeconds(tapeCooldown - (tapeShootDuration + tapePullDuration));
+        yield return waitForTapeCooldown;
         isTapeOnCooldown = false;
     }
 
@@ -323,7 +355,7 @@ public class PlayerAbilities : MonoBehaviour
         isScannerOnCooldown = true;
         UIManager.Instance?.TriggerCooldown(4, scannerCooldown);
 
-        // 1. Get the type of the currently held plushie
+        // 1. Get the type of the currently held item
         ItemType searchType = inventory.heldItems[inventory.ActiveIndex].data.itemType;
         List<ShelfManager> highlightedShelves = new List<ShelfManager>();
 
@@ -338,7 +370,7 @@ public class PlayerAbilities : MonoBehaviour
         }
 
         // 3. Keep the matching shelves glowing
-        yield return new WaitForSeconds(scannerDuration);
+        yield return waitForScannerDuration;
 
         // 4. Turn off the highlights safely
         foreach (ShelfManager shelf in highlightedShelves)
@@ -347,7 +379,7 @@ public class PlayerAbilities : MonoBehaviour
         }
 
         // 5. Finish cooldown
-        yield return new WaitForSeconds(scannerCooldown - scannerDuration);
+        yield return waitForScannerCooldown;
         isScannerOnCooldown = false;
     }
 }
