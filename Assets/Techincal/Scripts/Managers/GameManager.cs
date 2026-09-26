@@ -17,12 +17,6 @@ public class GameManager : MonoBehaviour
     public int totalRows = 0;
     public int filledRows = 0;
 
-    [Header("Global Materials")]
-    public Material masterItemBaseMaterial;
-    public Material masterItemHighlightMaterial;
-    public Material masterShelfBaseMaterial;
-    public Material masterShelfHighlightMaterial;
-
     [Header("Global Item Tracking"), HideInInspector]
     public List<InteractableItem> groundItems = new List<InteractableItem>();
 

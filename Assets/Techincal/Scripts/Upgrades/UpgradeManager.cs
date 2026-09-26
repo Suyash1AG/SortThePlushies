@@ -17,6 +17,7 @@ public class UpgradeManager : MonoBehaviour
     public bool hasScanner = false;
 
     [Header("Companion")]
+    [SerializeField] private CatCompanion cat;
     public bool hasCat = false;
     public int feedCatLevel = 0;
 
@@ -89,8 +90,14 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.Magnet: hasMagnet = true; break;
             case UpgradeType.StickyTape: hasStickyTape = true; break;
             case UpgradeType.Scanner: hasScanner = true; break;
-            case UpgradeType.Cat: hasCat = true; break;
-            case UpgradeType.FeedCat: feedCatLevel++; break;
+            case UpgradeType.Cat:
+                hasCat = true;
+                cat.gameObject.SetActive(true);
+                break;
+            case UpgradeType.FeedCat:
+                feedCatLevel++;
+                cat.FeedCat(1f);
+                break;
         }
         return true;
     }

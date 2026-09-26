@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1354359602606598605}
   - component: {fileID: 3300510482040432015}
   - component: {fileID: 2615028651809159409}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: TestBunny
   m_TagString: Untagged
   m_Icon: {fileID: 0}

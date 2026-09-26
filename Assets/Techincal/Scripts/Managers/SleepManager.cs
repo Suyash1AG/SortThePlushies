@@ -6,10 +6,11 @@ public class SleepManager : MonoBehaviour
     public static SleepManager Instance { get; private set; }
 
     [Header("Settings")]
-    public Transform player;
-    public float activeRadius = 10f;
-    public float sleepRadius = 15f;
-    public float checkInterval = 0.5f;
+    [SerializeField] private Transform player;
+    [SerializeField] private Transform cat;
+    [SerializeField] private float activeRadius = 5f;
+    [SerializeField] private float sleepRadius = 10f;
+    [SerializeField] private float checkInterval = 0.5f;
 
     private WaitForSeconds waitInterval;
 
@@ -41,6 +42,11 @@ public class SleepManager : MonoBehaviour
             if (player == null || GameManager.Instance == null) continue;
 
             Vector3 playerPos = player.position;
+
+            // Check if the cat is actually spawned and active in the scene
+            bool hasCat = (cat != null && cat.gameObject.activeInHierarchy);
+            Vector3 catPos = hasCat ? cat.position : Vector3.zero;
+
             float sqrWake = activeRadius * activeRadius;
             float sqrSleep = sleepRadius * sleepRadius;
 
@@ -54,7 +60,12 @@ public class SleepManager : MonoBehaviour
                 Rigidbody rb = item.GetComponent<Rigidbody>();
                 if (rb == null) continue;
 
-                float sqrDist = (item.transform.position - playerPos).sqrMagnitude;
+                // Calculate distance to both entities
+                float sqrDistToPlayer = (item.transform.position - playerPos).sqrMagnitude;
+                float sqrDistToCat = hasCat ? (item.transform.position - catPos).sqrMagnitude : float.MaxValue;
+
+                // Use the distance of whoever is closest to the item
+                float sqrDist = Mathf.Min(sqrDistToPlayer, sqrDistToCat);
 
                 if (sqrDist > sqrSleep)
                 {

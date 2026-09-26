@@ -10,13 +10,26 @@ public class InteractableItem : MonoBehaviour, IInteractable
     [Header("Ability States")]
     [HideInInspector] public int activeTweenId = -1;
     [HideInInspector] public bool isTaped = false;
+
     private bool wasKinematicBeforeHover = false;
     private float originalY;
+    private int originalLayer;
+    private int outlineLayer;
 
     public ItemData data;
     public ItemState currentState = ItemState.OnGround;
 
     [HideInInspector] public ShelfRow currentRow;
+
+    private void Start()
+    {
+        // Cache the original layer where your item starts (e.g., "Interactable")
+        if (itemRenderer != null)
+        {
+            originalLayer = itemRenderer.gameObject.layer;
+        }
+        outlineLayer = LayerMask.NameToLayer("OutlinedInteractable");
+    }
 
     public void StartPiedPiperHover()
     {
@@ -28,13 +41,14 @@ public class InteractableItem : MonoBehaviour, IInteractable
             rb.isKinematic = true;
         }
 
-        // Direct swap using sharedMaterial (keeps instancing intact)
-        if (itemRenderer != null && GameManager.Instance != null)
+        // Swap Layer
+        if (itemRenderer != null && outlineLayer != -1)
         {
-            itemRenderer.sharedMaterial = GameManager.Instance.masterItemHighlightMaterial;
+            itemRenderer.gameObject.layer = outlineLayer;
         }
 
-        originalY = transform.position.y; // Cache the floor height
+        // Cache the floor height
+        originalY = transform.position.y;
 
         activeTweenId = LeanTween.moveY(gameObject, originalY + 2f, 1.5f)
             .setLoopPingPong()
@@ -52,10 +66,10 @@ public class InteractableItem : MonoBehaviour, IInteractable
             activeTweenId = -1;
         }
 
-        // 2. Revert the material back using sharedMaterial
-        if (itemRenderer != null && GameManager.Instance != null && GameManager.Instance.masterItemBaseMaterial != null)
+        // Revert Layer
+        if (itemRenderer != null)
         {
-            itemRenderer.sharedMaterial = GameManager.Instance.masterItemBaseMaterial;
+            itemRenderer.gameObject.layer = originalLayer;
         }
 
         // 3. Smoothly drop it back down (Only if it's still on the floor and wasn't picked up mid-air)

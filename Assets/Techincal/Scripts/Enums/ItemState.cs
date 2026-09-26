@@ -5,5 +5,6 @@ public enum ItemState
     HiddenInInventory,
     CorrectlyPlacedOnShelf,
     IncorrectlyPlacedOnShelf,
-    Thrown
+    Thrown,
+    PickedByCompanion
 }
