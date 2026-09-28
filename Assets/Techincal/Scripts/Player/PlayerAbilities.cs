@@ -1,6 +1,7 @@
-using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
 
 [RequireComponent(typeof(PlayerInventory))]
 public class PlayerAbilities : MonoBehaviour
@@ -31,6 +32,13 @@ public class PlayerAbilities : MonoBehaviour
     public float scannerCooldown = 12f;
     public float scannerDuration = 5f;
     private bool isScannerOnCooldown = false;
+
+    [Header("Ability Audio")]
+    [SerializeField] private AudioClip piperSongClip;
+    [SerializeField] private AudioClip magnetHumClip;
+    [SerializeField] private AudioClip tapeShootClip;
+    [SerializeField] private AudioClip tapePullClip;
+    [SerializeField] private AudioClip scannerPingClip;
 
     private InputManager inputManager;
     private PlayerInventory inventory;
@@ -93,9 +101,7 @@ public class PlayerAbilities : MonoBehaviour
 
     private void TryUsePiedPiper()
     {
-        // Check if unlocked (Swap 'hasScanner' with your actual UpgradeManager boolean for Piper!)
         if (UpgradeManager.Instance == null || !UpgradeManager.Instance.hasPiedPiper) return;
-        
         if (isPiperOnCooldown) return;
 
         if (inventory.heldItems.Count == 0)
@@ -104,42 +110,46 @@ public class PlayerAbilities : MonoBehaviour
             return;
         }
 
-        StartCoroutine(PiedPiperRoutine());
-    }
-
-    private IEnumerator PiedPiperRoutine()
-    {
-        isPiperOnCooldown = true;
-        UIManager.Instance?.TriggerCooldown(1, piperCooldown);
-
-        // 1. Identify the search target
-        InteractableItem currentItem = inventory.heldItems[inventory.ActiveIndex];
-        ItemType searchType = currentItem.data.itemType;
-
-        // Optional: Play your Music Box audio clip here!
-
+        ItemType searchType = inventory.heldItems[inventory.ActiveIndex].data.itemType;
         List<InteractableItem> affectedItems = new List<InteractableItem>();
 
-        // 2. Find matches and trigger the hover
         foreach (InteractableItem groundItem in GameManager.Instance.groundItems)
         {
-            if (groundItem.data.itemType == searchType && groundItem.currentState == ItemState.OnGround)
+            if (groundItem != null && groundItem.data.itemType == searchType && groundItem.currentState == ItemState.OnGround)
             {
-                groundItem.StartPiedPiperHover();
                 affectedItems.Add(groundItem);
             }
         }
 
-        // 3. Wait for the duration of the song
+        if (affectedItems.Count == 0)
+        {
+            if (UIManager.Instance != null) UIManager.Instance.ShowPrompt("<color=red>No matching items around!</color>");
+            return;
+        }
+
+        StartCoroutine(PiedPiperRoutine(affectedItems));
+    }
+
+    private IEnumerator PiedPiperRoutine(List<InteractableItem> affectedItems)
+    {
+        isPiperOnCooldown = true;
+        UIManager.Instance?.TriggerCooldown(1, piperCooldown);
+
+        if (AudioManager.Instance != null && piperSongClip != null)
+            AudioManager.Instance.PlayPlayerSFX(piperSongClip, 1f);
+
+        foreach (InteractableItem item in affectedItems)
+        {
+            item.StartPiedPiperHover();
+        }
+
         yield return waitForPiperDuration;
 
-        // 4. Clean up the hover effects gracefully
         foreach (InteractableItem item in affectedItems)
         {
             if (item != null) item.ResetVisuals();
         }
 
-        // 5. Finish cooldown
         yield return waitForPiperCooldown;
         isPiperOnCooldown = false;
     }
@@ -149,7 +159,6 @@ public class PlayerAbilities : MonoBehaviour
         if (UpgradeManager.Instance == null || !UpgradeManager.Instance.hasMagnet) return;
         if (isMagnetOnCooldown) return;
 
-        // 1. Guard check: We need an item in hand to know what type to magnetize
         if (inventory.heldItems.Count == 0)
         {
             if (UIManager.Instance != null) UIManager.Instance.ShowPrompt("<color=red>Hold a plushie to match its type!</color>");
@@ -163,26 +172,33 @@ public class PlayerAbilities : MonoBehaviour
             return;
         }
 
-        StartCoroutine(MagnetRoutine(availableSpace));
-    }
-
-    private IEnumerator MagnetRoutine(int maxToPull)
-    {
-        isMagnetOnCooldown = true;
-        UIManager.Instance?.TriggerCooldown(2, magnetCooldown);
-
-        // Define the target type based on the active held item
         ItemType targetType = inventory.heldItems[inventory.ActiveIndex].data.itemType;
-        
         List<InteractableItem> validItems = new List<InteractableItem>();
+
         foreach (InteractableItem item in GameManager.Instance.groundItems)
         {
-            // 2. Filter strictly for items that match the targetType
             if (item != null && item.currentState == ItemState.OnGround && item.data.itemType == targetType)
             {
                 validItems.Add(item);
             }
         }
+
+        if (validItems.Count == 0)
+        {
+            if (UIManager.Instance != null) UIManager.Instance.ShowPrompt("<color=red>No matching items to pull!</color>");
+            return;
+        }
+
+        StartCoroutine(MagnetRoutine(availableSpace, validItems));
+    }
+
+    private IEnumerator MagnetRoutine(int maxToPull, List<InteractableItem> validItems)
+    {
+        isMagnetOnCooldown = true;
+        UIManager.Instance?.TriggerCooldown(2, magnetCooldown);
+
+        if (AudioManager.Instance != null && magnetHumClip != null)
+            AudioManager.Instance.PlayPlayerSFX(magnetHumClip, 0.8f);
 
         validItems.Sort((a, b) =>
             Vector3.Distance(transform.position, a.transform.position)
@@ -210,8 +226,6 @@ public class PlayerAbilities : MonoBehaviour
                 });
 
             itemsPulled++;
-
-            // 3. Sequential pulling: Wait for the current item to arrive before starting the next
             yield return waitForMagnetPullSpeed;
         }
 
@@ -221,58 +235,56 @@ public class PlayerAbilities : MonoBehaviour
 
     private void TryUseStickyTape()
     {
-        // Replace 'hasStickyTape' with your actual UpgradeManager boolean!
         if (UpgradeManager.Instance == null || !UpgradeManager.Instance.hasStickyTape) return;
         if (isTapeOnCooldown) return;
 
         Camera cam = Camera.main;
         if (cam == null) return;
 
-        // 1. Raycast to find where the player is aiming
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
-        // Raycast against the environment/floor (You might need to specify your layer mask here)
         if (Physics.Raycast(ray, out RaycastHit hit, 20f))
         {
-            StartCoroutine(StickyTapeRoutine(hit.point));
+            List<InteractableItem> validItems = new List<InteractableItem>();
+            float sqrRadius = tapeRadius * tapeRadius;
+
+            foreach (InteractableItem item in GameManager.Instance.groundItems)
+            {
+                if (item != null && item.currentState == ItemState.OnGround)
+                {
+                    if ((item.transform.position - hit.point).sqrMagnitude <= sqrRadius)
+                    {
+                        validItems.Add(item);
+                    }
+                }
+            }
+
+            if (validItems.Count == 0)
+            {
+                if (UIManager.Instance != null) UIManager.Instance.ShowPrompt("<color=red>No items in range!</color>");
+                return;
+            }
+
+            StartCoroutine(StickyTapeRoutine(hit.point, validItems));
         }
     }
 
-    private IEnumerator StickyTapeRoutine(Vector3 hitPoint)
+    private IEnumerator StickyTapeRoutine(Vector3 hitPoint, List<InteractableItem> validItems)
     {
         isTapeOnCooldown = true;
         UIManager.Instance?.TriggerCooldown(3, tapeCooldown);
 
-        // 1. Find and sort the closest ground items within radius
-        List<InteractableItem> validItems = new List<InteractableItem>();
-        float sqrRadius = tapeRadius * tapeRadius;
-
-        foreach (InteractableItem item in GameManager.Instance.groundItems)
-        {
-            if (item != null && item.currentState == ItemState.OnGround)
-            {
-                if ((item.transform.position - hitPoint).sqrMagnitude <= sqrRadius)
-                {
-                    validItems.Add(item);
-                }
-            }
-        }
+        if (AudioManager.Instance != null && tapeShootClip != null)
+            AudioManager.Instance.PlayPlayerSFX(tapeShootClip, 1f, Random.Range(0.9f, 1.1f));
 
         validItems.Sort((a, b) =>
             (a.transform.position - hitPoint).sqrMagnitude
             .CompareTo((b.transform.position - hitPoint).sqrMagnitude)
         );
 
-        // Flatten the camera's forward direction so the drop distance is always consistent
         Camera cam = Camera.main;
-        Vector3 flatCamForward = cam.transform.forward;
-        flatCamForward.y = 0;
-        flatCamForward.Normalize();
+        Vector3 dropPoint = cam.transform.position + (cam.transform.forward * 1.5f);
 
-        // Calculate the drop point relative to where the camera is physically pointing
-        Vector3 dropPoint = transform.position + (flatCamForward * 1.5f) + (Vector3.up * 1f);
-
-        // 2. PHASE 1: Shoot Tape Out
         if (tapeLine != null && leftHandPoint != null)
         {
             tapeLine.enabled = true;
@@ -280,14 +292,15 @@ public class PlayerAbilities : MonoBehaviour
             LeanTween.value(gameObject, leftHandPoint.position, hitPoint, tapeShootDuration)
                 .setOnUpdate((Vector3 val) =>
                 {
-                    // Update start point dynamically in case player is walking
                     tapeLine.SetPosition(0, leftHandPoint.position);
                     tapeLine.SetPosition(1, val);
                 });
 
             yield return waitForTapeShootDuration;
 
-            // 3. PHASE 2: Retract Tape & Drag Items
+            if (AudioManager.Instance != null && tapePullClip != null)
+                AudioManager.Instance.PlayPlayerSFX(tapePullClip, 1f, Random.Range(0.9f, 1.1f));
+
             int itemsPulled = 0;
             foreach (InteractableItem item in validItems)
             {
@@ -295,7 +308,6 @@ public class PlayerAbilities : MonoBehaviour
 
                 item.UpdatePhysics(ItemState.InHand);
 
-                // Add a small random offset so they don't arrive perfectly inside each other
                 Vector3 randomOffset = new Vector3(Random.Range(-0.4f, 0.4f), Random.Range(0f, 0.5f), Random.Range(-0.4f, 0.4f));
                 Vector3 itemDropPoint = dropPoint + randomOffset;
 
@@ -306,11 +318,8 @@ public class PlayerAbilities : MonoBehaviour
                         Rigidbody rb = item.GetComponent<Rigidbody>();
                         if (rb != null)
                         {
-                            // Kill any weird momentum to stop the bouncing
                             rb.linearVelocity = Vector3.zero;
                             rb.angularVelocity = Vector3.zero;
-
-                            // Apply a very gentle nudge instead of a hard impulse
                             rb.AddForce(randomOffset.normalized * 0.5f, ForceMode.Impulse);
                         }
                     });
@@ -318,7 +327,6 @@ public class PlayerAbilities : MonoBehaviour
                 itemsPulled++;
             }
 
-            // Animate the tape retracting with the items
             LeanTween.value(gameObject, hitPoint, dropPoint, tapePullDuration)
                 .setOnUpdate((Vector3 val) =>
                 {
@@ -330,14 +338,12 @@ public class PlayerAbilities : MonoBehaviour
             yield return waitForTapePullDuration;
         }
 
-        // 4. Finish Cooldown
         yield return waitForTapeCooldown;
         isTapeOnCooldown = false;
     }
 
     private void TryUseScanner()
     {
-        // Replace 'hasScanner' with your actual UpgradeManager boolean!
         if (UpgradeManager.Instance == null || !UpgradeManager.Instance.hasScanner) return;
         if (isScannerOnCooldown) return;
 
@@ -347,38 +353,48 @@ public class PlayerAbilities : MonoBehaviour
             return;
         }
 
-        StartCoroutine(ScannerRoutine());
-    }
-
-    private IEnumerator ScannerRoutine()
-    {
-        isScannerOnCooldown = true;
-        UIManager.Instance?.TriggerCooldown(4, scannerCooldown);
-
-        // 1. Get the type of the currently held item
         ItemType searchType = inventory.heldItems[inventory.ActiveIndex].data.itemType;
         List<ShelfManager> highlightedShelves = new List<ShelfManager>();
 
-        // 2. Scan the global shelf manager list
         foreach (ShelfManager shelf in GameManager.Instance.allShelves)
         {
-            if (shelf != null && shelf.CanAcceptItem(searchType))
+            if (shelf != null && shelf.HasAvailableSpace(searchType))
             {
-                shelf.StartHighlight();
                 highlightedShelves.Add(shelf);
             }
         }
 
-        // 3. Keep the matching shelves glowing
+        if (highlightedShelves.Count == 0)
+        {
+            if (UIManager.Instance != null) UIManager.Instance.ShowPrompt("<color=red>No matching shelves found!</color>");
+            return;
+        }
+
+        StartCoroutine(ScannerRoutine(highlightedShelves));
+    }
+
+    private IEnumerator ScannerRoutine(List<ShelfManager> highlightedShelves)
+    {
+        isScannerOnCooldown = true;
+        UIManager.Instance?.TriggerCooldown(4, scannerCooldown);
+
+        if (AudioManager.Instance != null && scannerPingClip != null) 
+            AudioManager.Instance.PlayPlayerSFX(scannerPingClip, 1f);
+
+        // Turn them on using the list we already built!
+        foreach (ShelfManager shelf in highlightedShelves)
+        {
+            if (shelf != null) shelf.StartHighlight();
+        }
+
         yield return waitForScannerDuration;
 
-        // 4. Turn off the highlights safely
+        // Turn them off
         foreach (ShelfManager shelf in highlightedShelves)
         {
             if (shelf != null) shelf.StopHighlight();
         }
 
-        // 5. Finish cooldown
         yield return waitForScannerCooldown;
         isScannerOnCooldown = false;
     }

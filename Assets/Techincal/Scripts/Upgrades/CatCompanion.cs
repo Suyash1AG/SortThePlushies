@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(NavMeshAgent))]
 public class CatCompanion : MonoBehaviour
@@ -31,7 +32,9 @@ public class CatCompanion : MonoBehaviour
     private WaitForSeconds waitForOneSecond;
     private WaitForSeconds waitForTwoSeconds;
 
-    // Animation Hashes for performance
+    // Blacklist to prevent the cat from getting stuck in an infinite loop targeting an unreachable item
+    private HashSet<InteractableItem> unreachableItems = new HashSet<InteractableItem>();
+
     private static readonly int SpeedParam = Animator.StringToHash("Speed");
 
     private void Awake()
@@ -64,7 +67,6 @@ public class CatCompanion : MonoBehaviour
 
     private void HandlePawSteps(float currentSpeed)
     {
-        // Only trigger steps if physically moving
         if (currentSpeed > 0.05f)
         {
             stepTimer -= Time.deltaTime;
@@ -72,8 +74,6 @@ public class CatCompanion : MonoBehaviour
             if (stepTimer <= 0f)
             {
                 PlayPawStep();
-
-                // Scale interval based on speed (run = faster steps)
                 float speedMultiplier = walkSpeed / currentSpeed;
                 stepTimer = baseStepInterval * speedMultiplier;
             }
@@ -90,8 +90,6 @@ public class CatCompanion : MonoBehaviour
 
         AudioClip clip = pawStepClips[Random.Range(0, pawStepClips.Length)];
         catAudioSource.pitch = Random.Range(0.9f, 1.15f);
-
-        // Paws are quieter than human boots
         catAudioSource.PlayOneShot(clip, 0.3f);
     }
 
@@ -142,7 +140,8 @@ public class CatCompanion : MonoBehaviour
 
         foreach (InteractableItem item in GameManager.Instance.groundItems)
         {
-            if (item == null || item.currentState != ItemState.OnGround) continue;
+            // Ignore items that are null, not on the ground, or currently blacklisted as unreachable
+            if (item == null || item.currentState != ItemState.OnGround || unreachableItems.Contains(item)) continue;
 
             foreach (ShelfManager shelf in GameManager.Instance.allShelves)
             {
@@ -173,6 +172,9 @@ public class CatCompanion : MonoBehaviour
         agent.SetDestination(targetItem.transform.position);
 
         float timeout = Time.time + 10f;
+        float stuckTimer = 0f;
+        Vector3 lastPos = transform.position;
+
         while (Vector3.Distance(transform.position, targetItem.transform.position) > agent.stoppingDistance + 0.5f)
         {
             if (Time.time > timeout || targetItem.currentState != ItemState.OnGround)
@@ -181,6 +183,27 @@ public class CatCompanion : MonoBehaviour
                 isWorking = false;
                 yield break;
             }
+
+            // Stuck detection: If the cat hasn't physically moved much over time
+            if ((transform.position - lastPos).sqrMagnitude < 0.01f)
+            {
+                stuckTimer += Time.deltaTime;
+                if (stuckTimer >= 3f)
+                {
+                    // Blacklist the item so the cat doesn't immediately target it again
+                    unreachableItems.Add(targetItem);
+                    agent.ResetPath();
+                    isWorking = false;
+                    yield break;
+                }
+            }
+            else
+            {
+                // Reset the stuck timer if the cat is moving properly
+                lastPos = transform.position;
+                stuckTimer = 0f;
+            }
+
             yield return null;
         }
 
@@ -195,8 +218,6 @@ public class CatCompanion : MonoBehaviour
         targetItem.transform.localPosition = Vector3.zero;
 
         GameManager.Instance.UnregisterGroundItem(targetItem);
-
-        // Meow when successfully grabbing a plushie
         PlayMeow();
 
         // PHASE 3: Run to the shelf
@@ -231,6 +252,10 @@ public class CatCompanion : MonoBehaviour
     private IEnumerator WanderRoutine()
     {
         agent.speed = walkSpeed;
+
+        // If the cat is wandering, it means there were no valid fetch targets left.
+        // We clear the blacklist here so it can retry unreachable items later in case they fell down.
+        unreachableItems.Clear();
 
         Vector3 randomDirection = Random.insideUnitSphere * 5f;
         randomDirection += transform.position;

@@ -22,6 +22,14 @@ public class AudioManager : MonoBehaviour
     [Header("Item Audio (3D)")]
     [SerializeField] private AudioClip[] defaultImpactClips;
 
+    [Header("UI Audio")]
+    [SerializeField] private AudioClip uiHoverClip;
+    [SerializeField] private AudioClip uiClickClip;
+    [SerializeField] private AudioClip uiSuccessClip;
+    [SerializeField] private AudioClip uiCooldownReadyClip;
+
+    private AudioSource uiSource;
+    private AudioSource player2DSource;
     private AudioSource bgmSource;
     private Queue<AudioSource> sfxPool = new Queue<AudioSource>();
 
@@ -46,14 +54,28 @@ public class AudioManager : MonoBehaviour
         bgmSource = bgmObj.AddComponent<AudioSource>();
         bgmSource.outputAudioMixerGroup = bgmGroup;
         bgmSource.loop = true;
-        bgmSource.spatialBlend = 0f;
+        bgmSource.spatialBlend = 0f; 
 
-        // 2. Setup SFX / UI Pool
+        // 2. Setup Dedicated UI Source (2D)
+        GameObject uiObj = new GameObject("UI_Source");
+        uiObj.transform.SetParent(transform);
+        uiSource = uiObj.AddComponent<AudioSource>();
+        uiSource.outputAudioMixerGroup = uiGroup;
+        uiSource.spatialBlend = 0f;
+
+        // 3. Setup Dedicated Player Action Source (2D)
+        GameObject playerObj = new GameObject("Player2D_Source");
+        playerObj.transform.SetParent(transform);
+        player2DSource = playerObj.AddComponent<AudioSource>();
+        player2DSource.outputAudioMixerGroup = sfxGroup;
+        player2DSource.spatialBlend = 0f;
+
+        // 4. Setup 3D Physics SFX Pool (Only items use this now)
         for (int i = 0; i < sfxPoolSize; i++)
         {
             GameObject sfxObj = new GameObject($"Pooled_AudioSource_{i}");
             sfxObj.transform.SetParent(transform);
-
+            
             AudioSource source = sfxObj.AddComponent<AudioSource>();
             source.playOnAwake = false;
             sfxPool.Enqueue(source);
@@ -71,16 +93,11 @@ public class AudioManager : MonoBehaviour
 
     public void PlayUI(AudioClip clip, float volume = 1f)
     {
-        if (clip == null) return;
-
-        AudioSource source = GetNextSource();
-        source.outputAudioMixerGroup = uiGroup;
-        source.spatialBlend = 0f; // 2D (Not spatialized)
-        source.pitch = 1f;
-        source.volume = volume;
-
-        source.clip = clip;
-        source.Play();
+        if (clip == null || uiSource == null) return;
+        
+        // PlayOneShot allows multiple UI sounds (clicks, hovers, success) to overlap 
+        // on this single AudioSource without cutting each other off.
+        uiSource.PlayOneShot(clip, volume);
     }
 
     public void PlaySFX(AudioClip clip, Vector3 position, float volume = 1f, float pitch = 1f)
@@ -114,15 +131,10 @@ public class AudioManager : MonoBehaviour
     // --- 2D Player Action Audio ---
     public void PlayPlayerSFX(AudioClip clip, float volume = 1f, float pitch = 1f)
     {
-        if (clip == null) return;
-
-        AudioSource source = GetNextSource();
-        source.outputAudioMixerGroup = sfxGroup; // Still routes to SFX volume slider
-        source.spatialBlend = 0f; // 0 = 2D Sound (Plays directly in the ear)
-        source.pitch = pitch;
-        source.volume = volume;
-        source.clip = clip;
-        source.Play();
+        if (clip == null || player2DSource == null) return;
+        
+        player2DSource.pitch = pitch;
+        player2DSource.PlayOneShot(clip, volume);
     }
 
     public void PlayGrabSound() => PlayPlayerSFX(defaultGrabClip, 1f, Random.Range(0.9f, 1.1f));
@@ -139,4 +151,10 @@ public class AudioManager : MonoBehaviour
 
         PlaySFX(clip, position, volume, Random.Range(0.8f, 1.2f)); // PlaySFX handles the 3D spatialization
     }
+
+    // --- UI Audio Helpers ---
+    public void PlayUIHover() => PlayUI(uiHoverClip, 0.5f); // Slightly quieter for hovers
+    public void PlayUIClick() => PlayUI(uiClickClip, 0.8f);
+    public void PlayUISuccess() => PlayUI(uiSuccessClip, 1f);
+    public void PlayUICooldownReady() => PlayUI(uiCooldownReadyClip, 0.7f); // Slightly softer than a click
 }

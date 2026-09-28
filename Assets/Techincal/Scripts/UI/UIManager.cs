@@ -171,6 +171,12 @@ public class UIManager : MonoBehaviour
         }
 
         fillImage.fillAmount = 0f; // Ready
+
+        // Trigger the ready sound!
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayUICooldownReady();
+        }
     }
 
     public void ShowPrompt(string message)

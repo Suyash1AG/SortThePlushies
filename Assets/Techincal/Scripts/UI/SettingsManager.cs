@@ -29,9 +29,23 @@ public class SettingsManager : MonoBehaviour
 
     private Resolution[] resolutions;
 
+    // Audio Tick Variables
+    private bool isLoadingSettings = false;
+    private float lastTickTime;
+
     private void Awake()
     {
         InitializeResolutionDropdown();
+    }
+
+    private void Start()
+    {
+        // Subscribe the sliders to the tick method via code so you don't have to do it in the Inspector
+        if (sensitivitySlider != null) sensitivitySlider.onValueChanged.AddListener(PlaySliderTick);
+        if (masterSlider != null) masterSlider.onValueChanged.AddListener(PlaySliderTick);
+        if (envSlider != null) envSlider.onValueChanged.AddListener(PlaySliderTick);
+        if (uiSlider != null) uiSlider.onValueChanged.AddListener(PlaySliderTick);
+        if (musicSlider != null) musicSlider.onValueChanged.AddListener(PlaySliderTick);
     }
 
     private void OnEnable()
@@ -52,6 +66,20 @@ public class SettingsManager : MonoBehaviour
         for (int i = 0; i < tabPanels.Length; i++)
         {
             if (tabPanels[i] != null) tabPanels[i].SetActive(i == tabIndex);
+        }
+    }
+
+    // --- Audio Slider Feedback ---
+    private void PlaySliderTick(float value)
+    {
+        // Don't play while the menu is just booting up
+        if (isLoadingSettings) return;
+
+        // Throttle the tick to a maximum of every 0.05 seconds to prevent audio machine-gunning
+        if (Time.unscaledTime > lastTickTime + 0.05f)
+        {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayUIClick();
+            lastTickTime = Time.unscaledTime;
         }
     }
 
@@ -87,6 +115,8 @@ public class SettingsManager : MonoBehaviour
 
     private void LoadSettings()
     {
+        isLoadingSettings = true; // Mute slider ticks while setting values
+
         // Load Audio (Default to 1 for max volume)
         float masterVol = PlayerPrefs.GetFloat("MasterVol", 1f);
         float envVol = PlayerPrefs.GetFloat("EnvVol", 1f);
@@ -116,6 +146,8 @@ public class SettingsManager : MonoBehaviour
 
         ApplyAudio(masterVol, envVol, uiVol, musicVol);
         ApplyGraphics(qualIndex, isFullscreen == 1, isVsync == 1, resIndex);
+
+        isLoadingSettings = false; // Turn ticks back on
     }
 
     private void SaveSettings()

@@ -1,12 +1,17 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+
 public class UpgradeUIManager : MonoBehaviour
 {
     public static UpgradeUIManager Instance { get; private set; }
 
     [Header("UI References")]
     [SerializeField] private GameObject shopPanel;
+
+    [Header("Button Colors")]
+    [SerializeField] private Color maxedColor = Color.white;
+    [SerializeField] private Color defaultColor = new Color(0.4f, 0.8f, 0.4f, 1f); // Soft Green
 
     [Header("Button Text Elements")]
     [SerializeField] private TextMeshProUGUI sprintText;
@@ -42,16 +47,15 @@ public class UpgradeUIManager : MonoBehaviour
         shopPanel.SetActive(true);
         RefreshAllButtonTextsAndUI();
 
-        GameManager.Instance.PauseGame(false); // Centralized call
+        if (GameManager.Instance != null) GameManager.Instance.PauseGame(false);
     }
 
-    // Link this method to your UI "Close" Button in the inspector!
     public void CloseMenu()
     {
         IsMenuOpen = false;
         shopPanel.SetActive(false);
 
-        GameManager.Instance.ResumeGame(false); // Centralized call
+        if (GameManager.Instance != null) GameManager.Instance.ResumeGame(false);
     }
 
     // --- BUTTON CLICK METHODS ---
@@ -71,39 +75,74 @@ public class UpgradeUIManager : MonoBehaviour
         bool success = UpgradeManager.Instance.TryPurchase(type);
         if (success)
         {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayUISuccess();
             RefreshAllButtonTextsAndUI();
         }
         else
         {
-            // Optional: Play a negative buzzer sound or flash the screen red here
+            // UI Error sound completely removed
             Debug.Log("Not enough coins, or already maxed out.");
         }
     }
 
-    private void RefreshAllButtonTextsAndUI()
+    public void RefreshAllButtonTextsAndUI()
     {
         UpgradeManager um = UpgradeManager.Instance;
         UIManager uIManager = UIManager.Instance;
 
-        // One-time passive upgrades
-        sprintText.text = um.hasSprint ? "MAX" : $"$ {um.sprintCost}";
-        reachText.text = um.hasLongerReach ? "MAX" : $"$ {um.reachCost}";
-        autoSortText.text = um.hasThrowAutoSort ? "MAX" : $"$ {um.autoSortCost}";
+        // Fetch current currency to determine affordability
+        float currentCoins = GameManager.Instance != null ? GameManager.Instance.currentCurrency : 0f;
 
-        // Scaling passive upgrade (Max 15 capacity per GDD)
-        capacityText.text = (inventory != null && inventory.maxCapacity >= 15) ? "MAX" : $"$ {um.capacityBaseCost * um.capacityLevel}";
+        // One-time passive upgrades
+        UpdateButton(sprintText, um.hasSprint, um.sprintCost, currentCoins);
+        UpdateButton(reachText, um.hasLongerReach, um.reachCost, currentCoins);
+        UpdateButton(autoSortText, um.hasThrowAutoSort, um.autoSortCost, currentCoins);
+
+        // Scaling passive upgrade
+        bool maxCapacity = inventory != null && inventory.maxCapacity >= 15;
+        UpdateButton(capacityText, maxCapacity, um.capacityBaseCost * um.capacityLevel, currentCoins);
 
         // Active Abilities
-        piedPiperText.text = um.hasPiedPiper ? "MAX" : $"$ {um.piedPiperCost}";
-        magnetText.text = um.hasMagnet ? "MAX" : $"$ {um.magnetCost}";
-        stickyTapeText.text = um.hasStickyTape ? "MAX" : $"$ {um.stickyTapeCost}";
-        scannerText.text = um.hasScanner ? "MAX" : $"$ {um.scannerCost}";
+        UpdateButton(piedPiperText, um.hasPiedPiper, um.piedPiperCost, currentCoins);
+        UpdateButton(magnetText, um.hasMagnet, um.magnetCost, currentCoins);
+        UpdateButton(stickyTapeText, um.hasStickyTape, um.stickyTapeCost, currentCoins);
+        UpdateButton(scannerText, um.hasScanner, um.scannerCost, currentCoins);
 
         // Companion
-        catText.text = um.hasCat ? "MAX" : $"$ {um.catCost}";
-        // Assuming max feed cat level is 9 to bring 10s cooldown down to 1s
-        feedCatText.text = (um.feedCatLevel >= 9) ? "MAX" : $"$ {um.feedCatBaseCost * (um.feedCatLevel + 1)}";
+        UpdateButton(catText, um.hasCat, um.catCost, currentCoins);
+        bool maxFeed = um.feedCatLevel >= 9;
+        UpdateButton(feedCatText, maxFeed, um.feedCatBaseCost * (um.feedCatLevel + 1), currentCoins);
 
-        uIManager.UpdateAbilityIcons();
+        if (uIManager != null) uIManager.UpdateAbilityIcons();
+    }
+
+    private void UpdateButton(TextMeshProUGUI textElement, bool isMaxed, float cost, float currentCoins)
+    {
+        if (textElement == null) return;
+
+        // Fetch the Button component directly from the text element's parent
+        Button btn = textElement.GetComponentInParent<Button>();
+        if (btn == null) return;
+
+        Image btnImage = btn.GetComponent<Image>();
+
+        if (isMaxed)
+        {
+            textElement.text = "MAX";
+            btn.interactable = false; // Prevents clicking and hovering
+
+            // Apply the custom maxed-out color (e.g., green)
+            if (btnImage != null) btnImage.color = maxedColor;
+        }
+        else
+        {
+            textElement.text = $"$ {cost}";
+
+            // If they can't afford it, set interactable to false (Unity's disabled tint handles graying it out)
+            btn.interactable = currentCoins >= cost;
+
+            // Ensure color is reset if the player restarts or logic loops
+            if (btnImage != null) btnImage.color = defaultColor;
+        }
     }
 }

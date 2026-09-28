@@ -46,9 +46,11 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
         if (currentItemCount == 0)
         {
-            //return parentShelf != null && parentShelf.acceptedTypes.Contains(typeToPlace);
-            return true;
+            // Ask the parent manager if this item is allowed here
+            return parentShelf != null && parentShelf.CanAcceptItem(typeToPlace);
         }
+
+        // If it already has items, it must perfectly match the locked type
         return typeToPlace == lockedType;
     }
 

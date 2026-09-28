@@ -36,7 +36,7 @@ public class AutoSortZone : MonoBehaviour
         {
             if (row.CanAcceptItem(type))
             {
-                // If it can accept the item AND it's not empty, it already has this type of plushie in it. Top priority!
+                // If it can accept the item AND it's not empty, it already has this type of item in it. Top priority!
                 if (row.CurrentItemCount > 0)
                 {
                     return row;
