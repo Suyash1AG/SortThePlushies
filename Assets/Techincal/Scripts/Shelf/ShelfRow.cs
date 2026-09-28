@@ -1,9 +1,10 @@
-using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider))]
 public class ShelfRow : MonoBehaviour, IInteractable
 {
+    [SerializeField] private string uniqueID;
+
     [Header("References")]
     public ShelfManager parentShelf;
 
@@ -16,21 +17,27 @@ public class ShelfRow : MonoBehaviour, IInteractable
     [Header("Visuals")]
     private GameObject currentHighlight;
     private bool isHovered = false;
+    private Color greenColor = new Color(0.6f, 1f, 0.6f);
 
     private InteractableItem[] placedItems;
     private int currentItemCount = 0;
+    private ItemType lockedType = ItemType.None;
+    private PlayerInventory inventory;
 
+    public string UniqueID => uniqueID;
+    public InteractableItem[] PlacedItems => placedItems;
+    public ItemType LockedType => lockedType;
     public int CurrentItemCount { get { return currentItemCount; } private set { } }
 
-    // Dynamic Locking
-    private ItemType lockedType = ItemType.None;
-
-    private PlayerInventory inventory;
+    private void Awake()
+    {
+        // Initialize the array before ANY Start() methods run
+        placedItems = new InteractableItem[itemsPerRow * depthRows];
+    }
 
     private void Start()
     {
         inventory = FindAnyObjectByType<PlayerInventory>();
-        placedItems = new InteractableItem[itemsPerRow * depthRows];
 
         if (parentShelf.highlightPrefab != null)
         {
@@ -78,18 +85,58 @@ public class ShelfRow : MonoBehaviour, IInteractable
             GameManager.Instance.UpdatePlacedItems(1);
         }
 
-        // If this placement filled the row, notify the manager
-        if (currentItemCount == placedItems.Length) GameManager.Instance.UpdateFilledRows(1);
-
         GameManager.Instance.UnregisterGroundItem(item);
 
         // Explicitly cancel any lingering inventory tweens!
         LeanTween.cancel(item.gameObject);
-
         LeanTween.moveLocal(item.gameObject, targetLocalPos, 0.3f).setEaseOutQuad();
         LeanTween.rotateLocal(item.gameObject, Vector3.zero, 0.3f).setEaseOutQuad();
 
+        // Check for row completion AFTER placing the item
+        if (currentItemCount == placedItems.Length)
+        {
+            GameManager.Instance.UpdateFilledRows(1);
+
+            // Wait exactly 0.3s for the final item to physically slot into place
+            LeanTween.delayedCall(gameObject, 0.3f, () =>
+            {
+                // Double-check the row is STILL full (in case the player snatched an item mid-slide)
+                if (currentItemCount == placedItems.Length)
+                {
+                    if (AudioManager.Instance != null) AudioManager.Instance.PlayRowCompleteSound();
+                    CelebrateRowCompletion();
+                }
+            });
+        }
+
         UpdateHighlightPosition();
+    }
+
+    private void CelebrateRowCompletion()
+    {
+        for (int i = 0; i < placedItems.Length; i++)
+        {
+            InteractableItem item = placedItems[i];
+            if (item == null) continue;
+
+            // 1. Cancel active tweens locally before starting new ones
+            LeanTween.cancel(item.gameObject);
+
+            // 2. Delegate the actual state reset to the item
+            item.ResetVisuals();
+
+            // 3. Animate color
+            LeanTween.value(item.gameObject, item.OriginalColor, greenColor, 0.25f)
+                .setOnUpdate((Color val) => item.SetColor(val))
+                .setLoopPingPong(1);
+
+            // 4. Animate scale
+            LeanTween.scale(item.gameObject, item.OriginalScale * 1.25f, 0.25f)
+                .setEaseOutQuad()
+                .setLoopPingPong(1);
+        }
+
+        SaveManager.Instance.SaveGame();
     }
 
     // The player forces the shelf to give up its top item
@@ -114,6 +161,10 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
         // Unlock row if empty
         if (currentItemCount == 0) lockedType = ItemType.None;
+
+        // INTERRUPT PROTECTION: Instantly kill the celebration tweens on the taken item
+        LeanTween.cancel(itemToTake.gameObject);
+        itemToTake.ResetVisuals();
 
         UpdateHighlightPosition();
         return itemToTake;
@@ -181,4 +232,20 @@ public class ShelfRow : MonoBehaviour, IInteractable
     }
 
     public string GetInteractionPrompt() => "Interact with Row";
+
+    public void LoadItemSilently(InteractableItem item)
+    {
+        if (currentItemCount == 0) lockedType = item.data.itemType;
+
+        Vector3 targetLocalPos = GetSlotPosition(currentItemCount);
+        placedItems[currentItemCount] = item;
+        currentItemCount++;
+
+        item.transform.SetParent(transform);
+        item.currentRow = this;
+
+        // Snap immediately, no tweens
+        item.transform.localPosition = targetLocalPos;
+        item.transform.localRotation = Quaternion.identity;
+    }
 }

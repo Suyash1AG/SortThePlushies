@@ -14,6 +14,9 @@ public class AudioManager : MonoBehaviour
     [Header("Pool Settings")]
     [SerializeField] private int sfxPoolSize = 20;
 
+    [Header("Progression Audio")]
+    [SerializeField] private AudioClip rowCompleteClip;
+
     [Header("Player Action Audio (2D)")]
     [SerializeField] private AudioClip defaultGrabClip;
     [SerializeField] private AudioClip defaultThrowClip;
@@ -140,6 +143,7 @@ public class AudioManager : MonoBehaviour
     public void PlayGrabSound() => PlayPlayerSFX(defaultGrabClip, 1f, Random.Range(0.9f, 1.1f));
     public void PlayThrowSound() => PlayPlayerSFX(defaultThrowClip, 1f, Random.Range(0.9f, 1.1f));
     public void PlayPlaceSound() => PlayPlayerSFX(defaultPlaceClip, 1f, Random.Range(0.9f, 1.1f));
+    public void PlayRowCompleteSound() => PlayPlayerSFX(rowCompleteClip, 1f, 1f);
 
     // --- 3D World Audio ---
     public void PlayItemImpact(Vector3 position, float impactForce)

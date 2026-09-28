@@ -1,0 +1,117 @@
+UNITY PROJECT REBUILD DOCUMENTATION
+===================================
+
+PHASE 1: DEPENDENCIES & PROJECT SETTINGS
+1. Open the Unity Package Manager and install the Universal Render Pipeline (URP).
+2. Install the Input System package.
+3. Install TextMeshPro and import the Essential Resources.
+4. Import LeanTween from the Unity Asset Store.
+5. Navigate to Edit > Project Settings > Tags and Layers and create the following layers exactly as spelled:
+   * "Interactable"
+   * "OutlinedInteractable"
+   * "Outlined"
+   * "Ground"
+
+PHASE 2: INPUT SYSTEM CONFIGURATION
+1. Create a new Input Action Asset in your project folders.
+2. Create an Action Map named "Player".
+3. Add the following Actions to the "Player" map:
+   * Move (Vector2) 
+   * Look (Vector2)
+   * Sprint (Button)
+   * Crouch (Button)
+   * Jump (Button)
+   * Interact (Button)
+   * Throw (Button)
+   * Cycle (Axis/Float for scroll wheel)
+   * Ability1 (Button)
+   * Ability2 (Button)
+   * Ability3 (Button)
+   * Ability4 (Button)
+   * Pause (Button)
+4. Create an Action Map named "UI".
+5. Add the following Action to the "UI" map:
+   * UnPause (Button)
+
+PHASE 3: PLAYER RIG SETUP
+1. Create an empty GameObject named "Player" and set its Layer to "Default".
+2. Add a Rigidbody component and freeze X and Z rotations.
+3. Add a CapsuleCollider component.
+4. Attach the following scripts to the Player GameObject:
+   * PlayerController.cs
+   * InputManager.cs
+   * PlayerInteraction.cs
+   * PlayerInventory.cs
+   * PlayerAbilities.cs
+5. In the InputManager component, assign the Input Action Asset created in Phase 2.
+6. Create a Camera as a child of the Player GameObject. Assign this Camera to the "Player Camera" field in the PlayerController and PlayerInteraction scripts.
+7. Create three empty GameObjects as children of the Camera for inventory positioning: "ActiveHandPoint", "HiddenTopPoint", and "HiddenBottomPoint". Assign these to the PlayerInventory script.
+8. Add a LineRenderer to the Player for the Sticky Tape ability.
+9. Create an empty GameObject for the left hand, position it accordingly, and assign it to the "Left Hand Point" in the PlayerAbilities script.
+10. Ensure the "Interactable Layer" in PlayerInteraction is set to the "Interactable" layer mask
+11. Ensure the "Ground Layer" in PlayerController is set to the "Ground" layer mask.
+
+PHASE 4: GLOBAL MANAGERS SETUP
+1. Create an empty GameObject named "MANAGERS".
+2. Attach the GameManager.cs script.
+3. Attach the SaveManager.cs script. 
+4. Attach the AudioManager.cs script.
+5. Open the Audio Mixer (Window > Audio > Audio Mixer) and create a Master mixer with three groups: "BGM", "SFX", and "UI".
+6. Expose the volume parameters for these groups and name them "MasterVol", "EnvVol", "UIVol", and "MusicVol" so the SettingsManager can control them.
+7. Assign the mixer groups to the AudioManager inspector slots.
+8. Attach the UpgradeManager.cs script and adjust the base costs for all upgrades.
+9. Attach the SleepManager.cs script. Assign the Player transform to the inspector.
+
+PHASE 5: ENVIRONMENT & SHELF SETUP
+1. Create an empty GameObject for a shelving unit and attach ShelfManager.cs.
+2. In the ShelfManager inspector, populate the "Accepted Types" list with the allowed ItemType enums for that specific unit.
+3. Create a simple quad or cube prefab for the highlight visual, and assign it to the "Highlight Prefab" slot in the ShelfManager.
+4. Create empty child GameObjects under the ShelfManager for each row. 
+5. Add a BoxCollider to each row, set its Layer to "Interactable", and attach ShelfRow.cs.
+6. In each ShelfRow, assign the parent ShelfManager. Configure the Items Per Row, Depth Rows, Start Offset, and Spacing.
+7. Create an empty GameObject in front of the shelves with a BoxCollider (Is Trigger = True) and attach AutoSortZone.cs.
+8. Drag the specific ShelfRow objects into the "Managed Rows" list of the AutoSortZone.
+
+PHASE 6: ITEMS & SCRIPTABLE OBJECTS
+1. Right-click in the Project window and navigate to Create > Item > Item Data[cite: 25].
+2. Create a ScriptableObject for every type of plushie. Define the Item Name, Item Type, and Currency Value.
+3. Create the 3D models/prefabs for the plushies.
+4. Set the prefab Layer to "Interactable".
+5. Add a Rigidbody and Collider to the prefab.
+6. Attach InteractableItem.cs to the prefab.
+7. Assign the corresponding Item Data ScriptableObject, Rigidbody, Collider, and MeshRenderer in the inspector.
+8. Place all items directly into the scene hierarchy. Do not instantiate them dynamically at runtime.
+
+PHASE 7: UI & CANVAS SETUP
+1. Create a master Canvas in the scene.
+2. Attach UIManager.cs to the Canvas.
+3. Link the Top Left Stats (TMP text for items, rows, and currency) and Inventory List TMP text elements to the UIManager.
+4. Link the Ability Cooldown Image elements (Image Type: Filled) and Ability Icon GameObjects to the UIManager.
+5. Create a Shop UI Panel. Attach UpgradeUIManager.cs to a manager object and link the panel and all associated TMP text elements (Sprint Text, Capacity Text, etc.).
+6. Create a Pause UI Panel and a Settings UI Panel. Attach PauseUIManager.cs and link these panels.
+7. Attach SettingsManager.cs to a manager object. Link the main Audio Mixer, the Tab Panels (Gameplay, Audio, Controls, Graphics), and all UI sliders, toggles, and dropdowns.
+8. Add the UIButtonAudio.cs script to all UI Button objects to automatically handle hover and click sounds.
+9. Create a 3D object in the scene (e.g., a terminal mesh), add a BoxCollider, set the layer to "Interactable", and attach ShopTerminal.cs.
+
+PHASE 8: CAT COMPANION
+1. Create the Cat model in the scene and attach a NavMeshAgent.
+2. Attach an Animator and an AudioSource.
+3. Attach CatCompanion.cs.
+4. Create an empty child GameObject on the cat model for the "Mouth Point" and assign it in the CatCompanion inspector.
+5. Assign the CatCompanion reference to the UpgradeManager and SleepManager.
+6. Bake a NavMesh for the scene (Window > AI > Navigation).
+7. Disable the Cat GameObject in the hierarchy (it remains inactive until unlocked via the SaveManager/UpgradeManager).
+
+PHASE 9: URP RENDER FEATURE SETUP
+1. Locate your Universal Renderer Data asset in the project files.
+2. Click "Add Renderer Feature" and select "Silhouette Outline Feature".
+3. Create a new Material using a standard Unlit shader and set its color to your desired outline color.
+4. Assign this Material to the "Outline Material" slot in the feature.
+5. Set the "Outline Layer" dropdown in the feature to "OutlinedInteractable".
+
+PHASE 10: UUID GENERATION & SAVE SYSTEM FINALIZATION
+1. Ensure the UUIDGenerator.cs script is placed inside a folder named exactly "Editor".
+2. In the top Unity toolbar, click Tools > Generate UUIDs for Scene.
+3. Verify in the Unity Console that all Items and Shelves received a UUID.
+4. Open the GameManager inspector and assign the required UI references (Fade Panel, Credits Panel) and Player Camera for the ending cinematic.s
+5. Save the scene using Ctrl+S.

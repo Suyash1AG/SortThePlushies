@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class InteractableItem : MonoBehaviour, IInteractable
 {
+    [SerializeField] private string uniqueID;
+
     [Header("References")]
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Collider col;
@@ -11,6 +13,14 @@ public class InteractableItem : MonoBehaviour, IInteractable
     [HideInInspector] public int activeTweenId = -1;
     [HideInInspector] public bool isTaped = false;
 
+
+    private Vector3 originalScale;
+    private Color originalColor;
+    [HideInInspector] public Color OriginalColor => originalColor;
+    [HideInInspector] public Vector3 OriginalScale => originalScale;
+
+    [HideInInspector] public string UniqueID => uniqueID;
+
     private float originalY;
     private int originalLayer;
     private int outlineLayer;
@@ -19,10 +29,22 @@ public class InteractableItem : MonoBehaviour, IInteractable
     public ItemData data;
     public ItemState currentState = ItemState.OnGround;
 
+    // Static so all 4000 items share one memory block
+    private static MaterialPropertyBlock propBlock;
+
+    // Cache the shader property ID for maximum performance. 
+    private static readonly int ColorHash = Shader.PropertyToID("_BaseColor");
+
     [HideInInspector] public ShelfRow currentRow;
 
-    private void Start()
+    private void Awake()
     {
+        originalScale = transform.localScale;
+
+        if (itemRenderer != null) propBlock ??= new MaterialPropertyBlock();
+        originalColor = itemRenderer.sharedMaterial.color;
+
+        // Shifted from Start to Awake to guarantee the layer is cached before SaveManager loads
         if (itemRenderer != null)
         {
             originalLayer = itemRenderer.gameObject.layer;
@@ -51,6 +73,16 @@ public class InteractableItem : MonoBehaviour, IInteractable
             .setEaseInOutSine().id;
     }
 
+    public void SetColor(Color newColor)
+    {
+        if (itemRenderer != null)
+        {
+            itemRenderer.GetPropertyBlock(propBlock);
+            propBlock.SetColor(ColorHash, newColor);
+            itemRenderer.SetPropertyBlock(propBlock);
+        }
+    }
+
     public void ResetVisuals()
     {
         bool wasHovering = (activeTweenId != -1);
@@ -77,6 +109,9 @@ public class InteractableItem : MonoBehaviour, IInteractable
                 }
             });
         }
+
+        transform.localScale = originalScale;
+        SetColor(originalColor);
     }
 
     public void UpdatePhysics(ItemState state)

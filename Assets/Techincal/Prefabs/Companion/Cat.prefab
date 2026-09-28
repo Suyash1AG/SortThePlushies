@@ -795,13 +795,16 @@ MonoBehaviour:
   ignoreDistance: 3.5
   catAudioSource: {fileID: 8824685695807411680}
   pawStepClips:
-  - {fileID: 8300000, guid: 649b12169f0976e4aa1191c750c6ce59, type: 3}
-  - {fileID: 8300000, guid: ce1c1d4c0a67cb348892c89ee9704435, type: 3}
-  - {fileID: 8300000, guid: 964f7c604788e984b813536217b46392, type: 3}
+  - {fileID: 8300000, guid: d9e0ac1a69a0a5e4db4b6d92f0be67da, type: 3}
+  - {fileID: 8300000, guid: a1df78fd1eb266044a2c15bc35080715, type: 3}
+  - {fileID: 8300000, guid: 284c1ac389242c0439903be3787a1378, type: 3}
+  - {fileID: 8300000, guid: 70e0faf6de50e4b4f95b5030c50698d7, type: 3}
+  - {fileID: 8300000, guid: 8156fd29a032dbb4ba00494c4d8fee4d, type: 3}
+  - {fileID: 8300000, guid: 25cb243ad1a8a074fa0832490ab52fb7, type: 3}
   meowClips:
   - {fileID: 8300000, guid: 59240e597f6609a41a8388cfdf36d197, type: 3}
   - {fileID: 8300000, guid: 000834865190e3940890ec7c33f16194, type: 3}
-  baseStepInterval: 0.4
+  baseStepInterval: 0.5
 --- !u!82 &8824685695807411680
 AudioSource:
   m_ObjectHideFlags: 0

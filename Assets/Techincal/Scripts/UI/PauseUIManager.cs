@@ -48,6 +48,7 @@ public class PauseUIManager : MonoBehaviour
     public void MainMenu()
     {
         if (GameManager.Instance != null) GameManager.Instance.ResumeGame(true); // Reset timescale first
+        SaveManager.Instance.SaveGame();
         SceneManager.LoadScene(0);
     }
 }
