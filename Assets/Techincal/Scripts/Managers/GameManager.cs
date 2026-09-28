@@ -136,6 +136,7 @@ public class GameManager : MonoBehaviour
         // 1. DISABLE PLAYER CONTROL
         // Turn off player movement, ability inputs, and the UI canvas so the screen is clean.
         FindAnyObjectByType<PlayerController>().enabled = false;
+        FindAnyObjectByType<PlayerController>().GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         FindAnyObjectByType<PlayerInteraction>().enabled = false;
         FindAnyObjectByType<PlayerAbilities>().enabled = false;
         FindAnyObjectByType<InputManager>().enabled = false;

@@ -54,7 +54,8 @@ public class ShelfRow : MonoBehaviour, IInteractable
         if (currentItemCount == 0)
         {
             // Ask the parent manager if this item is allowed here
-            return parentShelf != null && parentShelf.CanAcceptItem(typeToPlace);
+            //return parentShelf != null && parentShelf.CanAcceptItem(typeToPlace);
+            return true;
         }
 
         // If it already has items, it must perfectly match the locked type
@@ -90,10 +91,17 @@ public class ShelfRow : MonoBehaviour, IInteractable
         // Explicitly cancel any lingering inventory tweens!
         LeanTween.cancel(item.gameObject);
         LeanTween.moveLocal(item.gameObject, targetLocalPos, 0.3f).setEaseOutQuad();
-        LeanTween.rotateLocal(item.gameObject, Vector3.zero, 0.3f).setEaseOutQuad();
+        LeanTween.rotateLocal(item.gameObject, Vector3.zero, 0.3f).setEaseOutQuad().setOnComplete(
+            () =>
+            {
+                if(item.currentState == ItemState.CorrectlyPlacedOnShelf)
+                LeanTween.scale(item.gameObject, item.OriginalScale * 1.25f, 0.15f)
+                .setEaseOutQuad()
+                .setLoopPingPong(1);
+            });
 
-        // Check for row completion AFTER placing the item
-        if (currentItemCount == placedItems.Length)
+        // Check for row completion AFTER placing the item AND making sure the row is filled with CORRECT ITEMS
+        if (currentItemCount == placedItems.Length && parentShelf.CanAcceptItem(lockedType))
         {
             GameManager.Instance.UpdateFilledRows(1);
 
@@ -103,7 +111,6 @@ public class ShelfRow : MonoBehaviour, IInteractable
                 // Double-check the row is STILL full (in case the player snatched an item mid-slide)
                 if (currentItemCount == placedItems.Length)
                 {
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlayRowCompleteSound();
                     CelebrateRowCompletion();
                 }
             });
@@ -114,6 +121,8 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
     private void CelebrateRowCompletion()
     {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayRowCompleteSound();
+
         for (int i = 0; i < placedItems.Length; i++)
         {
             InteractableItem item = placedItems[i];
@@ -144,8 +153,11 @@ public class ShelfRow : MonoBehaviour, IInteractable
     {
         if (currentItemCount <= 0) return null;
 
-        // If the row was completely full before we took this, subtract a filled row
-        if (currentItemCount == placedItems.Length) GameManager.Instance.UpdateFilledRows(-1);
+        // If the row was completely CORRECTLY full before we took this, subtract a filled row
+        if (currentItemCount == placedItems.Length && parentShelf.CanAcceptItem(lockedType))
+        {
+            GameManager.Instance.UpdateFilledRows(-1);
+        }
 
         InteractableItem itemToTake = placedItems[currentItemCount - 1];
 
