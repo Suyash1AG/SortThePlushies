@@ -1,9 +1,7 @@
 public enum ItemType
 {
     None,
-    Bear,
-    Bunny,
-    Cat,
-    Dog
+    Acron,
+    Alien
     // Add other specific plushie types here
 }

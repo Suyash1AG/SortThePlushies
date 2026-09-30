@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3025367110393619896}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071069, y: -0.0000006284514, z: -0.00000049784353, w: 0.7071067}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 6.442667, y: 2.18, z: -3.9688015}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a24c21658dd2ce04f8693355def92e75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfManager
-  acceptedTypes: 01000000020000000300000004000000i
+  acceptedTypes: 0100000002000000i
   highlightPrefab: {fileID: 413054548837221679, guid: 5b045973a8b0a314585e7dddc31f5902, type: 3}
 --- !u!1 &3200290377970556571
 GameObject:
@@ -157,13 +157,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3200290377970556571}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071069, y: 0.0000006284514, z: 0.00000049784353, w: 0.7071067}
+  m_LocalRotation: {x: -0.70710546, y: 0.00000013061361, z: 0.0000011262954, w: 0.70710814}
   m_LocalPosition: {x: 0, y: 0, z: 0.00334}
   m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6001682923682300809}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!65 &5091463501126869148
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -197,10 +197,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d46a9c09a6a836d488f0add7fc26a38f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfRow
+  uniqueID: 
   parentShelf: {fileID: 8502841156679500320}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: -0.1, z: 0.25}
+  startOffset: {x: -1, y: -0.25, z: 0.25}
   spacing: {x: 0.5, y: 0, z: -0.4}
 --- !u!1 &6847448089252709118
 GameObject:
@@ -228,13 +229,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6847448089252709118}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071069, y: 0.0000006284514, z: 0.00000049784353, w: 0.7071067}
+  m_LocalRotation: {x: -0.70710593, y: 0.00000013060406, z: 0.000001126298, w: 0.70710766}
   m_LocalPosition: {x: 0, y: 0, z: 0.00882}
   m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6001682923682300809}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!65 &1763848200006369620
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -268,10 +269,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d46a9c09a6a836d488f0add7fc26a38f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfRow
+  uniqueID: 
   parentShelf: {fileID: 8502841156679500320}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: -0.1, z: 0.25}
+  startOffset: {x: -1, y: -0.25, z: 0.25}
   spacing: {x: 0.5, y: 0, z: -0.4}
 --- !u!1 &9170377438068574764
 GameObject:
@@ -299,13 +301,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9170377438068574764}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071069, y: 0.0000006284514, z: 0.00000049784353, w: 0.7071067}
+  m_LocalRotation: {x: -0.70710593, y: 0.00000013060611, z: 0.0000011262973, w: 0.70710766}
   m_LocalPosition: {x: 0, y: 0, z: 0.01474}
   m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6001682923682300809}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!65 &7605908704291024476
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -339,8 +341,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d46a9c09a6a836d488f0add7fc26a38f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfRow
+  uniqueID: 
   parentShelf: {fileID: 8502841156679500320}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: -0.1, z: 0.25}
+  startOffset: {x: -1, y: -0.25, z: 0.25}
   spacing: {x: 0.5, y: 0, z: -0.4}

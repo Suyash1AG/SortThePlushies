@@ -20,9 +20,10 @@ public class ShelfRow : MonoBehaviour, IInteractable
     private Color greenColor = new Color(0.6f, 1f, 0.6f);
 
     private InteractableItem[] placedItems;
+    private PlayerInventory inventory;
     private int currentItemCount = 0;
     private ItemType lockedType = ItemType.None;
-    private PlayerInventory inventory;
+    private Vector3 placedItemRot = new Vector3(0f, 180f, 0f);
 
     public string UniqueID => uniqueID;
     public InteractableItem[] PlacedItems => placedItems;
@@ -91,7 +92,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         // Explicitly cancel any lingering inventory tweens!
         LeanTween.cancel(item.gameObject);
         LeanTween.moveLocal(item.gameObject, targetLocalPos, 0.3f).setEaseOutQuad();
-        LeanTween.rotateLocal(item.gameObject, Vector3.zero, 0.3f).setEaseOutQuad().setOnComplete(
+        LeanTween.rotateLocal(item.gameObject, placedItemRot, 0.3f).setEaseOutQuad().setOnComplete(
             () =>
             {
                 if(item.currentState == ItemState.CorrectlyPlacedOnShelf)
@@ -258,6 +259,6 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
         // Snap immediately, no tweens
         item.transform.localPosition = targetLocalPos;
-        item.transform.localRotation = Quaternion.identity;
+        item.transform.localRotation = Quaternion.Euler(placedItemRot);
     }
 }
