@@ -96,7 +96,6 @@ public class PlayerInteraction : MonoBehaviour
                     {
                         InteractableItem itemToPlace = inventory.ExtractCurrentItem();
                         row.PlaceItem(itemToPlace);
-                        if (AudioManager.Instance != null) AudioManager.Instance.PlayPlaceSound();
                     }
                     else
                     {

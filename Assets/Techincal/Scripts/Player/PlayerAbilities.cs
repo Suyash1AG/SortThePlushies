@@ -1,11 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 [RequireComponent(typeof(PlayerInventory))]
 public class PlayerAbilities : MonoBehaviour
 {
+    [Header("Ability Visuals")]
+    [SerializeField] private Transform leftHiddenPoint;
+    [SerializeField] private Transform leftVisiblePoint;
+    [SerializeField] private Transform magnet;
+    [SerializeField] private Transform musicBox;
+    [SerializeField] private Transform scanner;
+
     [Header("Ability 1: Pied Piper")]
     [SerializeField] private float piperCooldown = 10f;
     [SerializeField] private float piperDuration = 4f;
@@ -44,7 +50,6 @@ public class PlayerAbilities : MonoBehaviour
     private PlayerInventory inventory;
 
     // Cached WaitForSeconds to prevent memory allocation during runtime
-    private WaitForSeconds waitForPiperDuration;
     private WaitForSeconds waitForPiperCooldown;
 
     private WaitForSeconds waitForMagnetPullSpeed;
@@ -54,14 +59,12 @@ public class PlayerAbilities : MonoBehaviour
     private WaitForSeconds waitForTapePullDuration;
     private WaitForSeconds waitForTapeCooldown;
 
-    private WaitForSeconds waitForScannerDuration;
     private WaitForSeconds waitForScannerCooldown;
 
     private void Awake()
     {
         // Cache all durations and cooldown calculations once at startup
-        waitForPiperDuration = new WaitForSeconds(piperDuration);
-        waitForPiperCooldown = new WaitForSeconds(piperCooldown - piperDuration);
+        waitForPiperCooldown = new WaitForSeconds(piperCooldown);
 
         waitForMagnetPullSpeed = new WaitForSeconds(magnetPullSpeed);
         waitForMagnetCooldown = new WaitForSeconds(magnetCooldown);
@@ -70,8 +73,7 @@ public class PlayerAbilities : MonoBehaviour
         waitForTapePullDuration = new WaitForSeconds(tapePullDuration);
         waitForTapeCooldown = new WaitForSeconds(tapeCooldown - (tapeShootDuration + tapePullDuration));
 
-        waitForScannerDuration = new WaitForSeconds(scannerDuration);
-        waitForScannerCooldown = new WaitForSeconds(scannerCooldown - scannerDuration);
+        waitForScannerCooldown = new WaitForSeconds(scannerCooldown);
     }
 
     private void Start()
@@ -135,6 +137,21 @@ public class PlayerAbilities : MonoBehaviour
         isPiperOnCooldown = true;
         UIManager.Instance?.TriggerCooldown(1, piperCooldown);
 
+        ResetOtherAbilityVisual(magnet, scanner);
+        LeanTween.cancel(musicBox.gameObject);
+        musicBox.gameObject.SetActive(true);
+        LeanTween.moveLocal(musicBox.gameObject, leftVisiblePoint.localPosition, 0.25f);
+        LeanTween.rotateLocal(musicBox.gameObject, leftVisiblePoint.localEulerAngles, 0.25f);
+        LeanTween.delayedCall(4f, () =>
+        {
+            LeanTween.moveLocal(musicBox.gameObject, leftHiddenPoint.localPosition, 0.25f);
+            LeanTween.rotateLocal(musicBox.gameObject, leftHiddenPoint.localEulerAngles, 0.25f).
+            setOnComplete(() =>
+            {
+                musicBox.gameObject.SetActive(false);
+            });
+        });
+
         if (AudioManager.Instance != null && piperSongClip != null)
             AudioManager.Instance.PlayPlayerSFX(piperSongClip, 1f);
 
@@ -143,12 +160,13 @@ public class PlayerAbilities : MonoBehaviour
             item.StartPiedPiperHover();
         }
 
-        yield return waitForPiperDuration;
-
-        foreach (InteractableItem item in affectedItems)
+        LeanTween.delayedCall(piperDuration, () =>
         {
-            if (item != null) item.ResetVisuals();
-        }
+            foreach (InteractableItem item in affectedItems)
+            {
+                if (item != null) item.ResetVisuals();
+            }
+        });
 
         yield return waitForPiperCooldown;
         isPiperOnCooldown = false;
@@ -196,6 +214,21 @@ public class PlayerAbilities : MonoBehaviour
     {
         isMagnetOnCooldown = true;
         UIManager.Instance?.TriggerCooldown(2, magnetCooldown);
+
+        ResetOtherAbilityVisual(musicBox, scanner);
+        LeanTween.cancel(magnet.gameObject);
+        magnet.gameObject.SetActive(true);
+        LeanTween.moveLocal(magnet.gameObject, leftVisiblePoint.localPosition, 0.25f);
+        LeanTween.rotateLocal(magnet.gameObject, leftVisiblePoint.localEulerAngles, 0.25f);
+        LeanTween.delayedCall(2f, () =>
+        {
+            LeanTween.moveLocal(magnet.gameObject, leftHiddenPoint.localPosition, 0.25f);
+            LeanTween.rotateLocal(magnet.gameObject, leftHiddenPoint.localEulerAngles, 0.25f).
+            setOnComplete( () =>
+            {
+                magnet.gameObject.SetActive(false);
+            });
+        });
 
         if (AudioManager.Instance != null && magnetHumClip != null)
             AudioManager.Instance.PlayPlayerSFX(magnetHumClip, 0.8f);
@@ -273,6 +306,9 @@ public class PlayerAbilities : MonoBehaviour
     {
         isTapeOnCooldown = true;
         UIManager.Instance?.TriggerCooldown(3, tapeCooldown);
+
+        ResetOtherAbilityVisual(musicBox, magnet);
+        ResetOtherAbilityVisual(scanner);
 
         if (AudioManager.Instance != null && tapeShootClip != null)
             AudioManager.Instance.PlayPlayerSFX(tapeShootClip, 1f, Random.Range(0.9f, 1.1f));
@@ -378,6 +414,21 @@ public class PlayerAbilities : MonoBehaviour
         isScannerOnCooldown = true;
         UIManager.Instance?.TriggerCooldown(4, scannerCooldown);
 
+        ResetOtherAbilityVisual(musicBox, magnet);
+        LeanTween.cancel(scanner.gameObject);
+        scanner.gameObject.SetActive(true);
+        LeanTween.moveLocal(scanner.gameObject, leftVisiblePoint.localPosition, 0.25f);
+        LeanTween.rotateLocal(scanner.gameObject, leftVisiblePoint.localEulerAngles, 0.25f);
+        LeanTween.delayedCall(2f, () =>
+        {
+            LeanTween.moveLocal(scanner.gameObject, leftHiddenPoint.localPosition, 0.25f);
+            LeanTween.rotateLocal(scanner.gameObject, leftHiddenPoint.localEulerAngles, 0.25f).
+            setOnComplete(() =>
+            {
+                scanner.gameObject.SetActive(false);
+            });
+        });
+
         if (AudioManager.Instance != null && scannerPingClip != null) 
             AudioManager.Instance.PlayPlayerSFX(scannerPingClip, 1f);
 
@@ -387,15 +438,34 @@ public class PlayerAbilities : MonoBehaviour
             if (shelf != null) shelf.StartHighlight();
         }
 
-        yield return waitForScannerDuration;
-
         // Turn them off
-        foreach (ShelfManager shelf in highlightedShelves)
+        LeanTween.delayedCall(scannerDuration, () =>
         {
-            if (shelf != null) shelf.StopHighlight();
-        }
+            foreach (ShelfManager shelf in highlightedShelves)
+            {
+                if (shelf != null) shelf.StopHighlight();
+            }
+        });
 
         yield return waitForScannerCooldown;
         isScannerOnCooldown = false;
+    }
+
+    private void ResetOtherAbilityVisual(Transform abilityVisual1 = null, Transform abilityVisual2 = null)
+    {
+        if (abilityVisual1 != null && abilityVisual1.gameObject.activeSelf)
+        {
+            LeanTween.cancel(abilityVisual1.gameObject);
+            LeanTween.moveLocal(abilityVisual1.gameObject, leftHiddenPoint.localPosition, 0.25f);
+            LeanTween.rotateLocal(abilityVisual1.gameObject, leftHiddenPoint.localEulerAngles, 0.25f);
+            LeanTween.delayedCall(0.25f , () => { abilityVisual1.gameObject.SetActive(false); });
+        }
+        if (abilityVisual2 != null && abilityVisual2.gameObject.activeSelf)
+        {
+            LeanTween.cancel(abilityVisual2.gameObject);
+            LeanTween.moveLocal(abilityVisual2.gameObject, leftHiddenPoint.localPosition, 0.25f);
+            LeanTween.rotateLocal(abilityVisual2.gameObject, leftHiddenPoint.localEulerAngles, 0.25f);
+            LeanTween.delayedCall(0.25f, () => { abilityVisual2.gameObject.SetActive(false); });
+        }
     }
 }

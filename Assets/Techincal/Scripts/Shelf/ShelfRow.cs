@@ -17,7 +17,6 @@ public class ShelfRow : MonoBehaviour, IInteractable
     [Header("Visuals")]
     private GameObject currentHighlight;
     private bool isHovered = false;
-    private Color greenColor = new Color(0.6f, 1f, 0.6f);
 
     private InteractableItem[] placedItems;
     private PlayerInventory inventory;
@@ -96,9 +95,12 @@ public class ShelfRow : MonoBehaviour, IInteractable
             () =>
             {
                 if(item.currentState == ItemState.CorrectlyPlacedOnShelf)
-                LeanTween.scale(item.gameObject, item.OriginalScale * 1.25f, 0.15f)
-                .setEaseOutQuad()
-                .setLoopPingPong(1);
+                {
+                    LeanTween.scale(item.gameObject, item.OriginalScale * 1.25f, 0.15f)
+                    .setEaseOutQuad()
+                    .setLoopPingPong(1);
+                    AudioManager.Instance.PlayPlaceSound();
+                }
             });
 
         // Check for row completion AFTER placing the item AND making sure the row is filled with CORRECT ITEMS
@@ -122,7 +124,18 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
     private void CelebrateRowCompletion()
     {
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayRowCompleteSound();
+        // Schedule the sound to play once per column, matching the visual wave delay
+        if (AudioManager.Instance != null)
+        {
+            for (int col = 0; col < itemsPerRow; col++)
+            {
+                float delay = col * 0.11f;
+                LeanTween.delayedCall(gameObject, delay, () =>
+                {
+                    AudioManager.Instance.PlayRowCompleteSound();
+                });
+            }
+        }
 
         for (int i = 0; i < placedItems.Length; i++)
         {
@@ -135,15 +148,22 @@ public class ShelfRow : MonoBehaviour, IInteractable
             // 2. Delegate the actual state reset to the item
             item.ResetVisuals();
 
-            // 3. Animate color
-            LeanTween.value(item.gameObject, item.OriginalColor, greenColor, 0.25f)
-                .setOnUpdate((Color val) => item.SetColor(val))
-                .setLoopPingPong(1);
+            // Synchronize the front and back rows using the modulo operator
+            int columnIndex = i % itemsPerRow;
+            float delay = columnIndex * 0.11f;
 
-            // 4. Animate scale
+            // 3. The Vertical Hop (Pop up and drop back down)
+            float startY = item.transform.localPosition.y;
+            LeanTween.moveLocalY(item.gameObject, startY + 0.05f, 0.25f)
+                .setEaseOutQuad()
+                .setLoopPingPong(1)
+                .setDelay(delay);
+
+            // 4. Animate scale (Bsounce)
             LeanTween.scale(item.gameObject, item.OriginalScale * 1.25f, 0.25f)
                 .setEaseOutQuad()
-                .setLoopPingPong(1);
+                .setLoopPingPong(1)
+                .setDelay(delay);
         }
 
         SaveManager.Instance.SaveGame();

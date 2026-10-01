@@ -142,6 +142,7 @@ public class CatCompanion : MonoBehaviour
         {
             // Ignore items that are null, not on the ground, or currently blacklisted as unreachable
             if (item == null || item.currentState != ItemState.OnGround || unreachableItems.Contains(item)) continue;
+            if (item.activeTweenId != -1 || item.isTaped) continue;
 
             foreach (ShelfManager shelf in GameManager.Instance.allShelves)
             {
@@ -177,7 +178,7 @@ public class CatCompanion : MonoBehaviour
 
         while (Vector3.Distance(transform.position, targetItem.transform.position) > agent.stoppingDistance + 0.5f)
         {
-            if (Time.time > timeout || targetItem.currentState != ItemState.OnGround)
+            if (Time.time > timeout || targetItem.currentState != ItemState.OnGround || targetItem.activeTweenId != -1 || targetItem.isTaped)
             {
                 agent.ResetPath();
                 isWorking = false;

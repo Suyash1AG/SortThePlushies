@@ -786,7 +786,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce046c42d8b529649afa262af2589b57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatCompanion
-  mouthPoint: {fileID: 2257771920483335637}
+  mouthPoint: {fileID: 1450576869056188879}
   animator: {fileID: 4987296568615700405}
   baseCooldown: 10
   minCooldown: 1
