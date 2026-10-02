@@ -130,7 +130,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   rb: {fileID: 4932912074420855632}
   playerCamera: {fileID: 6634231931859854514}
-  defaultCameraPosition: {x: 0, y: 0.85, z: 0}
+  defaultCameraPosition: {x: 0, y: 0.8, z: 0}
   crouchedCameraPosition: {x: 0, y: 0.5, z: 0}
   walkSpeed: 3
   sprintSpeed: 6
@@ -653,7 +653,7 @@ Transform:
   m_GameObject: {fileID: 8687873339546740516}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.85, z: 0}
+  m_LocalPosition: {x: 0, y: 0.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
