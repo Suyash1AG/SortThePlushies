@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5296533794678789057}
   - component: {fileID: 7871159881735106733}
   - component: {fileID: 5830782268928784403}
+  - component: {fileID: 9090551005598560053}
   m_Layer: 7
   m_Name: tree_stump
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6562556473666968294, guid: 2a0bdd724a3cd0941884d55debb13131, type: 3}
+--- !u!114 &9090551005598560053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5897551271849947521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 7871159881735106733}
+  col: {fileID: 5830782268928784403}
+  itemRenderer: {fileID: 5296533794678789057}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: df16a51824ec39b4a8b6932e82d0d92d, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

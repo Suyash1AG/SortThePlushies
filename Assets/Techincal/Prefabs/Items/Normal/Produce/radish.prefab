@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6593009781849098243}
   - component: {fileID: 4696200897007678994}
   - component: {fileID: 3982355586598909749}
+  - component: {fileID: 3366086284883651016}
   m_Layer: 7
   m_Name: radish
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4054317631413570473, guid: 6c7d89bfc8690cd44a8a13c5c3200c16, type: 3}
+--- !u!114 &3366086284883651016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4737719301111422952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 4696200897007678994}
+  col: {fileID: 3982355586598909749}
+  itemRenderer: {fileID: 6593009781849098243}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 8fe93a99f0f96a34e99f5e0cf64fd82c, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

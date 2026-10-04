@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6116904115849078014}
   - component: {fileID: 5397629600406621899}
   - component: {fileID: 437507508397746397}
+  - component: {fileID: 4554638068626147632}
   m_Layer: 7
   m_Name: ghost
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3629742587336052298, guid: 664d5c2ca783f784db090e02e6d016a4, type: 3}
+--- !u!114 &4554638068626147632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5756558626560967979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 5397629600406621899}
+  col: {fileID: 437507508397746397}
+  itemRenderer: {fileID: 6116904115849078014}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: bb1f221d057732f458795782730a6022, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

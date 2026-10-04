@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8459954011318306647}
   - component: {fileID: 3528354087922140227}
   - component: {fileID: 2239327595969065567}
+  - component: {fileID: 7931327624060747495}
   m_Layer: 7
   m_Name: sad_fish
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1468150298569803598, guid: 9ae0c6c764cb40f44b8c78e6238da710, type: 3}
+--- !u!114 &7931327624060747495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1769574560219495574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 3528354087922140227}
+  col: {fileID: 2239327595969065567}
+  itemRenderer: {fileID: 8459954011318306647}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 970bbc1355e07864a93ae1fe0bcc818e, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

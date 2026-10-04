@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8393637165195203648}
   - component: {fileID: 455235264531183142}
   - component: {fileID: 3634776923554252864}
+  - component: {fileID: 172935467100164460}
   m_Layer: 7
   m_Name: bear
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2522861618385193628, guid: 9a294e455e941254e80884feec790e30, type: 3}
+--- !u!114 &172935467100164460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7548450847324036555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 455235264531183142}
+  col: {fileID: 3634776923554252864}
+  itemRenderer: {fileID: 8393637165195203648}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 842828bc3169a1e418ebaf51dc846d73, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

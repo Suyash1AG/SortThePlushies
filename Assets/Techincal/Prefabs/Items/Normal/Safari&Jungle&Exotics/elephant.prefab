@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8565680547247845993}
   - component: {fileID: 9028672398811738469}
   - component: {fileID: 7444401240710058790}
+  - component: {fileID: 8057804395735607753}
   m_Layer: 7
   m_Name: elephant
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -153262031093730918, guid: b966b68212d441c42aa0313ba39bd5a5, type: 3}
+--- !u!114 &8057804395735607753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7917210922651866044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 9028672398811738469}
+  col: {fileID: 7444401240710058790}
+  itemRenderer: {fileID: 8565680547247845993}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: de639f3a304664b498103286fbd46479, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4653103764495542116}
   - component: {fileID: 29515573514300797}
   - component: {fileID: 2542895472236023807}
+  - component: {fileID: 6425710816117285622}
   m_Layer: 7
   m_Name: husky
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6356362973962695614, guid: ab3ec58580796f5468d83f645eae4a42, type: 3}
+--- !u!114 &6425710816117285622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6462761151102902340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 29515573514300797}
+  col: {fileID: 2542895472236023807}
+  itemRenderer: {fileID: 4653103764495542116}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: bfb894415987c3148b9bcb914c2c5f39, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

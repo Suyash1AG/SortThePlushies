@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2898547240323671484}
   - component: {fileID: 1802620184540948298}
   - component: {fileID: 642097013882130875}
+  - component: {fileID: 2559659763306967263}
   m_Layer: 7
   m_Name: doggy
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5511066307676535249, guid: 20b6010fe64bad6489ece0baf5546aae, type: 3}
+--- !u!114 &2559659763306967263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3691061821164340329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 1802620184540948298}
+  col: {fileID: 642097013882130875}
+  itemRenderer: {fileID: 2898547240323671484}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 94176b99271010a409002b0deda4f962, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7166840503450171242}
   - component: {fileID: 7327625160129176567}
   - component: {fileID: 3663186909308636162}
+  - component: {fileID: 447509422778860309}
   m_Layer: 7
   m_Name: baby_penguin
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 55977405829379262, guid: 9827513e3cdfd4044b79abe63b13ea67, type: 3}
+--- !u!114 &447509422778860309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131135005192144854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 7327625160129176567}
+  col: {fileID: 3663186909308636162}
+  itemRenderer: {fileID: 7166840503450171242}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 540336dd472ec434d9ff1a472a91b36b, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

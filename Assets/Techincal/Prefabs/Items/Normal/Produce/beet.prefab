@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7127686172709566044}
   - component: {fileID: 6856223323697716407}
   - component: {fileID: 3690168493828074659}
+  - component: {fileID: 4151830152621354817}
   m_Layer: 7
   m_Name: beet
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -4524810752200685021, guid: ad588c9453a17ec448b4ccb0ee280e9d, type: 3}
+--- !u!114 &4151830152621354817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8784936000368318345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 6856223323697716407}
+  col: {fileID: 3690168493828074659}
+  itemRenderer: {fileID: 7127686172709566044}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 32fce20e38380fa45a800addb10780da, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

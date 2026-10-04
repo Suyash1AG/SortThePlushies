@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 324642483642268076}
   - component: {fileID: 721307693294059460}
   - component: {fileID: 1074010547650960526}
+  - component: {fileID: 2896946865529010331}
   m_Layer: 7
   m_Name: shrimp
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8784505194204741438, guid: afdb0ea7c80e8f543b37623859d8f6e4, type: 3}
+--- !u!114 &2896946865529010331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7330229817790194389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 721307693294059460}
+  col: {fileID: 1074010547650960526}
+  itemRenderer: {fileID: 324642483642268076}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: f9b8b1abb0ef22e43b9aba5ad01287ee, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

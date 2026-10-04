@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7265214285144490802}
   - component: {fileID: 6415601084815736517}
   - component: {fileID: 8054049333871160245}
+  - component: {fileID: 8630197083419429606}
   m_Layer: 7
   m_Name: pony
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8090917991002849506, guid: 2a2e035878dcd7442958cae36faabf36, type: 3}
+--- !u!114 &8630197083419429606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9210922913045029607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 6415601084815736517}
+  col: {fileID: 8054049333871160245}
+  itemRenderer: {fileID: 7265214285144490802}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 8549bf7dce996c74b9a186c72592e6d8, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

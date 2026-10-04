@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6857290242845566225}
   - component: {fileID: 5832561994391376316}
   - component: {fileID: 2282575000594767486}
+  - component: {fileID: 8166192250471280166}
   m_Layer: 7
   m_Name: seal_pup
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8328860215030149682, guid: 476c835651aeccc4faf602b5036f7a15, type: 3}
+--- !u!114 &8166192250471280166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4911458332136457412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 5832561994391376316}
+  col: {fileID: 2282575000594767486}
+  itemRenderer: {fileID: 6857290242845566225}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 4ea752cc716b11947846b83d2c60381b, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

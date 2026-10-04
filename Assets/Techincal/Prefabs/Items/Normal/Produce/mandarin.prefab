@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2020054860918572159}
   - component: {fileID: 4813778284360695039}
   - component: {fileID: 249584407158384159}
+  - component: {fileID: 518351843620311329}
   m_Layer: 7
   m_Name: mandarin
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 144186376636513429, guid: 5e08e98f962d2834ca115a0547a44c8d, type: 3}
+--- !u!114 &518351843620311329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742890935044684467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 4813778284360695039}
+  col: {fileID: 249584407158384159}
+  itemRenderer: {fileID: 2020054860918572159}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 677ef8aa6bd303d42851798205414fc3, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

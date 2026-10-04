@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8955542968564021750}
   - component: {fileID: 1380111712601067856}
   - component: {fileID: 7264789697571892248}
+  - component: {fileID: 174634740981008117}
   m_Layer: 7
   m_Name: hedgehog
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8374257722916986259, guid: 224bafa727a5c194b8d4b01aaef42293, type: 3}
+--- !u!114 &174634740981008117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6149846594564147150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 1380111712601067856}
+  col: {fileID: 7264789697571892248}
+  itemRenderer: {fileID: 8955542968564021750}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 001390cda09252a45accfa828dbdfcfd, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

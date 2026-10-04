@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6473917204354208797}
   - component: {fileID: 3538223683792355758}
   - component: {fileID: 8715463385031048448}
+  - component: {fileID: 533015374188107258}
   m_Layer: 7
   m_Name: croissant
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -9041939488497570299, guid: 98e4df7d0c2271340b36c1838cf01e52, type: 3}
+--- !u!114 &533015374188107258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4816323916672611784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 3538223683792355758}
+  col: {fileID: 8715463385031048448}
+  itemRenderer: {fileID: 6473917204354208797}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: ad7b3e1450a8d544daab191c8f693e8d, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

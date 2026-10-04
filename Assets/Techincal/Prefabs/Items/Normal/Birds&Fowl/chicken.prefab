@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8517837991016519634}
   - component: {fileID: 1044241467036743210}
   - component: {fileID: 8688804706946444413}
+  - component: {fileID: 2442270858595744210}
   m_Layer: 7
   m_Name: chicken
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2238456969323028579, guid: cbb5907feece6e1449d9c2201890d867, type: 3}
+--- !u!114 &2442270858595744210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7869350911191184903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 1044241467036743210}
+  col: {fileID: 8688804706946444413}
+  itemRenderer: {fileID: 8517837991016519634}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 518219ead0b6057408eaecadf8671435, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

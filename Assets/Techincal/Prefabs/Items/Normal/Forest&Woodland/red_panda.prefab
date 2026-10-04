@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4796009620804945358}
   - component: {fileID: 3318537479518539387}
   - component: {fileID: 7851436976844935473}
+  - component: {fileID: 2294709631628309703}
   m_Layer: 7
   m_Name: red_panda
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3215389714902802964, guid: e36d5ec4661591b4882e34c0b029d703, type: 3}
+--- !u!114 &2294709631628309703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5057809146575411699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 3318537479518539387}
+  col: {fileID: 7851436976844935473}
+  itemRenderer: {fileID: 4796009620804945358}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 956921eab4631f8408ba8db69c59f9bc, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

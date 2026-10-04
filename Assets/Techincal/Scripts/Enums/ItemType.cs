@@ -1,7 +1,247 @@
 public enum ItemType
 {
     None,
-    Acron,
-    Alien
-    // Add other specific plushie types here
+
+    // 1. Produce
+    Avocado,
+    Beet,
+    Cabbage,
+    Carrot,
+    Cucumber,
+    Eggplant,
+    Mandarin,
+    Potato,
+    Pumpkin,
+    Radish,
+
+    // 2. Groceries & Food
+    Bread,
+    Cookie,
+    SlimCookie,
+    Croissant,
+    Dumpling,
+    Egg,
+    Ham,
+    MarshmallowMan,
+    Pineapple,
+    Sandwich,
+
+    // 3. Farm & Domestic
+    Bull,
+    Bunny,
+    LyingBunny,
+    FatBunny,
+    Doggy,
+    Husky,
+    Kitten,
+    Piglet,
+    Pony,
+    Rooster,
+
+    // 4. Birds & Fowl
+    BabyPenguin,
+    Chicken,
+    LyingDuck,
+    SittingDuck,
+    LittleDuckling,
+    BigDuckling,
+    Flamingo,
+    Owl,
+    Pelican,
+    Seagull,
+
+    // 5. Aquatic & Reptiles
+    Crab,
+    Fish,
+    Frog,
+    FatFrog,
+    MonsterFrog,
+    Pufferfish,
+    SadFish,
+    SealPup,
+    Shrimp,
+    Turtle,
+
+    // 6. Monsters & Mythical
+    Alien,
+    BabyDragon,
+    Devil,
+    SlimDragon,
+    GoodDragon,
+    BadDragon,
+    Ghost,
+    Monster,
+    MonsterEye,
+    Triceratops,
+
+    // 7. Forest & Woodland
+    Bear,
+    BigBear,
+    Beaver,
+    Fox,
+    Hedgehog,
+    Moose,
+    Mouse,
+    BigMouse,
+    Raccoon,
+    RedPanda,
+
+    // 8. Safari, Jungle & Exotics
+    Capybara,
+    Chameleon,
+    Elephant,
+    LittleElephant,
+    Giraffe,
+    Koala,
+    Monkey,
+    Panda,
+    Platypus,
+    PolarBear,
+
+    // 9. Environment
+    Acorn,
+    Bee,
+    Berry,
+    Cactus,
+    DarkCloud,
+    LightCloud,
+    Mushroom,
+    Star,
+    Toadstool,
+    TreeStump,
+
+    // 10. Oddities & Hybrids
+    CreaturePillow,
+    BananaBirdPillow,
+    ChickPillow,
+    ClownPillow,
+    MonkeyPillow,
+    BearPillow,
+    BirdPillow,
+    DogPillow,
+    HuskyPillow,
+    PineappleDuckPillow,
+
+
+
+    // Alternate Universe
+    // 1. Produce
+    AvocadoAlt,
+    BeetAlt,
+    CabbageAlt,
+    CarrotAlt,
+    CucumberAlt,
+    EggplantAlt,
+    MandarinAlt,
+    PotatoAlt,
+    PumpkinAlt,
+    RadishAlt,
+
+    // 2. Groceries & FooAltd
+    BreadAlt,
+    CookieAlt,
+    SlimCookieAlt,
+    CroissantAlt,
+    DumplingAlt,
+    EggAlt,
+    HamAlt,
+    MarshmallowManAlt,
+    PineappleAlt,
+    SandwichAlt,
+
+    // 3. Farm & DomestiAltc
+    BullAlt,
+    BunnyAlt,
+    LyingBunnyAlt,
+    FatBunnyAlt,
+    DoggyAlt,
+    HuskyAlt,
+    KittenAlt,
+    PigletAlt,
+    PonyAlt,
+    RoosterAlt,
+
+    // 4. Birds & FowAltl
+    BabyPenguinAlt,
+    ChickenAlt,
+    LyingDuckAlt,
+    SittingDuckAlt,
+    LittleDucklingAlt,
+    BigDucklingAlt,
+    FlamingoAlt,
+    OwlAlt,
+    PelicanAlt,
+    SeagullAlt,
+
+    // 5. Aquatic & ReptileAlts
+    CrabAlt,
+    FishAlt,
+    FrogAlt,
+    FatFrogAlt,
+    MonsterFrogAlt,
+    PufferfishAlt,
+    SadFishAlt,
+    SealPupAlt,
+    ShrimpAlt,
+    TurtleAlt,
+
+    // 6. Monsters & MythicaAltl
+    AlienAlt,
+    BabyDragonAlt,
+    DevilAlt,
+    SlimDragonAlt,
+    GoodDragonAlt,
+    BadDragonAlt,
+    GhostAlt,
+    MonsterAlt,
+    MonsterEyeAlt,
+    TriceratopsAlt,
+
+    // 7. Forest & WoodlanAltd
+    BearAlt,
+    BigBearAlt,
+    BeaverAlt,
+    FoxAlt,
+    HedgehogAlt,
+    MooseAlt,
+    MouseAlt,
+    BigMouseAlt,
+    RaccoonAlt,
+    RedPandaAlt,
+
+    // 8. Safari, Jungle & ExoticAlts
+    CapybaraAlt,
+    ChameleonAlt,
+    ElephantAlt,
+    LittleElephantAlt,
+    GiraffeAlt,
+    KoalaAlt,
+    MonkeyAlt,
+    PandaAlt,
+    PlatypusAlt,
+    PolarBearAlt,
+
+    // 9. EnvironmenAltt
+    AcornAlt,
+    BeeAlt,
+    BerryAlt,
+    CactusAlt,
+    DarkCloudAlt,
+    LightCloudAlt,
+    MushroomAlt,
+    StarAlt,
+    ToadstoolAlt,
+    TreeStumpAlt,
+
+    // 10. Oddities & HybridAlts
+    CreaturePillowAlt,
+    BananaBirdPillowAlt,
+    ChickPillowAlt,
+    ClownPillowAlt,
+    MonkeyPillowAlt,
+    BearPillowAlt,
+    BirdPillowAlt,
+    DogPillowAlt,
+    HuskyPillowAlt,
+    PineappleDuckPillowAlt
 }

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7310862805662330958}
   - component: {fileID: 8256882642927725279}
   - component: {fileID: 2109765850186509114}
+  - component: {fileID: 2639595599493330208}
   m_Layer: 7
   m_Name: pineapple
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4759857262846673415, guid: 2cab385615d639f419188d448c9f3c4b, type: 3}
+--- !u!114 &2639595599493330208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585042444863907878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 8256882642927725279}
+  col: {fileID: 2109765850186509114}
+  itemRenderer: {fileID: 7310862805662330958}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: f94ebfe2ea38edf4e899028739a4ceea, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

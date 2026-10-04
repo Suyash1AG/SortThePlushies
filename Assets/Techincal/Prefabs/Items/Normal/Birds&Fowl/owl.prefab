@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5045549665088688781}
   - component: {fileID: 7415310068359399263}
   - component: {fileID: 414311511750637336}
+  - component: {fileID: 3284688926707711151}
   m_Layer: 7
   m_Name: owl
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1758492530094185082, guid: 0e7f22cb95386314c919b5005854f01d, type: 3}
+--- !u!114 &3284688926707711151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6702931571526890328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 7415310068359399263}
+  col: {fileID: 414311511750637336}
+  itemRenderer: {fileID: 5045549665088688781}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 1e947cdb877380d4986ee2d52ac80e9e, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

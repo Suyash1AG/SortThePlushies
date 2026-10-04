@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5239097639543709703}
   - component: {fileID: 4853321383512475966}
   - component: {fileID: 2439210292074162960}
+  - component: {fileID: 5627424723809688265}
   m_Layer: 7
   m_Name: dumpling
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 954165301820831822, guid: d4991a7d774207a42ab13cf96f49ae14, type: 3}
+--- !u!114 &5627424723809688265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6032008732156133842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 4853321383512475966}
+  col: {fileID: 2439210292074162960}
+  itemRenderer: {fileID: 5239097639543709703}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 9b718ddfb96ffd44cbc3de10a5c613f6, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1002385259255502853}
   - component: {fileID: 3075711375693263113}
   - component: {fileID: 3918479210752797973}
+  - component: {fileID: 4147246137835547853}
   m_Layer: 7
   m_Name: cabbage
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7098017695623711842, guid: fe0b2d40ebc3bfd4b8227d23b11df555, type: 3}
+--- !u!114 &4147246137835547853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651075473321277904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 3075711375693263113}
+  col: {fileID: 3918479210752797973}
+  itemRenderer: {fileID: 1002385259255502853}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 8fe9a99da5f5be74a8b5b4ab22398106, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

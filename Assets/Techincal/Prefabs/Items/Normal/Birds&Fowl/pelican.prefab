@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2560711860498225297}
   - component: {fileID: 176353668891066525}
   - component: {fileID: 6140949913043613582}
+  - component: {fileID: 5816812478917643741}
   m_Layer: 7
   m_Name: pelican
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1035968768619260119, guid: 4d27b2c1e5d498d42bfa07df457f2bdb, type: 3}
+--- !u!114 &5816812478917643741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8758904996504333234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 176353668891066525}
+  col: {fileID: 6140949913043613582}
+  itemRenderer: {fileID: 2560711860498225297}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 52bf9f2f62ec7944d83e761326168d13, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

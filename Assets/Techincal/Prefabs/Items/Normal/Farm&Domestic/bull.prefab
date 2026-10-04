@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 927073066210647637}
   - component: {fileID: 9181871136861446883}
   - component: {fileID: 4923342402490634032}
+  - component: {fileID: 1580697814451451644}
   m_Layer: 7
   m_Name: bull
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7285123895444559806, guid: 1e98d96fede18f14f8e5eec7e275661e, type: 3}
+--- !u!114 &1580697814451451644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1719632314180239232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 9181871136861446883}
+  col: {fileID: 4923342402490634032}
+  itemRenderer: {fileID: 927073066210647637}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 19e78d886b7ba624a81154338b0d5116, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

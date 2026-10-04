@@ -202,7 +202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a24c21658dd2ce04f8693355def92e75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfManager
-  acceptedTypes: 0100000002000000i
+  acceptedTypes: 
   highlightPrefab: {fileID: 1043552799985675193, guid: 2261364c780b7664a90a51e67eda656e, type: 3}
 --- !u!1 &3200290377970556571
 GameObject:

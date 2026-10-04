@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8944532150410155317}
   - component: {fileID: 8020718713153623586}
   - component: {fileID: 8821098889434275697}
+  - component: {fileID: 3345776965619116374}
   m_Layer: 7
   m_Name: chameleon
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5625487390550794634, guid: 311a80cec3d84204790fc985130e8489, type: 3}
+--- !u!114 &3345776965619116374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100999719259441341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 8020718713153623586}
+  col: {fileID: 8821098889434275697}
+  itemRenderer: {fileID: 8944532150410155317}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 8c6fa586438bdc34aab647bd8cbf1887, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

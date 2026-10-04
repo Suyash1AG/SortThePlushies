@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8380694520525560387}
   - component: {fileID: 543845637902567925}
   - component: {fileID: 853541363388563727}
+  - component: {fileID: 3993154299916524996}
   m_Layer: 7
   m_Name: pumpkin
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2880514451015183920, guid: 09e781a714488124ba06e2da3163e72f, type: 3}
+--- !u!114 &3993154299916524996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8020569208554437526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 543845637902567925}
+  col: {fileID: 853541363388563727}
+  itemRenderer: {fileID: 8380694520525560387}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: feca0a165050afe4fa2d963b7de1a798, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

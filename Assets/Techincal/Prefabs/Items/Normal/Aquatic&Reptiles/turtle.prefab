@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8206456051188449278}
   - component: {fileID: 8948611256401699983}
   - component: {fileID: 5444872251345971226}
+  - component: {fileID: 544674906825046450}
   m_Layer: 7
   m_Name: turtle
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7943143208838039237, guid: a179bf0cb1e212147917d6ad6cf62257, type: 3}
+--- !u!114 &544674906825046450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7702224348846661163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 8948611256401699983}
+  col: {fileID: 5444872251345971226}
+  itemRenderer: {fileID: 8206456051188449278}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 5ecc7de3f25d3384386308cd052bb5e3, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

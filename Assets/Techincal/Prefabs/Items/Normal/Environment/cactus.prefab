@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 908130041918384734}
   - component: {fileID: 7822910549126681683}
   - component: {fileID: 4036907575439118921}
+  - component: {fileID: 7253010497303632997}
   m_Layer: 7
   m_Name: cactus
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -4665114866929037732, guid: 933a2d0f620c82943a932f432981d6b2, type: 3}
+--- !u!114 &7253010497303632997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5978998264956969617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 7822910549126681683}
+  col: {fileID: 4036907575439118921}
+  itemRenderer: {fileID: 908130041918384734}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: fd6429a22c83d1146a9c7201f7f9ed51, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

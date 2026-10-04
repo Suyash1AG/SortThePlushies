@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4157329956217580577}
   - component: {fileID: 7948709373429815923}
   - component: {fileID: 1580929377367290143}
+  - component: {fileID: 2926580064620155580}
   m_Layer: 7
   m_Name: cookie
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1317228818323348490, guid: 95f783be28364b7428c6e801dbeaffeb, type: 3}
+--- !u!114 &2926580064620155580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5826006612108543576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 7948709373429815923}
+  col: {fileID: 1580929377367290143}
+  itemRenderer: {fileID: 4157329956217580577}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 693dc1e1e83f0144ebdbbbdbc80b31be, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

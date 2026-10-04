@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2360389254251205630}
   - component: {fileID: 7972862827232489040}
   - component: {fileID: 8842985784306594109}
-  - component: {fileID: -6633276637983078948}
+  - component: {fileID: 7935202139691808144}
   m_Layer: 7
   m_Name: acorn
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -3633256271304513044, guid: 544f5cbd252ed1c48a9cdd1d9f492847, type: 3}
---- !u!114 &-6633276637983078948
+--- !u!114 &7935202139691808144
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -160,6 +160,6 @@ MonoBehaviour:
   itemRenderer: {fileID: 2360389254251205630}
   activeTweenId: -1
   isTaped: 0
-  data: {fileID: 11400000, guid: 09fb265b3e944c04482c05ac024170b3, type: 2}
+  data: {fileID: 11400000, guid: 878fda62edcfd694fb855f2ffad0ab2d, type: 2}
   currentState: 0
   currentRow: {fileID: 0}

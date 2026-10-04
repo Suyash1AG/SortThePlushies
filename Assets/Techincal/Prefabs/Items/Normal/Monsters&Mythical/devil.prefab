@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3258885095145556708}
   - component: {fileID: 2794784325299525660}
   - component: {fileID: 4722252602049524049}
+  - component: {fileID: 7125819485236412030}
   m_Layer: 7
   m_Name: devil
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6108949265020339912, guid: 4ba52a39005481e40ad574e6a84656d1, type: 3}
+--- !u!114 &7125819485236412030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3907188006755822385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 2794784325299525660}
+  col: {fileID: 4722252602049524049}
+  itemRenderer: {fileID: 3258885095145556708}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: db84f8b6dd5101e45b39a1b1eca9dc5b, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

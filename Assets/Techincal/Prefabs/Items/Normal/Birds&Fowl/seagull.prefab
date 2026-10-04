@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5094534526077714756}
   - component: {fileID: 7502466923500303903}
   - component: {fileID: 1681409810282851231}
+  - component: {fileID: 2758960947675242018}
   m_Layer: 7
   m_Name: seagull
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3983356266215282931, guid: bb56c7708c021414c9d9b1646240e038, type: 3}
+--- !u!114 &2758960947675242018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816324044747846246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 7502466923500303903}
+  col: {fileID: 1681409810282851231}
+  itemRenderer: {fileID: 5094534526077714756}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 35dc70374df01d849848083618d4d969, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

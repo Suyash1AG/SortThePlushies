@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3211430565429790553}
   - component: {fileID: 8713483223162200263}
   - component: {fileID: 8504907351500815674}
+  - component: {fileID: 8740475807358652395}
   m_Layer: 7
   m_Name: bee
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1219106116407834063, guid: ce94b48937f22824fb5dccd34ed050c8, type: 3}
+--- !u!114 &8740475807358652395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4827854394841726079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 8713483223162200263}
+  col: {fileID: 8504907351500815674}
+  itemRenderer: {fileID: 3211430565429790553}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 2b335d8ed1e7865408337c96d38cee16, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

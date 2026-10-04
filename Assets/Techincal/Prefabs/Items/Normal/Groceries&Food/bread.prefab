@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 570621042884456235}
   - component: {fileID: 1613477185667741842}
   - component: {fileID: 8456634886047395304}
+  - component: {fileID: 938629163863065333}
   m_Layer: 7
   m_Name: bread
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7749513952728393136, guid: 8dda2064367f3d645b57ed2f4170bcf4, type: 3}
+--- !u!114 &938629163863065333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5296901877362202833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 1613477185667741842}
+  col: {fileID: 8456634886047395304}
+  itemRenderer: {fileID: 570621042884456235}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 2e316ea27933e63488fc8f8e205d35d9, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

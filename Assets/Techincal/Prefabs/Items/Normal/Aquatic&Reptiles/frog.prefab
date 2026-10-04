@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3611849036373758610}
   - component: {fileID: 8998473207197851501}
   - component: {fileID: 8600360415536935872}
+  - component: {fileID: 3523371436655306196}
   m_Layer: 7
   m_Name: frog
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6094348003727140407, guid: 14ba6ba13455b6541921052f45390333, type: 3}
+--- !u!114 &3523371436655306196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206155146331140706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 8998473207197851501}
+  col: {fileID: 8600360415536935872}
+  itemRenderer: {fileID: 3611849036373758610}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 98979fe1413bc1a49874679cef11ac4f, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

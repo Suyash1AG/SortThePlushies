@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6913842695892278822}
   - component: {fileID: 6325800418621361581}
   - component: {fileID: 4098136464530659151}
+  - component: {fileID: 2871891239106188965}
   m_Layer: 7
   m_Name: carrot
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2437087610340844626, guid: 24befbae4badf724bb980c798a79fdd2, type: 3}
+--- !u!114 &2871891239106188965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4968063288676532211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 6325800418621361581}
+  col: {fileID: 4098136464530659151}
+  itemRenderer: {fileID: 6913842695892278822}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: 7b588f323db79f64680ee3f642ab6174, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

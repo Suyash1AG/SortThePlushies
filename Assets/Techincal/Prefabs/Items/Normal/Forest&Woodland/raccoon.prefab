@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7178528107287561008}
   - component: {fileID: 3416320599066290859}
   - component: {fileID: 8453992789283885328}
+  - component: {fileID: 5686642879962714634}
   m_Layer: 7
   m_Name: raccoon
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7386513435312233518, guid: 202264fec79a32d49ac9ad9eefceff82, type: 3}
+--- !u!114 &5686642879962714634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8691873851978015461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 3416320599066290859}
+  col: {fileID: 8453992789283885328}
+  itemRenderer: {fileID: 7178528107287561008}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: d837b791a6d31b54c8975492131e4871, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

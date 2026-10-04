@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1427331000762403424}
   - component: {fileID: 1692937387161280743}
   - component: {fileID: 1946934421042889477}
+  - component: {fileID: 1377287774560847913}
   m_Layer: 7
   m_Name: platypus
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5389042941983161530, guid: e2a55a8b286bc714ba4387a042a2f9ec, type: 3}
+--- !u!114 &1377287774560847913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 634472685182069685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 1692937387161280743}
+  col: {fileID: 1946934421042889477}
+  itemRenderer: {fileID: 1427331000762403424}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: ddf9e62e7587ddf4ca9cc303c7f33020, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}

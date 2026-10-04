@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1609010023831255963}
   - component: {fileID: 2584716784288674792}
   - component: {fileID: 4975725914543294477}
+  - component: {fileID: 4068534462665565579}
   m_Layer: 7
   m_Name: fish
   m_TagString: Untagged
@@ -141,3 +142,24 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8410955901058509245, guid: 786d93deefec71c47b9cd56982614d79, type: 3}
+--- !u!114 &4068534462665565579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 960575583059614286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b58bbd905a70a5418d68b3f2dd45416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableItem
+  uniqueID: 
+  rb: {fileID: 2584716784288674792}
+  col: {fileID: 4975725914543294477}
+  itemRenderer: {fileID: 1609010023831255963}
+  activeTweenId: -1
+  isTaped: 0
+  data: {fileID: 11400000, guid: c941c4eda5d0c84418985770e0040d17, type: 2}
+  currentState: 0
+  currentRow: {fileID: 0}
