@@ -70,7 +70,7 @@ MonoBehaviour:
   parentShelf: {fileID: 8502841156679500320}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: -0.25, z: 0.25}
+  startOffset: {x: -1, y: -0.27, z: 0.25}
   spacing: {x: 0.5, y: 0, z: -0.4}
 --- !u!1 &3025367110393619896
 GameObject:
@@ -204,6 +204,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShelfManager
   acceptedTypes: 
   highlightPrefab: {fileID: 1043552799985675193, guid: 2261364c780b7664a90a51e67eda656e, type: 3}
+  rows:
+  - {fileID: 3767103788829478227}
+  - {fileID: 7602866203197344608}
+  - {fileID: 6792746128862168345}
+  - {fileID: 3317031783901426845}
 --- !u!1 &3200290377970556571
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,7 +279,7 @@ MonoBehaviour:
   parentShelf: {fileID: 8502841156679500320}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: -0.25, z: 0.25}
+  startOffset: {x: -1, y: -0.27, z: 0.25}
   spacing: {x: 0.5, y: 0, z: -0.4}
 --- !u!1 &6847448089252709118
 GameObject:
@@ -346,7 +351,7 @@ MonoBehaviour:
   parentShelf: {fileID: 8502841156679500320}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: -0.25, z: 0.25}
+  startOffset: {x: -1, y: -0.27, z: 0.25}
   spacing: {x: 0.5, y: 0, z: -0.4}
 --- !u!1 &9170377438068574764
 GameObject:
@@ -418,5 +423,5 @@ MonoBehaviour:
   parentShelf: {fileID: 8502841156679500320}
   itemsPerRow: 5
   depthRows: 2
-  startOffset: {x: -1, y: -0.25, z: 0.25}
+  startOffset: {x: -1, y: -0.27, z: 0.25}
   spacing: {x: 0.5, y: 0, z: -0.4}

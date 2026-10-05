@@ -35,22 +35,41 @@ Shader "Custom/SilhouetteOutline_ScreenSpace"
             Cull Back
 
             HLSLPROGRAM
+            #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
             
-            // Renamed structs so they don't collide with the other passes
-            struct MaskAttributes { float4 positionOS : POSITION; };
-            struct MaskVaryings { float4 positionCS : SV_POSITION; };
+            // Required for GPUResidentDrawer and DOTS Instancing
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ DOTS_INSTANCING_ON
+            
+            struct MaskAttributes 
+            { 
+                float4 positionOS : POSITION; 
+                UNITY_VERTEX_INPUT_INSTANCE_ID // Pulls the instance ID from the batch
+            };
+            
+            struct MaskVaryings 
+            { 
+                float4 positionCS : SV_POSITION; 
+                UNITY_VERTEX_INPUT_INSTANCE_ID // Passes the ID to the fragment if needed
+            };
 
             MaskVaryings vert(MaskAttributes input)
             {
                 MaskVaryings output;
+                
+                // Sets up the specific instance data for this vertex
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                
                 output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 return output;
             }
             
             half4 frag(MaskVaryings input) : SV_Target 
             { 
+                UNITY_SETUP_INSTANCE_ID(input);
                 return half4(1,0,0,0); 
             }
             ENDHLSL

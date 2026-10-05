@@ -69,6 +69,7 @@ public class GameManager : MonoBehaviour
         OnStatsChanged += CheckWinCondition;
 
         NotifyUI();
+        Debug.Log($"GameManager Boot: Found {totalItems} total items in scene. Added {groundItems.Count} to ground list.");
     }
 
     private void OnDestroy()

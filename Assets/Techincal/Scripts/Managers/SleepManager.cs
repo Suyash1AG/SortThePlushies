@@ -57,7 +57,7 @@ public class SleepManager : MonoBehaviour
                 if (item == null || item.currentState != ItemState.OnGround || item.isTaped || item.activeTweenId != -1)
                     continue;
 
-                Rigidbody rb = item.GetComponent<Rigidbody>();
+                Rigidbody rb = item.Rb;
                 if (rb == null) continue;
 
                 // Calculate distance to both entities

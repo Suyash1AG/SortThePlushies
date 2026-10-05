@@ -5,8 +5,18 @@ using System.Collections.Generic;
 public class AutoSortZone : MonoBehaviour
 {
     [Header("Category Shelves")]
-    [Tooltip("Drag all the ShelfRows that belong to this category here.")]
-    public List<ShelfRow> managedRows;
+    [Tooltip("Drag all the ShelfManagers that belong to this category here.")]
+    public List<ShelfManager> managedShelves;
+    private List<ShelfRow> managedRows;
+
+    private void Start()
+    {
+        managedRows = new List<ShelfRow>();
+        foreach(ShelfManager shelfManager in managedShelves)
+        {
+            managedRows.AddRange(shelfManager.rows);
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {

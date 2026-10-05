@@ -25,15 +25,11 @@ public class InteractableItem : MonoBehaviour, IInteractable
     private int originalLayer;
     private int outlineLayer;
     private float lastImpactTime;
+    private Bounds originalBounds;
 
     public ItemData data;
     public ItemState currentState = ItemState.OnGround;
-
-    // Static so all 4000 items share one memory block
-    private static MaterialPropertyBlock propBlock;
-
-    // Cache the shader property ID for maximum performance. 
-    private static readonly int ColorHash = Shader.PropertyToID("_BaseColor");
+    public Rigidbody Rb => rb;
 
     [HideInInspector] public ShelfRow currentRow;
 
@@ -41,13 +37,13 @@ public class InteractableItem : MonoBehaviour, IInteractable
     {
         originalScale = transform.localScale;
 
-        if (itemRenderer != null) propBlock ??= new MaterialPropertyBlock();
         originalColor = itemRenderer.sharedMaterial.color;
 
         // Shifted from Start to Awake to guarantee the layer is cached before SaveManager loads
         if (itemRenderer != null)
         {
             originalLayer = itemRenderer.gameObject.layer;
+            originalBounds = itemRenderer.localBounds;
         }
         outlineLayer = LayerMask.NameToLayer("OutlinedInteractable");
     }
@@ -64,6 +60,8 @@ public class InteractableItem : MonoBehaviour, IInteractable
         if (itemRenderer != null && outlineLayer != -1)
         {
             itemRenderer.gameObject.layer = outlineLayer;
+            // Make the bounds massive so the occlusion system never culls it
+            itemRenderer.localBounds = new Bounds(originalBounds.center, originalBounds.size * 50f);
         }
 
         originalY = transform.position.y;
@@ -71,16 +69,6 @@ public class InteractableItem : MonoBehaviour, IInteractable
         activeTweenId = LeanTween.moveY(gameObject, originalY + 2f, 1.5f)
             .setLoopPingPong()
             .setEaseInOutSine().id;
-    }
-
-    public void SetColor(Color newColor)
-    {
-        if (itemRenderer != null)
-        {
-            itemRenderer.GetPropertyBlock(propBlock);
-            propBlock.SetColor(ColorHash, newColor);
-            itemRenderer.SetPropertyBlock(propBlock);
-        }
     }
 
     public void ResetVisuals()
@@ -96,6 +84,8 @@ public class InteractableItem : MonoBehaviour, IInteractable
         if (itemRenderer != null)
         {
             itemRenderer.gameObject.layer = originalLayer;
+            // Shrink it back immediately so standard items don't ruin your FPS
+            itemRenderer.localBounds = originalBounds;
         }
 
         if (wasHovering && currentState == ItemState.OnGround && !isTaped)
@@ -111,7 +101,6 @@ public class InteractableItem : MonoBehaviour, IInteractable
         }
 
         transform.localScale = originalScale;
-        SetColor(originalColor);
     }
 
     public void UpdatePhysics(ItemState state)

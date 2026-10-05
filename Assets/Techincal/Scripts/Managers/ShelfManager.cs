@@ -9,16 +9,11 @@ public class ShelfManager : MonoBehaviour
     [Header("Highlight for placeable items in a row")]
     public GameObject highlightPrefab;
 
+    [Header("All rows of this shelf")]
+    public ShelfRow[] rows;
+
     private int originalLayer;
     private int outlineLayer;
-
-    // Cache the rows so the Scanner doesn't burn CPU checking components
-    private ShelfRow[] childRows;
-
-    private void Awake()
-    {
-        childRows = GetComponentsInChildren<ShelfRow>();
-    }
 
     private void Start()
     {
@@ -52,7 +47,7 @@ public class ShelfManager : MonoBehaviour
         if (!CanAcceptItem(type)) return false;
 
         // 2. Iterate through cached rows to see if any have physical space
-        foreach (ShelfRow row in childRows)
+        foreach (ShelfRow row in rows)
         {
             // ShelfRow.CanAcceptItem already checks if the row is full or locked to a different type
             if (row.CanAcceptItem(type)) return true;
