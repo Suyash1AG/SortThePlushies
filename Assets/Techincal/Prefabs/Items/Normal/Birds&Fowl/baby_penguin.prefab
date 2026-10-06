@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7166840503450171242}
   - component: {fileID: 7327625160129176567}
   - component: {fileID: 3663186909308636162}
-  - component: {fileID: 447509422778860309}
+  - component: {fileID: 1513216383707260544}
   m_Layer: 7
   m_Name: baby_penguin
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 55977405829379262, guid: 9827513e3cdfd4044b79abe63b13ea67, type: 3}
---- !u!114 &447509422778860309
+--- !u!114 &1513216383707260544
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

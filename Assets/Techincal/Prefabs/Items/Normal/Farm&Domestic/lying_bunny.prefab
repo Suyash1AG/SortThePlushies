@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7199908465097286633}
   - component: {fileID: 3776414252531155428}
   - component: {fileID: 2644241088364067030}
-  - component: {fileID: 6940571894062912890}
+  - component: {fileID: 545648876783487216}
   m_Layer: 7
   m_Name: lying_bunny
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6695460540539137779, guid: ed565cfdba0d803448e4919c6dfdb112, type: 3}
---- !u!114 &6940571894062912890
+--- !u!114 &545648876783487216
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

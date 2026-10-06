@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5322351027915239305}
   - component: {fileID: 4074445621336117986}
   - component: {fileID: 3098953505063407732}
-  - component: {fileID: 4252444119678937240}
+  - component: {fileID: 1072484335744934148}
   m_Layer: 7
   m_Name: big_duckling
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8731146529515826742, guid: 3bd12020b5a33bd48b394ccbf5262889, type: 3}
---- !u!114 &4252444119678937240
+--- !u!114 &1072484335744934148
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

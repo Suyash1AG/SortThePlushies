@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 9103497895859572459}
   - component: {fileID: 3917478556713060604}
   - component: {fileID: 1366827831487576200}
-  - component: {fileID: 2836511380905318675}
+  - component: {fileID: 8067306928541483236}
   m_Layer: 7
   m_Name: moose
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2989173588504399983, guid: 1164c1c3d7b7b934d9d338469605b793, type: 3}
---- !u!114 &2836511380905318675
+--- !u!114 &8067306928541483236
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

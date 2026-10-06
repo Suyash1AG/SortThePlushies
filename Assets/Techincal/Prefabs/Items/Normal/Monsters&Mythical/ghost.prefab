@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6116904115849078014}
   - component: {fileID: 5397629600406621899}
   - component: {fileID: 437507508397746397}
-  - component: {fileID: 4554638068626147632}
+  - component: {fileID: 5195718539191367010}
   m_Layer: 7
   m_Name: ghost
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3629742587336052298, guid: 664d5c2ca783f784db090e02e6d016a4, type: 3}
---- !u!114 &4554638068626147632
+--- !u!114 &5195718539191367010
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

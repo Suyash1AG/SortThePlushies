@@ -22,7 +22,7 @@ public enum ItemType
     Dumpling,
     Egg,
     Ham,
-    MarshmallowMan,
+    Marshmallow,
     Pineapple,
     Sandwich,
 
@@ -110,9 +110,9 @@ public enum ItemType
     Toadstool,
     TreeStump,
 
-    // 10. Oddities & Hybrids
+    // 10. Pillows
     CreaturePillow,
-    BananaBirdPillow,
+    BananaPillow,
     ChickPillow,
     ClownPillow,
     MonkeyPillow,
@@ -120,12 +120,12 @@ public enum ItemType
     BirdPillow,
     DogPillow,
     HuskyPillow,
-    PineappleDuckPillow,
+    PineapplePillow,
 
 
 
     // Alternate Universe
-    // 1. Produce
+    // 1. Produce Alts
     AvocadoAlt,
     BeetAlt,
     CabbageAlt,
@@ -137,7 +137,7 @@ public enum ItemType
     PumpkinAlt,
     RadishAlt,
 
-    // 2. Groceries & FooAltd
+    // 2. Groceries & Food Alts
     BreadAlt,
     CookieAlt,
     SlimCookieAlt,
@@ -145,11 +145,11 @@ public enum ItemType
     DumplingAlt,
     EggAlt,
     HamAlt,
-    MarshmallowManAlt,
+    MarshmallowAlt,
     PineappleAlt,
     SandwichAlt,
 
-    // 3. Farm & DomestiAltc
+    // 3. Farm & Domestic Alts
     BullAlt,
     BunnyAlt,
     LyingBunnyAlt,
@@ -161,7 +161,7 @@ public enum ItemType
     PonyAlt,
     RoosterAlt,
 
-    // 4. Birds & FowAltl
+    // 4. Birds & Fowl Alts
     BabyPenguinAlt,
     ChickenAlt,
     LyingDuckAlt,
@@ -173,7 +173,7 @@ public enum ItemType
     PelicanAlt,
     SeagullAlt,
 
-    // 5. Aquatic & ReptileAlts
+    // 5. Aquatic & Reptiles Alts
     CrabAlt,
     FishAlt,
     FrogAlt,
@@ -185,7 +185,7 @@ public enum ItemType
     ShrimpAlt,
     TurtleAlt,
 
-    // 6. Monsters & MythicaAltl
+    // 6. Monsters & Mythical Alts
     AlienAlt,
     BabyDragonAlt,
     DevilAlt,
@@ -197,7 +197,7 @@ public enum ItemType
     MonsterEyeAlt,
     TriceratopsAlt,
 
-    // 7. Forest & WoodlanAltd
+    // 7. Forest & Woodland Alts
     BearAlt,
     BigBearAlt,
     BeaverAlt,
@@ -209,7 +209,7 @@ public enum ItemType
     RaccoonAlt,
     RedPandaAlt,
 
-    // 8. Safari, Jungle & ExoticAlts
+    // 8. Safari, Jungle & Exotics Alts
     CapybaraAlt,
     ChameleonAlt,
     ElephantAlt,
@@ -221,7 +221,7 @@ public enum ItemType
     PlatypusAlt,
     PolarBearAlt,
 
-    // 9. EnvironmenAltt
+    // 9. Environmens Alts
     AcornAlt,
     BeeAlt,
     BerryAlt,
@@ -233,9 +233,9 @@ public enum ItemType
     ToadstoolAlt,
     TreeStumpAlt,
 
-    // 10. Oddities & HybridAlts
+    // 10. Pillows Alts
     CreaturePillowAlt,
-    BananaBirdPillowAlt,
+    BananaPillowAlt,
     ChickPillowAlt,
     ClownPillowAlt,
     MonkeyPillowAlt,
@@ -243,5 +243,5 @@ public enum ItemType
     BirdPillowAlt,
     DogPillowAlt,
     HuskyPillowAlt,
-    PineappleDuckPillowAlt
+    PineapplePillowAlt
 }

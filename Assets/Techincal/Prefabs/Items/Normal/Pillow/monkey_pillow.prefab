@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1181966454650664705}
   - component: {fileID: 231267763656074306}
   - component: {fileID: 7887819516532228575}
-  - component: {fileID: 8604538992828267570}
+  - component: {fileID: 2626727541060216489}
   m_Layer: 7
   m_Name: monkey_pillow
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2892144933628253947, guid: 00a72eb6df7414b428765ab5452b83a7, type: 3}
---- !u!114 &8604538992828267570
+--- !u!114 &2626727541060216489
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

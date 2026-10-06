@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6109786459503467860}
   - component: {fileID: 6975552217465551049}
   - component: {fileID: 2377791720768826922}
-  - component: {fileID: 8022001595079543571}
+  - component: {fileID: 1080957271704035699}
   m_Layer: 7
   m_Name: panda
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -4418604025916768962, guid: 451d85cdb9c277d4093c9c253217e49f, type: 3}
---- !u!114 &8022001595079543571
+--- !u!114 &1080957271704035699
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

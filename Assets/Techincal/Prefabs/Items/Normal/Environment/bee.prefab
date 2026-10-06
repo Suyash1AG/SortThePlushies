@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3211430565429790553}
   - component: {fileID: 8713483223162200263}
   - component: {fileID: 8504907351500815674}
-  - component: {fileID: 8740475807358652395}
+  - component: {fileID: 4324782474498413280}
   m_Layer: 7
   m_Name: bee
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1219106116407834063, guid: ce94b48937f22824fb5dccd34ed050c8, type: 3}
---- !u!114 &8740475807358652395
+--- !u!114 &4324782474498413280
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5823162099707088439}
   - component: {fileID: 3203670469254797076}
   - component: {fileID: 6206618865094300695}
-  - component: {fileID: 7407280276385687297}
+  - component: {fileID: 1324715141480930267}
   m_Layer: 7
   m_Name: slim_cookie
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6890106318113283676, guid: dd20f668d61b5d54f9518c0877438990, type: 3}
---- !u!114 &7407280276385687297
+--- !u!114 &1324715141480930267
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

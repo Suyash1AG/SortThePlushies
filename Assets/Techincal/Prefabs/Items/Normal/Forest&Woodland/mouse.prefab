@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 296404317480052029}
   - component: {fileID: 4856782913520434255}
   - component: {fileID: 8996787403190283611}
-  - component: {fileID: 3729518752485679370}
+  - component: {fileID: 7527447989731820810}
   m_Layer: 7
   m_Name: mouse
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5691216201106491768, guid: 32f2e331bdd5ce847babee8a8d266ff9, type: 3}
---- !u!114 &3729518752485679370
+--- !u!114 &7527447989731820810
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

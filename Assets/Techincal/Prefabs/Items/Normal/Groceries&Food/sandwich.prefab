@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7968124280721374245}
   - component: {fileID: 2192107801720355163}
   - component: {fileID: 3095970459079701136}
-  - component: {fileID: 2252754668874370683}
+  - component: {fileID: 3836148978539667411}
   m_Layer: 7
   m_Name: sandwich
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3909485214152243700, guid: e3a0ab9b311e01a4abada6e40f6bf743, type: 3}
---- !u!114 &2252754668874370683
+--- !u!114 &3836148978539667411
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

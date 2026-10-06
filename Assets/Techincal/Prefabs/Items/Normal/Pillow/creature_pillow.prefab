@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5929338924060116532}
   - component: {fileID: 543209083352034627}
   - component: {fileID: 1958493353329184806}
-  - component: {fileID: 5784703637030125101}
+  - component: {fileID: 7910003891905664263}
   m_Layer: 7
   m_Name: creature_pillow
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5359760610874741133, guid: 7686020c5b2023c41b7284340941f75b, type: 3}
---- !u!114 &5784703637030125101
+--- !u!114 &7910003891905664263
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

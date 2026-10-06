@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1609010023831255963}
   - component: {fileID: 2584716784288674792}
   - component: {fileID: 4975725914543294477}
-  - component: {fileID: 4068534462665565579}
+  - component: {fileID: 5498429977108036835}
   m_Layer: 7
   m_Name: fish
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8410955901058509245, guid: 786d93deefec71c47b9cd56982614d79, type: 3}
---- !u!114 &4068534462665565579
+--- !u!114 &5498429977108036835
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

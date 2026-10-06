@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7265214285144490802}
   - component: {fileID: 6415601084815736517}
   - component: {fileID: 8054049333871160245}
-  - component: {fileID: 8630197083419429606}
+  - component: {fileID: 4507529086765916437}
   m_Layer: 7
   m_Name: pony
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8090917991002849506, guid: 2a2e035878dcd7442958cae36faabf36, type: 3}
---- !u!114 &8630197083419429606
+--- !u!114 &4507529086765916437
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4157329956217580577}
   - component: {fileID: 7948709373429815923}
   - component: {fileID: 1580929377367290143}
-  - component: {fileID: 2926580064620155580}
+  - component: {fileID: 744610002862586717}
   m_Layer: 7
   m_Name: cookie
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1317228818323348490, guid: 95f783be28364b7428c6e801dbeaffeb, type: 3}
---- !u!114 &2926580064620155580
+--- !u!114 &744610002862586717
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

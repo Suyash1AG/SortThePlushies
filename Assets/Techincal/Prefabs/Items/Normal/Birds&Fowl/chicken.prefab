@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8517837991016519634}
   - component: {fileID: 1044241467036743210}
   - component: {fileID: 8688804706946444413}
-  - component: {fileID: 2442270858595744210}
+  - component: {fileID: 2086833227723097591}
   m_Layer: 7
   m_Name: chicken
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2238456969323028579, guid: cbb5907feece6e1449d9c2201890d867, type: 3}
---- !u!114 &2442270858595744210
+--- !u!114 &2086833227723097591
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

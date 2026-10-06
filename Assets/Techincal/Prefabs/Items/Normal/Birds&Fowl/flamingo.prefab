@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6039303706727719099}
   - component: {fileID: 6253934386971982998}
   - component: {fileID: 2064357336900716632}
-  - component: {fileID: 2178158120586698506}
+  - component: {fileID: 2473466915265897555}
   m_Layer: 7
   m_Name: flamingo
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -9021573319690949585, guid: faf6f6d84a1191541924cbcb4fb91427, type: 3}
---- !u!114 &2178158120586698506
+--- !u!114 &2473466915265897555
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

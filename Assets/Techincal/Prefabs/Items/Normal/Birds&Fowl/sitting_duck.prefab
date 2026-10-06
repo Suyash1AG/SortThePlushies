@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 186083724689086388}
   - component: {fileID: 9127654584695930946}
   - component: {fileID: 5165170023728527487}
-  - component: {fileID: 8112116603538938896}
+  - component: {fileID: 4762462892038937922}
   m_Layer: 7
   m_Name: sitting_duck
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2123048783734240270, guid: 21b4cbecc2c354546aaeedfb06e429ee, type: 3}
---- !u!114 &8112116603538938896
+--- !u!114 &4762462892038937922
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

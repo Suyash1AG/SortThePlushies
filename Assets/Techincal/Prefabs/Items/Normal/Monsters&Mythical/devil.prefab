@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3258885095145556708}
   - component: {fileID: 2794784325299525660}
   - component: {fileID: 4722252602049524049}
-  - component: {fileID: 7125819485236412030}
+  - component: {fileID: 1943441779968797147}
   m_Layer: 7
   m_Name: devil
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6108949265020339912, guid: 4ba52a39005481e40ad574e6a84656d1, type: 3}
---- !u!114 &7125819485236412030
+--- !u!114 &1943441779968797147
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

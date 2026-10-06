@@ -68,7 +68,10 @@ public class UpgradeUIManager : MonoBehaviour
     public void BuyStickyTape() => PurchaseAndUpdate(UpgradeType.StickyTape);
     public void BuyScanner() => PurchaseAndUpdate(UpgradeType.Scanner);
     public void BuyCat() => PurchaseAndUpdate(UpgradeType.Cat);
-    public void BuyFeedCat() => PurchaseAndUpdate(UpgradeType.FeedCat);
+    public void BuyFeedCat()
+    {
+        if (UpgradeManager.Instance.hasCat) PurchaseAndUpdate(UpgradeType.FeedCat);
+    }
 
     private void PurchaseAndUpdate(UpgradeType type)
     {

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3521522252179989316}
   - component: {fileID: 6103560893438741706}
   - component: {fileID: 8638754329152192525}
-  - component: {fileID: 5213715345753594053}
+  - component: {fileID: 6508217200820972209}
   m_Layer: 7
   m_Name: little_elephant
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5087046591868438021, guid: 5af9c666635e39744abf23bdc983ee27, type: 3}
---- !u!114 &5213715345753594053
+--- !u!114 &6508217200820972209
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

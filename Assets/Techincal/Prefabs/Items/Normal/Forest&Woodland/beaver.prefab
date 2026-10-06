@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6115491677164962240}
   - component: {fileID: 4789869850901105096}
   - component: {fileID: 6492124331515453851}
-  - component: {fileID: 7017523327973453327}
+  - component: {fileID: 3367779014097813077}
   m_Layer: 7
   m_Name: beaver
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3953923381127759133, guid: cb8d642478b9bd44ba9053d500f7ff03, type: 3}
---- !u!114 &7017523327973453327
+--- !u!114 &3367779014097813077
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

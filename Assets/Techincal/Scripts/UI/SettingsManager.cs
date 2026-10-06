@@ -130,7 +130,7 @@ public class SettingsManager : MonoBehaviour
         int resIndex = PlayerPrefs.GetInt("ResolutionIndex", resolutionDropdown != null ? resolutionDropdown.value : 0);
 
         // Update UI to match loaded logic
-        if (sensitivitySlider != null) sensitivitySlider.value = PlayerPrefs.GetFloat("LookSensitivity", 0.015f);
+        if (sensitivitySlider != null) sensitivitySlider.value = PlayerPrefs.GetFloat("LookSensitivity", 0.15f);
         if (sprintToggleUI != null) sprintToggleUI.isOn = PlayerPrefs.GetInt("IsSprintHold", 1) == 0;
         if (crouchToggleUI != null) crouchToggleUI.isOn = PlayerPrefs.GetInt("IsCrouchHold", 1) == 0;
 

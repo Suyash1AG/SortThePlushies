@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6913842695892278822}
   - component: {fileID: 6325800418621361581}
   - component: {fileID: 4098136464530659151}
-  - component: {fileID: 2871891239106188965}
+  - component: {fileID: 6864065216088393174}
   m_Layer: 7
   m_Name: carrot
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2437087610340844626, guid: 24befbae4badf724bb980c798a79fdd2, type: 3}
---- !u!114 &2871891239106188965
+--- !u!114 &6864065216088393174
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

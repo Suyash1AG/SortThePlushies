@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5296533794678789057}
   - component: {fileID: 7871159881735106733}
   - component: {fileID: 5830782268928784403}
-  - component: {fileID: 9090551005598560053}
+  - component: {fileID: 5750303539603269809}
   m_Layer: 7
   m_Name: tree_stump
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6562556473666968294, guid: 2a0bdd724a3cd0941884d55debb13131, type: 3}
---- !u!114 &9090551005598560053
+--- !u!114 &5750303539603269809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6620737908102852704}
   - component: {fileID: 4687689051213664365}
   - component: {fileID: 6670595162287354103}
-  - component: {fileID: 1915265341963409800}
+  - component: {fileID: 4510924131178354888}
   m_Layer: 7
   m_Name: mushroom
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7022145514996952790, guid: 24835c9d661275f4bb9ca25ab3f1d640, type: 3}
---- !u!114 &1915265341963409800
+--- !u!114 &4510924131178354888
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 908130041918384734}
   - component: {fileID: 7822910549126681683}
   - component: {fileID: 4036907575439118921}
-  - component: {fileID: 7253010497303632997}
+  - component: {fileID: 123421912126605968}
   m_Layer: 7
   m_Name: cactus
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -4665114866929037732, guid: 933a2d0f620c82943a932f432981d6b2, type: 3}
---- !u!114 &7253010497303632997
+--- !u!114 &123421912126605968
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6473917204354208797}
   - component: {fileID: 3538223683792355758}
   - component: {fileID: 8715463385031048448}
-  - component: {fileID: 533015374188107258}
+  - component: {fileID: 2259223457483173295}
   m_Layer: 7
   m_Name: croissant
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -9041939488497570299, guid: 98e4df7d0c2271340b36c1838cf01e52, type: 3}
---- !u!114 &533015374188107258
+--- !u!114 &2259223457483173295
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

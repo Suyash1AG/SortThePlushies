@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7169811572328819365}
   - component: {fileID: 95203384906843273}
   - component: {fileID: 280652691933280057}
-  - component: {fileID: 271511509423470274}
+  - component: {fileID: 5948716626826143985}
   m_Layer: 7
   m_Name: koala
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7517933324226984735, guid: d36fcb7aa34421d44bf88cda95a9af75, type: 3}
---- !u!114 &271511509423470274
+--- !u!114 &5948716626826143985
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

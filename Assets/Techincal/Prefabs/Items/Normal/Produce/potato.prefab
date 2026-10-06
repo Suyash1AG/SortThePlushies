@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6051256454725473903}
   - component: {fileID: 1328270997985391862}
   - component: {fileID: 7505415128212333775}
-  - component: {fileID: 8062092306552561141}
+  - component: {fileID: 3040079461368595018}
   m_Layer: 7
   m_Name: potato
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -139753054405528215, guid: c6eb62a2b54afc341a313736bfdae4dd, type: 3}
---- !u!114 &8062092306552561141
+--- !u!114 &3040079461368595018
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

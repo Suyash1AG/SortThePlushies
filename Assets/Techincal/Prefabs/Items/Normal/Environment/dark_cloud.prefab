@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8957581238939177479}
   - component: {fileID: 4127183912244342861}
   - component: {fileID: 4975548158766738556}
-  - component: {fileID: 1281628880315888865}
+  - component: {fileID: 4683158553345335136}
   m_Layer: 7
   m_Name: dark_cloud
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4999569668465125625, guid: 3085a1cb78871af4f99aac26b9a6ef05, type: 3}
---- !u!114 &1281628880315888865
+--- !u!114 &4683158553345335136
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

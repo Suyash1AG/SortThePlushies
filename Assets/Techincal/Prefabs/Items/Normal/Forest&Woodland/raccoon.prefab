@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7178528107287561008}
   - component: {fileID: 3416320599066290859}
   - component: {fileID: 8453992789283885328}
-  - component: {fileID: 5686642879962714634}
+  - component: {fileID: 8499536960866096657}
   m_Layer: 7
   m_Name: raccoon
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7386513435312233518, guid: 202264fec79a32d49ac9ad9eefceff82, type: 3}
---- !u!114 &5686642879962714634
+--- !u!114 &8499536960866096657
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

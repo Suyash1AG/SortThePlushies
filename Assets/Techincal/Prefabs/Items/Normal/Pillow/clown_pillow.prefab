@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3741220471433643193}
   - component: {fileID: 511142664521976242}
   - component: {fileID: 6368518947247605808}
-  - component: {fileID: 1006413378919342050}
+  - component: {fileID: 6816536860907354710}
   m_Layer: 7
   m_Name: clown_pillow
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5268346472564796980, guid: f519334f06ac0b747a18668c0db11cbe, type: 3}
---- !u!114 &1006413378919342050
+--- !u!114 &6816536860907354710
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

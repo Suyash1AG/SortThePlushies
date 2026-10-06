@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1298614773684006122}
   - component: {fileID: 42248332841308404}
   - component: {fileID: 4159792018862719532}
-  - component: {fileID: 2050065503387909017}
+  - component: {fileID: 170682323266709909}
   m_Layer: 7
   m_Name: slim_dragon
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6471665356834979692, guid: 1c34738b1a19c424a932924e7cfc81cd, type: 3}
---- !u!114 &2050065503387909017
+--- !u!114 &170682323266709909
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

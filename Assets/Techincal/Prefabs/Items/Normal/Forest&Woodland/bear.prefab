@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8393637165195203648}
   - component: {fileID: 455235264531183142}
   - component: {fileID: 3634776923554252864}
-  - component: {fileID: 172935467100164460}
+  - component: {fileID: 5214890696897898777}
   m_Layer: 7
   m_Name: bear
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2522861618385193628, guid: 9a294e455e941254e80884feec790e30, type: 3}
---- !u!114 &172935467100164460
+--- !u!114 &5214890696897898777
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

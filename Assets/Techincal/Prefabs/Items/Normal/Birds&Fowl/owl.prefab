@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5045549665088688781}
   - component: {fileID: 7415310068359399263}
   - component: {fileID: 414311511750637336}
-  - component: {fileID: 3284688926707711151}
+  - component: {fileID: 8825458469033692806}
   m_Layer: 7
   m_Name: owl
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1758492530094185082, guid: 0e7f22cb95386314c919b5005854f01d, type: 3}
---- !u!114 &3284688926707711151
+--- !u!114 &8825458469033692806
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

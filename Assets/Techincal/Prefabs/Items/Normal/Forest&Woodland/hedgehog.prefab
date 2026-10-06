@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8955542968564021750}
   - component: {fileID: 1380111712601067856}
   - component: {fileID: 7264789697571892248}
-  - component: {fileID: 174634740981008117}
+  - component: {fileID: 1128833121522933398}
   m_Layer: 7
   m_Name: hedgehog
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8374257722916986259, guid: 224bafa727a5c194b8d4b01aaef42293, type: 3}
---- !u!114 &174634740981008117
+--- !u!114 &1128833121522933398
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3611849036373758610}
   - component: {fileID: 8998473207197851501}
   - component: {fileID: 8600360415536935872}
-  - component: {fileID: 3523371436655306196}
+  - component: {fileID: 8908541571652628585}
   m_Layer: 7
   m_Name: frog
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6094348003727140407, guid: 14ba6ba13455b6541921052f45390333, type: 3}
---- !u!114 &3523371436655306196
+--- !u!114 &8908541571652628585
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

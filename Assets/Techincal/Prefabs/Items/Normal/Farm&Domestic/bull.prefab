@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 927073066210647637}
   - component: {fileID: 9181871136861446883}
   - component: {fileID: 4923342402490634032}
-  - component: {fileID: 1580697814451451644}
+  - component: {fileID: 5406547979143160714}
   m_Layer: 7
   m_Name: bull
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7285123895444559806, guid: 1e98d96fede18f14f8e5eec7e275661e, type: 3}
---- !u!114 &1580697814451451644
+--- !u!114 &5406547979143160714
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

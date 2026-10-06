@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 155538331443287630}
   - component: {fileID: 6298053402603387963}
   - component: {fileID: 6079767915288182559}
-  - component: {fileID: 1923890013921458732}
+  - component: {fileID: 3717260284884074838}
   m_Layer: 7
   m_Name: rooster
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4840196686926280063, guid: 30e16482b34edd84680cd1813755fc7d, type: 3}
---- !u!114 &1923890013921458732
+--- !u!114 &3717260284884074838
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

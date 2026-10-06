@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3500323945137656303}
   - component: {fileID: 2176506518110394967}
   - component: {fileID: 5692978603740214402}
-  - component: {fileID: 3651935397713496423}
+  - component: {fileID: 9016266868259261562}
   m_Layer: 7
   m_Name: cucumber
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -9121190568742740365, guid: 0fe838d3f2ff33748af0a7ed9c811d24, type: 3}
---- !u!114 &3651935397713496423
+--- !u!114 &9016266868259261562
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

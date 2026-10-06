@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7914365713579549341}
   - component: {fileID: 7554376357575399378}
   - component: {fileID: 4450371340252529952}
-  - component: {fileID: 1851141142211139862}
+  - component: {fileID: 2520647122597594011}
   m_Layer: 7
   m_Name: capybara
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -6483346992591523189, guid: 96f3e2d333de69f4e95d9df6321bfcf5, type: 3}
---- !u!114 &1851141142211139862
+--- !u!114 &2520647122597594011
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

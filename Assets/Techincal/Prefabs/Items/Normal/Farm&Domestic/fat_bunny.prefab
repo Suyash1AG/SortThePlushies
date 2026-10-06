@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8158262991688927909}
   - component: {fileID: 7885242987688419592}
   - component: {fileID: 4677616500084890446}
-  - component: {fileID: 3329468971382308371}
+  - component: {fileID: 9175963927475257780}
   m_Layer: 7
   m_Name: fat_bunny
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -253376950682835233, guid: 8abd15bbc82541b4492a9905c92b1c98, type: 3}
---- !u!114 &3329468971382308371
+--- !u!114 &9175963927475257780
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

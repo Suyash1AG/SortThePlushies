@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1978755423708596174}
   - component: {fileID: 451941913772397667}
   - component: {fileID: 3007489766648020878}
-  - component: {fileID: 8199869694385244703}
+  - component: {fileID: 3470677632773820923}
   m_Layer: 7
   m_Name: husky_pillow
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1137266629764203415, guid: c03fce210e7c4c24a8743d580184242f, type: 3}
---- !u!114 &8199869694385244703
+--- !u!114 &3470677632773820923
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

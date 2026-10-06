@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8459954011318306647}
   - component: {fileID: 3528354087922140227}
   - component: {fileID: 2239327595969065567}
-  - component: {fileID: 7931327624060747495}
+  - component: {fileID: 881941982500904252}
   m_Layer: 7
   m_Name: sad_fish
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1468150298569803598, guid: 9ae0c6c764cb40f44b8c78e6238da710, type: 3}
---- !u!114 &7931327624060747495
+--- !u!114 &881941982500904252
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

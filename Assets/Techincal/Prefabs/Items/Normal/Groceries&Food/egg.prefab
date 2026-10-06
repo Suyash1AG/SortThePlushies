@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7951890152374167242}
   - component: {fileID: 6826634052603603648}
   - component: {fileID: 8299123519511099189}
-  - component: {fileID: 3687133373670069205}
+  - component: {fileID: 2471285428950504369}
   m_Layer: 7
   m_Name: egg
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7405765180680652612, guid: 0129ad5491973924d8b094f4773cfd84, type: 3}
---- !u!114 &3687133373670069205
+--- !u!114 &2471285428950504369
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

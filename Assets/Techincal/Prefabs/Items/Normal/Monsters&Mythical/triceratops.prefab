@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 148238675778139248}
   - component: {fileID: 646534631361491508}
   - component: {fileID: 2174771412855041286}
-  - component: {fileID: 6511142260963394263}
+  - component: {fileID: 8621956875456994434}
   m_Layer: 7
   m_Name: triceratops
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5976762693685048673, guid: 28c60414d4741c64080d1f224c695302, type: 3}
---- !u!114 &6511142260963394263
+--- !u!114 &8621956875456994434
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3355803307509939788}
   - component: {fileID: 4329823628146147927}
   - component: {fileID: 16088471810695604}
-  - component: {fileID: 7470674210452471810}
+  - component: {fileID: 1170540893513002708}
   m_Layer: 7
   m_Name: pufferfish
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6491278049697442654, guid: fb3e828daedba27428f3c02429f84f8e, type: 3}
---- !u!114 &7470674210452471810
+--- !u!114 &1170540893513002708
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

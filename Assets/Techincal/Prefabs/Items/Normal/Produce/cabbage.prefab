@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1002385259255502853}
   - component: {fileID: 3075711375693263113}
   - component: {fileID: 3918479210752797973}
-  - component: {fileID: 4147246137835547853}
+  - component: {fileID: 8638925097970067845}
   m_Layer: 7
   m_Name: cabbage
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7098017695623711842, guid: fe0b2d40ebc3bfd4b8227d23b11df555, type: 3}
---- !u!114 &4147246137835547853
+--- !u!114 &8638925097970067845
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7231883519763740277}
   - component: {fileID: 4841682744596003863}
   - component: {fileID: 5254429520643427321}
-  - component: {fileID: 2849716912543003214}
+  - component: {fileID: 6772059978361123775}
   m_Layer: 7
   m_Name: fox
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -4109300732143812831, guid: d317c17c07796034e9bf6a3c3b73d69d, type: 3}
---- !u!114 &2849716912543003214
+--- !u!114 &6772059978361123775
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

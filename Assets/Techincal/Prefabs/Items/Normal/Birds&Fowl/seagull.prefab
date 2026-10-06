@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5094534526077714756}
   - component: {fileID: 7502466923500303903}
   - component: {fileID: 1681409810282851231}
-  - component: {fileID: 2758960947675242018}
+  - component: {fileID: 812357576738904823}
   m_Layer: 7
   m_Name: seagull
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 3983356266215282931, guid: bb56c7708c021414c9d9b1646240e038, type: 3}
---- !u!114 &2758960947675242018
+--- !u!114 &812357576738904823
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

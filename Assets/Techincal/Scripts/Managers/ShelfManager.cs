@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 public class ShelfManager : MonoBehaviour
 {
+    [Header("Refrences")]
+    [SerializeField] private MeshRenderer shelfRenderer;
+
     [Header("Allowed Types for this Entire Shelf")]
     public List<ItemType> acceptedTypes;
 
@@ -14,12 +17,18 @@ public class ShelfManager : MonoBehaviour
 
     private int originalLayer;
     private int outlineLayer;
+    private Bounds originalBounds;
 
     private void Start()
     {
         if (GameManager.Instance != null)
         {
             GameManager.Instance.allShelves.Add(this);
+        }
+
+        if (shelfRenderer != null)
+        {
+            originalBounds = shelfRenderer.localBounds;
         }
 
         originalLayer = gameObject.layer;
@@ -58,11 +67,21 @@ public class ShelfManager : MonoBehaviour
 
     public void StartHighlight()
     {
-        if (outlineLayer != -1)
+        if (outlineLayer != -1 && shelfRenderer != null)
         {
             gameObject.layer = outlineLayer;
+            // Defeat the GPU Resident Drawer occlusion
+            shelfRenderer.localBounds = new Bounds(originalBounds.center, originalBounds.size * 10f);
         }
     }
 
-    public void StopHighlight() => gameObject.layer = originalLayer;
+    public void StopHighlight()
+    {
+        if (shelfRenderer != null)
+        {
+            gameObject.layer = originalLayer;
+            // Restore immediately to keep frame rates high
+            shelfRenderer.localBounds = originalBounds;
+        }
+    }
 }

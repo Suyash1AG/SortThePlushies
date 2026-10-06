@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4720039987109069075}
   - component: {fileID: 4210270221149777335}
   - component: {fileID: 2181635413379793599}
-  - component: {fileID: 3998764406596738734}
+  - component: {fileID: 14104917272392130}
   m_Layer: 7
   m_Name: bad_dragon
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7669236688236211896, guid: 3b9a349220da4c14ba28dd6e22c54cea, type: 3}
---- !u!114 &3998764406596738734
+--- !u!114 &14104917272392130
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

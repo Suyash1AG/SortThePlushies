@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7258235450315311224}
   - component: {fileID: 1865532773914904674}
   - component: {fileID: 3851916448699940228}
-  - component: {fileID: 6339368584245760205}
+  - component: {fileID: 6931547214758118393}
   m_Layer: 7
   m_Name: eggplant
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -907948161133344392, guid: 89dda3053cc68d94192106c2b7fd414d, type: 3}
---- !u!114 &6339368584245760205
+--- !u!114 &6931547214758118393
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

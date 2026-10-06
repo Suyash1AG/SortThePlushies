@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2898547240323671484}
   - component: {fileID: 1802620184540948298}
   - component: {fileID: 642097013882130875}
-  - component: {fileID: 2559659763306967263}
+  - component: {fileID: 3085905208180138642}
   m_Layer: 7
   m_Name: doggy
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5511066307676535249, guid: 20b6010fe64bad6489ece0baf5546aae, type: 3}
---- !u!114 &2559659763306967263
+--- !u!114 &3085905208180138642
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

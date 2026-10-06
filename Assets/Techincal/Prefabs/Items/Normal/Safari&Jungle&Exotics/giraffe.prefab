@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 530958800130820026}
   - component: {fileID: 2304141597378064858}
   - component: {fileID: 7726179591396717675}
-  - component: {fileID: 2298140047469500076}
+  - component: {fileID: 4507908005361490065}
   m_Layer: 7
   m_Name: giraffe
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8946307393101720274, guid: 3566addcb63a5dd44b7f1d90701f79bf, type: 3}
---- !u!114 &2298140047469500076
+--- !u!114 &4507908005361490065
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

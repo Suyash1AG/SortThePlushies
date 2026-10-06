@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8380694520525560387}
   - component: {fileID: 543845637902567925}
   - component: {fileID: 853541363388563727}
-  - component: {fileID: 3993154299916524996}
+  - component: {fileID: 1318450371050010600}
   m_Layer: 7
   m_Name: pumpkin
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2880514451015183920, guid: 09e781a714488124ba06e2da3163e72f, type: 3}
---- !u!114 &3993154299916524996
+--- !u!114 &1318450371050010600
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

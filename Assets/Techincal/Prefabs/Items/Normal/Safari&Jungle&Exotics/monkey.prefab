@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7425975495704659143}
   - component: {fileID: 6157655795499980458}
   - component: {fileID: 6239621995529301068}
-  - component: {fileID: 331574453412191954}
+  - component: {fileID: 5706344986452833806}
   m_Layer: 7
   m_Name: monkey
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7953396697962108177, guid: ecfdc07d57f9ff8429f0d76b0705e9cb, type: 3}
---- !u!114 &331574453412191954
+--- !u!114 &5706344986452833806
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

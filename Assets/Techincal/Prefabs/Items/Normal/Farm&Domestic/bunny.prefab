@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4808549717471703532}
   - component: {fileID: 975611114845035894}
   - component: {fileID: 660112627881801954}
-  - component: {fileID: 6732898780533342206}
+  - component: {fileID: 1542862133985140077}
   m_Layer: 7
   m_Name: bunny
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8150368677613179363, guid: 767e8352531985f4e8444655c2f2726a, type: 3}
---- !u!114 &6732898780533342206
+--- !u!114 &1542862133985140077
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

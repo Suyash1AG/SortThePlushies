@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 2626764649471923293}
   - component: {fileID: 866896105758472796}
   - component: {fileID: 2359493608243693795}
-  - component: {fileID: 5352891667727234810}
+  - component: {fileID: 8169960596014733845}
   m_Layer: 7
-  m_Name: Alt_banana_bird_pillow
+  m_Name: banana_pillow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 03f89f64409739844b01c37ed9c47ee6, type: 2}
+  - {fileID: 2100000, guid: df97884ea8bbcf74da4d89d5c49ade71, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 2351463547205546429, guid: 6e8c9d155ae398a44b7a6bc27d480526, type: 3}
---- !u!114 &5352891667727234810
+--- !u!114 &8169960596014733845
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -160,6 +160,6 @@ MonoBehaviour:
   itemRenderer: {fileID: 2626764649471923293}
   activeTweenId: -1
   isTaped: 0
-  data: {fileID: 11400000, guid: 14162806ce9f0bb499fba277c13a40a0, type: 2}
+  data: {fileID: 11400000, guid: 350d788fce58bc24fbbc641f914e7d3f, type: 2}
   currentState: 0
   currentRow: {fileID: 0}

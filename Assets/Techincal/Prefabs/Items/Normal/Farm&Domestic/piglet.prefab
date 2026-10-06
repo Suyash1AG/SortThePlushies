@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1448119643550983711}
   - component: {fileID: 573876759011844097}
   - component: {fileID: 9188211287973686093}
-  - component: {fileID: 8350234779476713998}
+  - component: {fileID: 2697023350548316412}
   m_Layer: 7
   m_Name: piglet
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2028242918857638281, guid: 753e50c0b6b6eed44a5f67701f901f90, type: 3}
---- !u!114 &8350234779476713998
+--- !u!114 &2697023350548316412
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

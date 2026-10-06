@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7491954593256718833}
   - component: {fileID: 8137285654571227563}
   - component: {fileID: 3308049985614193258}
-  - component: {fileID: 7953590888652986344}
+  - component: {fileID: 3891084439895198540}
   m_Layer: 7
   m_Name: toadstool
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5309786467393465869, guid: c4e28bad0623aab4ebfc766bd3cba702, type: 3}
---- !u!114 &7953590888652986344
+--- !u!114 &3891084439895198540
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

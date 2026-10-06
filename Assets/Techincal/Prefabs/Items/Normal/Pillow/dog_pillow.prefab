@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7645854629060348288}
   - component: {fileID: 8563382426913352290}
   - component: {fileID: 4992261827983672813}
-  - component: {fileID: 7085479599048734831}
+  - component: {fileID: 1071612089090829682}
   m_Layer: 7
   m_Name: dog_pillow
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -7283446647552973809, guid: 08604883fae889340b89a2bf46053d5d, type: 3}
---- !u!114 &7085479599048734831
+--- !u!114 &1071612089090829682
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

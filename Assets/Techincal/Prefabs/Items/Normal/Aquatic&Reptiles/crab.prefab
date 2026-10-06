@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 175232684982253463}
   - component: {fileID: 1571791529137866089}
   - component: {fileID: 2146548107317990656}
-  - component: {fileID: 5506263726011215350}
+  - component: {fileID: 3189541100083145445}
   m_Layer: 7
   m_Name: crab
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1819115116469127478, guid: c1f7e6f320cc071428de190b9f186ad9, type: 3}
---- !u!114 &5506263726011215350
+--- !u!114 &3189541100083145445
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

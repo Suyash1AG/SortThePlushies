@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 2512055416773338020}
   - component: {fileID: 1528121586577359814}
   - component: {fileID: 5892247697721193785}
-  - component: {fileID: 9155103924494039931}
+  - component: {fileID: 8233981114635427963}
   m_Layer: 7
-  m_Name: Alt_marshmallow_man
+  m_Name: marshmallow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 03f89f64409739844b01c37ed9c47ee6, type: 2}
+  - {fileID: 2100000, guid: df97884ea8bbcf74da4d89d5c49ade71, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5432738169476489894, guid: aac6deea6bd1f214cab783c994655723, type: 3}
---- !u!114 &9155103924494039931
+--- !u!114 &8233981114635427963
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -160,6 +160,6 @@ MonoBehaviour:
   itemRenderer: {fileID: 2512055416773338020}
   activeTweenId: -1
   isTaped: 0
-  data: {fileID: 11400000, guid: f900a5fbc62542741b1f64ff672a35a3, type: 2}
+  data: {fileID: 11400000, guid: add990372c1a35a43936e3e13b414d59, type: 2}
   currentState: 0
   currentRow: {fileID: 0}

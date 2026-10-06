@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70792ef426aedd84eabfae5da9c86a2e, type: 3}
   m_Name: ClownPillowData
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: ClownPillow
+  itemName: Clown Pillow
   itemType: 94
   currencyValue: 1

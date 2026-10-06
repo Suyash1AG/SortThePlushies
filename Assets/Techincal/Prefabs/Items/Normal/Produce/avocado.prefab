@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8669342495592079616}
   - component: {fileID: 4820354596162930661}
   - component: {fileID: 5076807731087697556}
-  - component: {fileID: 5669960627532455822}
+  - component: {fileID: 1280435007163217407}
   m_Layer: 7
   m_Name: avocado
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -8472733148548404914, guid: fc7ba4b0607281242b6ea6d4d33a68fc, type: 3}
---- !u!114 &5669960627532455822
+--- !u!114 &1280435007163217407
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

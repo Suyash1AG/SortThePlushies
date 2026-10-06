@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5636584505505030575}
   - component: {fileID: 6537552039942628555}
   - component: {fileID: 7388884728662378148}
-  - component: {fileID: 3408031412669096565}
+  - component: {fileID: 4483737689592085758}
   m_Layer: 7
   m_Name: monster_eye
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6874430046659057623, guid: 32f9120c60b38684ba769a50a85c7bb9, type: 3}
---- !u!114 &3408031412669096565
+--- !u!114 &4483737689592085758
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7240133750061489815}
   - component: {fileID: 5715347914288537900}
   - component: {fileID: 2469350199361493461}
-  - component: {fileID: 5700333295458477305}
+  - component: {fileID: 7936772845650064738}
   m_Layer: 7
   m_Name: bird_pillow
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7057011314201669520, guid: c809b9f3607e5804898de5e792596a4e, type: 3}
---- !u!114 &5700333295458477305
+--- !u!114 &7936772845650064738
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

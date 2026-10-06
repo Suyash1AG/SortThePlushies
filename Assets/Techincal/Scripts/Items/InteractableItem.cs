@@ -18,7 +18,6 @@ public class InteractableItem : MonoBehaviour, IInteractable
     private Color originalColor;
     [HideInInspector] public Color OriginalColor => originalColor;
     [HideInInspector] public Vector3 OriginalScale => originalScale;
-
     [HideInInspector] public string UniqueID => uniqueID;
 
     private float originalY;

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6857290242845566225}
   - component: {fileID: 5832561994391376316}
   - component: {fileID: 2282575000594767486}
-  - component: {fileID: 8166192250471280166}
+  - component: {fileID: 7715900401656006770}
   m_Layer: 7
   m_Name: seal_pup
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8328860215030149682, guid: 476c835651aeccc4faf602b5036f7a15, type: 3}
---- !u!114 &8166192250471280166
+--- !u!114 &7715900401656006770
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

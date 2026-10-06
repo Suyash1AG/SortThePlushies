@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5239097639543709703}
   - component: {fileID: 4853321383512475966}
   - component: {fileID: 2439210292074162960}
-  - component: {fileID: 5627424723809688265}
+  - component: {fileID: 6689083892199237689}
   m_Layer: 7
   m_Name: dumpling
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 954165301820831822, guid: d4991a7d774207a42ab13cf96f49ae14, type: 3}
---- !u!114 &5627424723809688265
+--- !u!114 &6689083892199237689
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

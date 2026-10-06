@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1244480704260493365}
   - component: {fileID: 3739871997566832683}
   - component: {fileID: 6583221606863763850}
-  - component: {fileID: 7621916809142392262}
+  - component: {fileID: 8441132405150773300}
   m_Layer: 7
   m_Name: kitten
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1894370318176674381, guid: 70af91c8df8915a4c928305273eb6f40, type: 3}
---- !u!114 &7621916809142392262
+--- !u!114 &8441132405150773300
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

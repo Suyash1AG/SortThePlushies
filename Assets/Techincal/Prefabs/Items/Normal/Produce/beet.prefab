@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7127686172709566044}
   - component: {fileID: 6856223323697716407}
   - component: {fileID: 3690168493828074659}
-  - component: {fileID: 4151830152621354817}
+  - component: {fileID: 5237413622504565180}
   m_Layer: 7
   m_Name: beet
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -4524810752200685021, guid: ad588c9453a17ec448b4ccb0ee280e9d, type: 3}
---- !u!114 &4151830152621354817
+--- !u!114 &5237413622504565180
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

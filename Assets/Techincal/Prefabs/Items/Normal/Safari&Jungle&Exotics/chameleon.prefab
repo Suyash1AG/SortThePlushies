@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8944532150410155317}
   - component: {fileID: 8020718713153623586}
   - component: {fileID: 8821098889434275697}
-  - component: {fileID: 3345776965619116374}
+  - component: {fileID: 3100522857884410251}
   m_Layer: 7
   m_Name: chameleon
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5625487390550794634, guid: 311a80cec3d84204790fc985130e8489, type: 3}
---- !u!114 &3345776965619116374
+--- !u!114 &3100522857884410251
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

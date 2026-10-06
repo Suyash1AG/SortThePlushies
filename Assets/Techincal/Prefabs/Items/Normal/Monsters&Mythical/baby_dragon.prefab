@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7446234321491732436}
   - component: {fileID: 6867943640094655858}
   - component: {fileID: 1767717152716971296}
-  - component: {fileID: 6148927442711597327}
+  - component: {fileID: 6530133118998147032}
   m_Layer: 7
   m_Name: baby_dragon
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7491142966464275351, guid: 678d254ac11bdeb418a714ae23430b94, type: 3}
---- !u!114 &6148927442711597327
+--- !u!114 &6530133118998147032
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

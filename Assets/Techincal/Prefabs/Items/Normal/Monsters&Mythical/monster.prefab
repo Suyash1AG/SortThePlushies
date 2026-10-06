@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3676314493601818961}
   - component: {fileID: 525984154838770353}
   - component: {fileID: 5049244247463900758}
-  - component: {fileID: 4603534922653287035}
+  - component: {fileID: 5224798170812600949}
   m_Layer: 7
   m_Name: monster
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5049607988719859238, guid: d7f3c39bea4d77044b4d97c848b8e94f, type: 3}
---- !u!114 &4603534922653287035
+--- !u!114 &5224798170812600949
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

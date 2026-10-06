@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6593009781849098243}
   - component: {fileID: 4696200897007678994}
   - component: {fileID: 3982355586598909749}
-  - component: {fileID: 3366086284883651016}
+  - component: {fileID: 3815094156034749565}
   m_Layer: 7
   m_Name: radish
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4054317631413570473, guid: 6c7d89bfc8690cd44a8a13c5c3200c16, type: 3}
---- !u!114 &3366086284883651016
+--- !u!114 &3815094156034749565
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2020054860918572159}
   - component: {fileID: 4813778284360695039}
   - component: {fileID: 249584407158384159}
-  - component: {fileID: 518351843620311329}
+  - component: {fileID: 6345536369491447667}
   m_Layer: 7
   m_Name: mandarin
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 144186376636513429, guid: 5e08e98f962d2834ca115a0547a44c8d, type: 3}
---- !u!114 &518351843620311329
+--- !u!114 &6345536369491447667
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

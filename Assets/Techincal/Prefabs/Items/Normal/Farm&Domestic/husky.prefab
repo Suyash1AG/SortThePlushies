@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4653103764495542116}
   - component: {fileID: 29515573514300797}
   - component: {fileID: 2542895472236023807}
-  - component: {fileID: 6425710816117285622}
+  - component: {fileID: 5328478772343414183}
   m_Layer: 7
   m_Name: husky
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6356362973962695614, guid: ab3ec58580796f5468d83f645eae4a42, type: 3}
---- !u!114 &6425710816117285622
+--- !u!114 &5328478772343414183
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

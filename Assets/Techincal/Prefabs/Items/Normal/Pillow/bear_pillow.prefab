@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2358956996758356887}
   - component: {fileID: 8762015040558608739}
   - component: {fileID: 6687461777597037563}
-  - component: {fileID: 4858476799694307338}
+  - component: {fileID: 2386957044714723961}
   m_Layer: 7
   m_Name: bear_pillow
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -3566507478371754987, guid: 6133ff30a77c9fb4e9d04bf18662f7f9, type: 3}
---- !u!114 &4858476799694307338
+--- !u!114 &2386957044714723961
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

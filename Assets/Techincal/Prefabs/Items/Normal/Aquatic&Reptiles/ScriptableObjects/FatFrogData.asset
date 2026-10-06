@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70792ef426aedd84eabfae5da9c86a2e, type: 3}
   m_Name: FatFrogData
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: FatFrog
+  itemName: Fat Frog
   itemType: 44
   currencyValue: 1

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8426669157901574217}
   - component: {fileID: 2241129245727635754}
   - component: {fileID: 3714085003222490737}
-  - component: {fileID: 7521601867450376249}
+  - component: {fileID: 3461520986179341011}
   m_Layer: 7
   m_Name: berry
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1963599047042960621, guid: f4db7a0eca1d4a445a06e6737067ed20, type: 3}
---- !u!114 &7521601867450376249
+--- !u!114 &3461520986179341011
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

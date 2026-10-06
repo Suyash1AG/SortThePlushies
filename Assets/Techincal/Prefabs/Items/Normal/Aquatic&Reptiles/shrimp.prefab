@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 324642483642268076}
   - component: {fileID: 721307693294059460}
   - component: {fileID: 1074010547650960526}
-  - component: {fileID: 2896946865529010331}
+  - component: {fileID: 1361542381787587973}
   m_Layer: 7
   m_Name: shrimp
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 8784505194204741438, guid: afdb0ea7c80e8f543b37623859d8f6e4, type: 3}
---- !u!114 &2896946865529010331
+--- !u!114 &1361542381787587973
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

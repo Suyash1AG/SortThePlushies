@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8730631627852165779}
   - component: {fileID: 5397104945667310325}
   - component: {fileID: 7846289557098026594}
-  - component: {fileID: 3727018231622089455}
+  - component: {fileID: 2664548182246068960}
   m_Layer: 7
   m_Name: alien
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 5070034457197558125, guid: f4d289a450b18214bb232a16044a0da5, type: 3}
---- !u!114 &3727018231622089455
+--- !u!114 &2664548182246068960
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

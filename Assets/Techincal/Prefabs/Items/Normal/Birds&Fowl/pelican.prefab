@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2560711860498225297}
   - component: {fileID: 176353668891066525}
   - component: {fileID: 6140949913043613582}
-  - component: {fileID: 5816812478917643741}
+  - component: {fileID: 6048219049721643816}
   m_Layer: 7
   m_Name: pelican
   m_TagString: Untagged
@@ -142,7 +142,7 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -1035968768619260119, guid: 4d27b2c1e5d498d42bfa07df457f2bdb, type: 3}
---- !u!114 &5816812478917643741
+--- !u!114 &6048219049721643816
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
