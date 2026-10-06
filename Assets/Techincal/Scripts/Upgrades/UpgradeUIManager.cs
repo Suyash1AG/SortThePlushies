@@ -68,10 +68,7 @@ public class UpgradeUIManager : MonoBehaviour
     public void BuyStickyTape() => PurchaseAndUpdate(UpgradeType.StickyTape);
     public void BuyScanner() => PurchaseAndUpdate(UpgradeType.Scanner);
     public void BuyCat() => PurchaseAndUpdate(UpgradeType.Cat);
-    public void BuyFeedCat()
-    {
-        if (UpgradeManager.Instance.hasCat) PurchaseAndUpdate(UpgradeType.FeedCat);
-    }
+    public void BuyFeedCat() => PurchaseAndUpdate(UpgradeType.FeedCat);
 
     private void PurchaseAndUpdate(UpgradeType type)
     {
@@ -115,6 +112,8 @@ public class UpgradeUIManager : MonoBehaviour
         UpdateButton(catText, um.hasCat, um.catCost, currentCoins);
         bool maxFeed = um.feedCatLevel >= 9;
         UpdateButton(feedCatText, maxFeed, um.feedCatBaseCost * (um.feedCatLevel + 1), currentCoins);
+        Button feedCatButton = feedCatText.GetComponentInParent<Button>();
+        if (!UpgradeManager.Instance.hasCat && feedCatButton != null) feedCatButton.interactable = false;
 
         if (uIManager != null) uIManager.UpdateAbilityIcons();
     }

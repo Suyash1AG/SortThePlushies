@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 689fb4c2ccf2a0e4a8faaf992b38080f
+guid: 76dab0103eea06243b8c87ae3c258f46
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6288183128488551152
-    second: WhiteImage_0
+      213: -1236389414660901761
+    second: xbox_button_y_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: WhiteImage_0
+      name: xbox_button_y_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 256
+        width: 128
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 01dd5d7c2c2ebb8a0800000000000000
-      internalID: -6288183128488551152
+      spriteID: f747517c06677dee0800000000000000
+      internalID: -1236389414660901761
       vertices: []
       indices: 
       edges: []

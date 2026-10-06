@@ -62,6 +62,20 @@ public class ShelfRow : MonoBehaviour, IInteractable
         return typeToPlace == lockedType;
     }
 
+    private bool ShouldShowHighlight(ItemType type)
+    {
+        // Hide if row is full
+        if (currentItemCount >= placedItems.Length) return false;
+
+        // Hide if the item is not in the parent shelf's accepted types
+        if (parentShelf != null && !parentShelf.acceptedTypes.Contains(type)) return false;
+
+        // Hide if the row already contains a different item type
+        if (currentItemCount > 0 && type != lockedType) return false;
+
+        return true;
+    }
+
     // The player forces the shelf to take the item
     public void PlaceItem(InteractableItem item)
     {
@@ -222,30 +236,38 @@ public class ShelfRow : MonoBehaviour, IInteractable
             if (currentHighlight != null) currentHighlight.SetActive(false);
             return;
         }
-        
-        // 1. If hands are empty, no highlight
+
         if (inventory == null || inventory.heldItems.Count == 0)
         {
             currentHighlight.SetActive(false);
             return;
         }
 
-        // 2. Check if the currently equipped item matches this shelf
         InteractableItem currentItem = inventory.heldItems[inventory.ActiveIndex];
 
-        if (!CanAcceptItem(currentItem.data.itemType))
+        if (!ShouldShowHighlight(currentItem.data.itemType))
         {
             currentHighlight.SetActive(false);
             return;
         }
 
-        // 3. If it matches, find the next empty slot
+        // Morph the highlight to match the held item's mesh and size
+        MeshFilter highlightMeshFilter = currentHighlight.GetComponent<MeshFilter>();
+        MeshFilter heldItemMeshFilter = currentItem.GetComponentInChildren<MeshFilter>();
+
+        if (highlightMeshFilter != null && heldItemMeshFilter != null)
+        {
+            highlightMeshFilter.sharedMesh = heldItemMeshFilter.sharedMesh;
+            currentHighlight.transform.localScale = currentItem.OriginalScale;
+        }
+
         for (int i = 0; i < placedItems.Length; i++)
         {
             if (placedItems[i] == null)
             {
                 currentHighlight.SetActive(true);
                 currentHighlight.transform.localPosition = GetSlotPosition(i);
+                currentHighlight.transform.localRotation = Quaternion.Euler(placedItemRot);
                 return;
             }
         }

@@ -132,7 +132,7 @@ public class InteractableItem : MonoBehaviour, IInteractable
         {
             float impactForce = collision.relativeVelocity.sqrMagnitude;
 
-            if (impactForce > 0.5f && Time.time > lastImpactTime + 0.1f)
+            if (impactForce > 60f && Time.time > lastImpactTime + 0.1f)
             {
                 AudioManager.Instance.PlayItemImpact(transform.position, impactForce);
                 lastImpactTime = Time.time;
