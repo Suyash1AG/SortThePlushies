@@ -173,9 +173,9 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(2.5f);
 
         // 5. ROLL CREDITS
-        // Assuming creditsText starts below the screen, tween it upwards
+        // creditsText starts below the screen, tween it upwards
         creditsPanel.gameObject.SetActive(true);
-        LeanTween.moveY(creditsPanel, 2400f, 15f).setEaseLinear(); // Adjust 2400f based on your canvas height
+        LeanTween.moveY(creditsPanel, 3800f, 15f).setEaseLinear();
         yield return new WaitForSeconds(15f);
 
         // Wipe the save file so the next playthrough starts fresh

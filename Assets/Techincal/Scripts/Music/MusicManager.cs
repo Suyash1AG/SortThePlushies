@@ -205,6 +205,8 @@ public class MusicManager : MonoBehaviour
             int customIndex = index - defaultTracks.Count;
             StartCoroutine(LoadAndPlayCustomAudio(customTrackPaths[customIndex], customIndex));
         }
+
+        OnToggleMusicPause.Invoke(false);
     }
 
     // --- CUSTOM MUSIC LOADING ---

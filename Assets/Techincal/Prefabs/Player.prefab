@@ -132,9 +132,9 @@ MonoBehaviour:
   playerCamera: {fileID: 6634231931859854514}
   defaultCameraPosition: {x: 0, y: 0.8, z: 0}
   crouchedCameraPosition: {x: 0, y: 0.5, z: 0}
-  walkSpeed: 3
-  sprintSpeed: 6
-  crouchSpeed: 1.5
+  walkSpeed: 4
+  sprintSpeed: 7
+  crouchSpeed: 2
   mouseSensitivity: 0.15
   minPitch: -80
   maxPitch: 80
@@ -211,7 +211,7 @@ MonoBehaviour:
   throwForce: 10
   interactableLayer:
     serializedVersion: 2
-    m_Bits: 384
+    m_Bits: 896
 --- !u!114 &61071758454474994
 MonoBehaviour:
   m_ObjectHideFlags: 0

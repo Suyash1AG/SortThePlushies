@@ -3,15 +3,22 @@ using UnityEngine;
 
 public class DJTable : MonoBehaviour, IInteractable
 {
+    [SerializeField] private Animator animator;
+    [SerializeField] private MeshRenderer[] renderers;
+    [SerializeField] private SkinnedMeshRenderer[] skinnedRenderers;
+
     private static readonly int PlayingStateHash = Animator.StringToHash("PlayingState");
     private static readonly int StaticStateHash = Animator.StringToHash("StaticState");
-    [SerializeField] private Animator animator;
 
-    private bool isAnimPlaying = true;
+    private int originalLayer;
+    private int hoverLayer;
 
     private void Start()
     {
         if (MusicManager.Instance != null) MusicManager.Instance.OnToggleMusicPause += PauseUnpauseMusic;
+
+        if (renderers != null) originalLayer = renderers[0].gameObject.layer;
+        hoverLayer = LayerMask.NameToLayer("HoverOutlinedInteractable");
     }
 
     private void PauseUnpauseMusic(bool isPaused)
@@ -20,9 +27,48 @@ public class DJTable : MonoBehaviour, IInteractable
         else animator.CrossFade(StaticStateHash, 0.2f);
     }
 
-    public void Interact() => MusicManager.Instance.OpenMenu();
+    public void Interact()
+    {
+        MusicManager.Instance.OpenMenu();
+        AudioManager.Instance.PlayUIMenuOpen();
+    }
 
     public string GetInteractionPrompt() => "Use DJ Table";
-    public void OnHoverEnter() { }
-    public void OnHoverExit() { }
+    public void OnHoverEnter()
+    {
+        foreach (var renderer in renderers)
+        {
+            if (renderer != null && hoverLayer != -1) renderer.gameObject.layer = hoverLayer;  
+        }
+        foreach (var skinnedRenderer in skinnedRenderers)
+        {
+            if (skinnedRenderer != null && hoverLayer != -1) skinnedRenderer.gameObject.layer = hoverLayer;  
+        }
+    }
+
+    public void OnHoverExit()
+    {
+        foreach (var renderer in renderers)
+        {
+            if (renderer != null && hoverLayer != -1)
+            {
+                // Only revert if this specific layer was applied
+                if (renderer.gameObject.layer == hoverLayer)
+                {
+                    renderer.gameObject.layer = originalLayer;
+                }
+            }
+        }
+        foreach (var skinnedRenderer in skinnedRenderers)
+        {
+            if (skinnedRenderer != null && hoverLayer != -1)
+            {
+                // Only revert if this specific layer was applied
+                if (skinnedRenderer.gameObject.layer == hoverLayer)
+                {
+                    skinnedRenderer.gameObject.layer = originalLayer;
+                }
+            }
+        }
+    }
 }

@@ -1,5 +1,22 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8368741192991620066
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af524a19d49d3a4fa462b079f70143b, type: 3}
+  m_Name: HoverOutlineFeature
+  m_EditorClassIdentifier: Assembly-CSharp::SilhouetteOutlineFeature
+  m_Active: 1
+  outlineMaterial: {fileID: 2100000, guid: bd4730eaaa8cb504c80c5ed0666b0c44, type: 2}
+  outlineLayer:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26,7 +43,8 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: 8898435241833637992}
-  m_RendererFeatureMap: 68a84fdeb4977d7bl
+  - {fileID: -8368741192991620066}
+  m_RendererFeatureMap: 68a84fdeb4977d7b1e448e763942dc8bl
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3

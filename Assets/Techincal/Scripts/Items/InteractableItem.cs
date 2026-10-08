@@ -23,6 +23,7 @@ public class InteractableItem : MonoBehaviour, IInteractable
     private float originalY;
     private int originalLayer;
     private int outlineLayer;
+    private int hoverLayer;
     private float lastImpactTime;
     private Bounds originalBounds;
 
@@ -45,6 +46,7 @@ public class InteractableItem : MonoBehaviour, IInteractable
             originalBounds = itemRenderer.localBounds;
         }
         outlineLayer = LayerMask.NameToLayer("OutlinedInteractable");
+        hoverLayer = LayerMask.NameToLayer("HoverOutlinedInteractable");
     }
 
     public void StartPiedPiperHover()
@@ -142,6 +144,27 @@ public class InteractableItem : MonoBehaviour, IInteractable
 
     public void Interact() { }
     public string GetInteractionPrompt() => $"Grab {data.itemName}";
-    public void OnHoverEnter() { }
-    public void OnHoverExit() { }
+    public void OnHoverEnter()
+    {
+        if (itemRenderer != null && hoverLayer != -1)
+        {
+            // Protect the Pied Piper outline from being overwritten
+            if (itemRenderer.gameObject.layer != outlineLayer)
+            {
+                itemRenderer.gameObject.layer = hoverLayer;
+            }
+        }
+    }
+
+    public void OnHoverExit()
+    {
+        if (itemRenderer != null && hoverLayer != -1)
+        {
+            // Only revert if this specific layer was applied
+            if (itemRenderer.gameObject.layer == hoverLayer)
+            {
+                itemRenderer.gameObject.layer = originalLayer;
+            }
+        }
+    }
 }

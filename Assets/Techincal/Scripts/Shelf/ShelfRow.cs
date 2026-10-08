@@ -18,6 +18,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
     private GameObject currentHighlight;
     private bool isHovered = false;
 
+    private InteractableItem currentlyHoveredRowItem;
     private InteractableItem[] placedItems;
     private PlayerInventory inventory;
     private int currentItemCount = 0;
@@ -143,6 +144,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         }
 
         UpdateHighlightPosition();
+        UpdateRowItemHover();
     }
 
     private void CelebrateRowCompletion()
@@ -221,8 +223,10 @@ public class ShelfRow : MonoBehaviour, IInteractable
         // INTERRUPT PROTECTION: Instantly kill the celebration tweens on the taken item
         LeanTween.cancel(itemToTake.gameObject);
         itemToTake.ResetVisuals();
+        ClearRowItemHover();
 
         UpdateHighlightPosition();
+        UpdateRowItemHover();
         return itemToTake;
     }
 
@@ -287,12 +291,14 @@ public class ShelfRow : MonoBehaviour, IInteractable
     {
         isHovered = true;
         UpdateHighlightPosition();
+        UpdateRowItemHover(); // Shift outline to the last item
     }
 
     public void OnHoverExit()
     {
         isHovered = false;
         if (currentHighlight != null) currentHighlight.SetActive(false);
+        ClearRowItemHover(); // Turn off the item outline
     }
 
     public string GetInteractionPrompt() => "Interact with Row";
@@ -311,5 +317,28 @@ public class ShelfRow : MonoBehaviour, IInteractable
         // Snap immediately, no tweens
         item.transform.localPosition = targetLocalPos;
         item.transform.localRotation = Quaternion.Euler(placedItemRot);
+    }
+
+    private void UpdateRowItemHover()
+    {
+        ClearRowItemHover(); // Reset previous
+
+        if (isHovered && currentItemCount > 0)
+        {
+            currentlyHoveredRowItem = placedItems[currentItemCount - 1];
+            if (currentlyHoveredRowItem != null)
+            {
+                currentlyHoveredRowItem.OnHoverEnter();
+            }
+        }
+    }
+
+    private void ClearRowItemHover()
+    {
+        if (currentlyHoveredRowItem != null)
+        {
+            currentlyHoveredRowItem.OnHoverExit();
+            currentlyHoveredRowItem = null;
+        }
     }
 }

@@ -30,6 +30,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip uiClickClip;
     [SerializeField] private AudioClip uiSuccessClip;
     [SerializeField] private AudioClip uiCooldownReadyClip;
+    [SerializeField] private AudioClip uiMenuOpenClip;
 
     private AudioSource uiSource;
     private AudioSource player2DSource;
@@ -165,4 +166,5 @@ public class AudioManager : MonoBehaviour
     public void PlayUIClick() => PlayUI(uiClickClip, 0.8f);
     public void PlayUISuccess() => PlayUI(uiSuccessClip, 1f);
     public void PlayUICooldownReady() => PlayUI(uiCooldownReadyClip, 0.7f); // Slightly softer than a click
+    public void PlayUIMenuOpen() => PlayUI(uiMenuOpenClip, 0.8f);
 }
