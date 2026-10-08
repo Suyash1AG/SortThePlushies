@@ -13,6 +13,8 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Slider sensitivitySlider;
     [SerializeField] private Toggle sprintToggleUI; // Checked = Toggle, Unchecked = Hold
     [SerializeField] private Toggle crouchToggleUI; // Checked = Toggle, Unchecked = Hold
+    [SerializeField] private Toggle InvertXToggleUI; // Checked = Invert, Unchecked = Normal
+    [SerializeField] private Toggle InvertYToggleUI; // Checked = Invert, Unchecked = Normal
 
     [Header("Audio UI")]
     [SerializeField] private AudioMixer mainMixer;
@@ -133,6 +135,8 @@ public class SettingsManager : MonoBehaviour
         if (sensitivitySlider != null) sensitivitySlider.value = PlayerPrefs.GetFloat("LookSensitivity", 0.15f);
         if (sprintToggleUI != null) sprintToggleUI.isOn = PlayerPrefs.GetInt("IsSprintHold", 1) == 0;
         if (crouchToggleUI != null) crouchToggleUI.isOn = PlayerPrefs.GetInt("IsCrouchHold", 1) == 0;
+        if (InvertXToggleUI != null) InvertXToggleUI.isOn = PlayerPrefs.GetInt("XInvert", 1) == -1;
+        if (InvertYToggleUI != null) InvertYToggleUI.isOn = PlayerPrefs.GetInt("YInvert", 1) == -1;
 
         if (masterSlider != null) masterSlider.value = masterVol;
         if (envSlider != null) envSlider.value = envVol;
@@ -180,6 +184,9 @@ public class SettingsManager : MonoBehaviour
         PlayerPrefs.SetFloat("LookSensitivity", sensitivitySlider.value);
         PlayerPrefs.SetInt("IsSprintHold", sprintToggleUI.isOn ? 0 : 1);
         PlayerPrefs.SetInt("IsCrouchHold", crouchToggleUI.isOn ? 0 : 1);
+        PlayerPrefs.SetInt("XInvert", InvertXToggleUI.isOn ? -1 : 1);
+        PlayerPrefs.SetInt("YInvert", InvertYToggleUI.isOn ? -1 : 1);
+        
 
         PlayerPrefs.SetFloat("MasterVol", masterVol);
         PlayerPrefs.SetFloat("EnvVol", envVol);

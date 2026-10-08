@@ -795,12 +795,16 @@ MonoBehaviour:
   ignoreDistance: 3.5
   catAudioSource: {fileID: 8824685695807411680}
   pawStepClips:
-  - {fileID: 8300000, guid: d9e0ac1a69a0a5e4db4b6d92f0be67da, type: 3}
-  - {fileID: 8300000, guid: a1df78fd1eb266044a2c15bc35080715, type: 3}
-  - {fileID: 8300000, guid: 284c1ac389242c0439903be3787a1378, type: 3}
-  - {fileID: 8300000, guid: 70e0faf6de50e4b4f95b5030c50698d7, type: 3}
-  - {fileID: 8300000, guid: 8156fd29a032dbb4ba00494c4d8fee4d, type: 3}
-  - {fileID: 8300000, guid: 25cb243ad1a8a074fa0832490ab52fb7, type: 3}
+  - {fileID: 8300000, guid: f3601ca9f409e774e8b16ed4be9d6216, type: 3}
+  - {fileID: 8300000, guid: 78fcb7f54d8866f4f95f281b593b1100, type: 3}
+  - {fileID: 8300000, guid: 5412b3405af804046a1b033306942eeb, type: 3}
+  - {fileID: 8300000, guid: c35c38dd236a8f14ea1fdbe2f4f51b54, type: 3}
+  - {fileID: 8300000, guid: b308e56111486a440adb6adc06c25e36, type: 3}
+  - {fileID: 8300000, guid: ef69872165152904385ffab22570497d, type: 3}
+  - {fileID: 8300000, guid: 11d527d943db4b645b04d54045b6a800, type: 3}
+  - {fileID: 8300000, guid: 787c1ee5d7a198e4abfd072dd3c3d35d, type: 3}
+  - {fileID: 8300000, guid: 5744ed665c7adf249a9f0918d5001d81, type: 3}
+  - {fileID: 8300000, guid: ec7454d8d08c8c6499222a6874d7b10a, type: 3}
   meowClips:
   - {fileID: 8300000, guid: 59240e597f6609a41a8388cfdf36d197, type: 3}
   - {fileID: 8300000, guid: 000834865190e3940890ec7c33f16194, type: 3}

@@ -98,8 +98,8 @@ public class PlayerController : MonoBehaviour
 
     private void HandleLook()
     {
-        cameraYaw += lookInput.x * mouseSensitivity;
-        cameraPitch -= lookInput.y * mouseSensitivity;
+        cameraYaw += (lookInput.x * PlayerPrefs.GetInt("XInvert", 1)) * mouseSensitivity;
+        cameraPitch -= (lookInput.y * PlayerPrefs.GetInt("YInvert", 1)) * mouseSensitivity;
 
         cameraPitch = Mathf.Clamp(cameraPitch, minPitch, maxPitch);
         playerCamera.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);

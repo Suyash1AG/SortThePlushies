@@ -51,27 +51,36 @@ public class ShelfRow : MonoBehaviour, IInteractable
     {
         if (currentItemCount >= placedItems.Length) return false; // Row full
 
-        if (currentItemCount == 0)
-        {
-            // Ask the parent manager if this item is allowed here
-            //return parentShelf != null && parentShelf.CanAcceptItem(typeToPlace);
-            return true;
-        }
+        if (currentItemCount == 0) return true;
 
         // If it already has items, it must perfectly match the locked type
         return typeToPlace == lockedType;
     }
 
-    private bool ShouldShowHighlight(ItemType type)
+    public bool CanAcceptItemByAutoSort(ItemType typeToPlace)
     {
         // Hide if row is full
         if (currentItemCount >= placedItems.Length) return false;
 
         // Hide if the item is not in the parent shelf's accepted types
-        if (parentShelf != null && !parentShelf.acceptedTypes.Contains(type)) return false;
+        if (parentShelf != null && !parentShelf.acceptedTypes.Contains(typeToPlace)) return false;
 
         // Hide if the row already contains a different item type
-        if (currentItemCount > 0 && type != lockedType) return false;
+        if (currentItemCount > 0 && typeToPlace != lockedType) return false;
+
+        return true;
+    }
+
+    private bool ShouldShowHighlight(ItemType typeToPlace)
+    {
+        // Hide if row is full
+        if (currentItemCount >= placedItems.Length) return false;
+
+        // Hide if the item is not in the parent shelf's accepted types
+        if (parentShelf != null && !parentShelf.acceptedTypes.Contains(typeToPlace)) return false;
+
+        // Hide if the row already contains a different item type
+        if (currentItemCount > 0 && typeToPlace != lockedType) return false;
 
         return true;
     }
@@ -113,7 +122,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
                     LeanTween.scale(item.gameObject, item.OriginalScale * 1.25f, 0.15f)
                     .setEaseOutQuad()
                     .setLoopPingPong(1);
-                    AudioManager.Instance.PlayPlaceSound();
+                    AudioManager.Instance.PlayPlaceSound(item.transform.position);
                 }
             });
 
@@ -146,7 +155,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
                 float delay = col * 0.11f;
                 LeanTween.delayedCall(gameObject, delay, () =>
                 {
-                    AudioManager.Instance.PlayRowCompleteSound();
+                    AudioManager.Instance.PlayRowCompleteSound(transform.position);
                 });
             }
         }

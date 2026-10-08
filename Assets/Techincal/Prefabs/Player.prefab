@@ -145,12 +145,16 @@ MonoBehaviour:
   playerHeight: 1.85
   playerAudioSource: {fileID: 2255065799798895452}
   footstepClips:
-  - {fileID: 8300000, guid: 649b12169f0976e4aa1191c750c6ce59, type: 3}
-  - {fileID: 8300000, guid: ce1c1d4c0a67cb348892c89ee9704435, type: 3}
-  - {fileID: 8300000, guid: 964f7c604788e984b813536217b46392, type: 3}
-  - {fileID: 8300000, guid: 6529bc87f7a9e854fa10ab240e705bd6, type: 3}
-  - {fileID: 8300000, guid: e1e2ee702133d8e4b9fd799b250a5b1b, type: 3}
-  - {fileID: 8300000, guid: b17bfdd8ed10d8441ba90a8dc5cdcba0, type: 3}
+  - {fileID: 8300000, guid: 7b7c32eeaca0bf045a19d9bd6a3eb1f5, type: 3}
+  - {fileID: 8300000, guid: bbd9fb47631dc3c4abde5ea452af405e, type: 3}
+  - {fileID: 8300000, guid: 382d08ea95385d14cbce2ea2e73a6687, type: 3}
+  - {fileID: 8300000, guid: ea9bcad7ac25c7a47b04f53f970c5757, type: 3}
+  - {fileID: 8300000, guid: f6ad73420035f4443a5893503761c946, type: 3}
+  - {fileID: 8300000, guid: db012a4b3e0f23a44a8893c351e9848c, type: 3}
+  - {fileID: 8300000, guid: d3aeec4ac0d937741ae4bf319e0934b4, type: 3}
+  - {fileID: 8300000, guid: adc59360aaf5057498ff1ac17a9b9771, type: 3}
+  - {fileID: 8300000, guid: a9fb85fced3d7dd479571c338a5e5781, type: 3}
+  - {fileID: 8300000, guid: 97543e0b7fe00ef44894426f24a6cfa4, type: 3}
   baseStepInterval: 0.5
   jumpClip: {fileID: 8300000, guid: fdb1b6adafb9bf846b41a3ca8924a35d, type: 3}
   landClip: {fileID: 8300000, guid: 74ec4443d42e69f468261ff42c9fe43f, type: 3}
@@ -184,11 +188,11 @@ MonoBehaviour:
   leftHandPoint: {fileID: 2958159100128494004}
   scannerCooldown: 10
   scannerDuration: 5
-  piperSongClip: {fileID: 0}
-  magnetHumClip: {fileID: 0}
-  tapeShootClip: {fileID: 0}
-  tapePullClip: {fileID: 0}
-  scannerPingClip: {fileID: 0}
+  piperSongClip: {fileID: 8300000, guid: d1bc931fc3aeb80418a16273f53e8203, type: 3}
+  magnetHumClip: {fileID: 8300000, guid: 7b6676fb7f8a7f140a0dfe08c218104c, type: 3}
+  tapeShootClip: {fileID: 8300000, guid: 39581df2a33afd149b7170505d83dea7, type: 3}
+  tapePullClip: {fileID: 8300000, guid: 3cf23c58259e338439f7aff1e00273ac, type: 3}
+  scannerPingClip: {fileID: 8300000, guid: df504381c1427b946b31a208a48993c0, type: 3}
 --- !u!114 &7281936775778745471
 MonoBehaviour:
   m_ObjectHideFlags: 0

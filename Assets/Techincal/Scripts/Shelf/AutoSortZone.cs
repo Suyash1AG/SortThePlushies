@@ -44,7 +44,7 @@ public class AutoSortZone : MonoBehaviour
 
         foreach (ShelfRow row in managedRows)
         {
-            if (row.CanAcceptItem(type))
+            if (row.CanAcceptItemByAutoSort(type))
             {
                 // If it can accept the item AND it's not empty, it already has this type of item in it. Top priority!
                 if (row.CurrentItemCount > 0)

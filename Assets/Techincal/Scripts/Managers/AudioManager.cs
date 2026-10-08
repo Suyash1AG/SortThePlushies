@@ -94,6 +94,10 @@ public class AudioManager : MonoBehaviour
         bgmSource.Play();
     }
 
+    public void PauseMusic() { if (bgmSource != null && bgmSource.isPlaying) bgmSource.Pause(); }
+    public void ResumeMusic() { if (bgmSource != null && !bgmSource.isPlaying) bgmSource.UnPause(); }
+    public bool IsMusicPlaying() { return bgmSource != null && bgmSource.isPlaying; }
+
     public void PlayUI(AudioClip clip, float volume = 1f)
     {
         if (clip == null || uiSource == null) return;
@@ -142,8 +146,8 @@ public class AudioManager : MonoBehaviour
 
     public void PlayGrabSound() => PlayPlayerSFX(defaultGrabClip, 1f, Random.Range(0.9f, 1.1f));
     public void PlayThrowSound() => PlayPlayerSFX(defaultThrowClip, 1f, Random.Range(0.9f, 1.1f));
-    public void PlayPlaceSound() => PlayPlayerSFX(defaultPlaceClip, 1f, Random.Range(0.9f, 1.1f));
-    public void PlayRowCompleteSound() => PlayPlayerSFX(rowCompleteClip, 1f, 1f);
+    public void PlayPlaceSound(Vector3 position) => PlaySFX(defaultPlaceClip, position, 1f, Random.Range(0.9f, 1.1f));
+    public void PlayRowCompleteSound(Vector3 position) => PlaySFX(rowCompleteClip, position, 1f, 1f);
 
     // --- 3D World Audio ---
     public void PlayItemImpact(Vector3 position, float impactForce)

@@ -100,6 +100,10 @@ public class InputManager : MonoBehaviour
             {
                 UpgradeUIManager.Instance.CloseMenu();
             }
+            else if (MusicManager.Instance != null && MusicManager.Instance.IsMenuOpen)
+            {
+                MusicManager.Instance.CloseMenu();
+            }
             else
             {
                 OnPausePressed?.Invoke();
