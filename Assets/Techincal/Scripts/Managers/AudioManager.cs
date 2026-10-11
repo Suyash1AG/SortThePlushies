@@ -97,6 +97,18 @@ public class AudioManager : MonoBehaviour
 
     public void PauseMusic() { if (bgmSource != null && bgmSource.isPlaying) bgmSource.Pause(); }
     public void ResumeMusic() { if (bgmSource != null && !bgmSource.isPlaying) bgmSource.UnPause(); }
+    public void FadeOutMusic(float duration) 
+    { 
+        if (bgmSource != null && bgmSource.isPlaying)
+        {
+            LeanTween.value(bgmSource.volume, 0f, duration)
+                .setOnUpdate((float val) =>
+                {
+                    bgmSource.volume = val;
+                    if (val == 0) bgmSource.Pause();
+                });
+        }
+    }
     public bool IsMusicPlaying() { return bgmSource != null && bgmSource.isPlaying; }
 
     public void PlayUI(AudioClip clip, float volume = 1f)

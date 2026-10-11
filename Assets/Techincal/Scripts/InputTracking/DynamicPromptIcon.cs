@@ -6,8 +6,8 @@ public class DynamicPromptIcon : MonoBehaviour
 {
     [Header("Device Icons")]
     public Sprite keyboardIcon; // E.g., Left Click Mouse icon
-    public Sprite xboxIcon;     // E.g., RB button
     public Sprite playstationIcon; // E.g., R1 button
+    public Sprite xboxIcon;     // E.g., RB button
 
     private Image promptImage;
 

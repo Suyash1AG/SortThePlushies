@@ -104,6 +104,10 @@ public class InputManager : MonoBehaviour
             {
                 MusicManager.Instance.CloseMenu();
             }
+            else if (Note.Instance != null && Note.Instance.isNoteOpen)
+            {
+                Note.Instance.CloseNote();
+            }
             else
             {
                 OnPausePressed?.Invoke();

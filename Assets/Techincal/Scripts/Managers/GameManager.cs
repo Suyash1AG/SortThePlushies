@@ -11,10 +11,11 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [Header("Ending Sequence References")]
-    public Transform playerCamera;
-    public GameObject canvas;
+    public Transform cinematicCamera;
+    public GameObject playerCamera, canvas;
     public Image fadeToBlackPanel;
     public RectTransform creditsPanel;
+    public Elevator elevator;
 
     [Header("Game State"), HideInInspector]
     public bool isPaused = false;
@@ -144,44 +145,83 @@ public class GameManager : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
 
-        // 2. THE SHOWCASE CAMERA SWEEP
-        // unparent the camera from the player and move it to the showcase angle
-        playerCamera.SetParent(null);
-        playerCamera.transform.position = new Vector3(6.65f, 1.62f, -6.65f);
-        playerCamera.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0));
+        // 2. THE SHOWCASE CAMERA SETUP
+        // deactivate playerCamera and active the cinematicCamera and move it to the showcase angle
+        playerCamera.SetActive(false);
+        cinematicCamera.gameObject.SetActive(true);
+        cinematicCamera.transform.position = new Vector3(16.75f, 1.75f, -50);
+        cinematicCamera.transform.rotation = Quaternion.Euler(new Vector3(0f, 90f, 0f));
 
         yield return new WaitForSeconds(0.5f);
 
         // 3. ADMIRE THE WORK
         // Let the player bask in their perfectly organized room
-        LeanTween.move(playerCamera.gameObject, new Vector3(14.92f, 1.62f, -6.65f), 7.5f).setEaseInOutSine();
+        LeanTween.move(cinematicCamera.gameObject, new Vector3(16.75f, 1.75f, -0.75f), 7.5f).setEaseInOutSine();
         yield return new WaitForSeconds(7.5f);
 
-        playerCamera.transform.position = new Vector3(14.5f, 1.62f, -6.39f); 
-        playerCamera.transform.rotation = Quaternion.Euler(new Vector3(0, 90, 0));
-        LeanTween.move(playerCamera.gameObject, new Vector3(14.5f, 1.62f, -14.86f), 7.5f).setEaseInOutSine();
+        cinematicCamera.transform.position = new Vector3(14f, 1.75f, -0.75f); 
+        cinematicCamera.transform.rotation = Quaternion.Euler(new Vector3(0f, 270f, 0f));
+        LeanTween.move(cinematicCamera.gameObject, new Vector3(14f, 1.75f, -50f), 7.5f).setEaseInOutSine();
         yield return new WaitForSeconds(7.5f);
 
-        playerCamera.transform.position = new Vector3(6.5f, 5.5f, -11.25f); 
-        playerCamera.transform.rotation = Quaternion.Euler(new Vector3(90, 0, 0));
-        LeanTween.move(playerCamera.gameObject, new Vector3(12.5f, 5.5f, -11.25f), 7.5f).setEaseInOutSine();
+        cinematicCamera.transform.position = new Vector3(5.8f, 1.75f, -56f);
+        cinematicCamera.transform.rotation = Quaternion.Euler(new Vector3(0f, 0f, 0f));
+        LeanTween.move(cinematicCamera.gameObject, new Vector3(5.8f, 1.75f, 0f), 7.5f).setEaseInOutSine();
         yield return new WaitForSeconds(7.5f);
 
-        // 4. FADE TO BLACK
+        elevator.enabled = true;
+
+        cinematicCamera.transform.position = new Vector3(20.5f, 1.722f, -55.12f);
+        cinematicCamera.transform.rotation = Quaternion.Euler(new Vector3(0f, 90f, 0f));
+        LeanTween.move(cinematicCamera.gameObject, new Vector3(20f, 1.722f, -55.12f), 2.5f).setEaseInOutSine();
+        yield return new WaitForSeconds(2.5f);
+
+        yield return new WaitForSeconds(1f);
+        playerCamera.SetActive(true);
+        cinematicCamera.gameObject.SetActive(false);
+
+        // 1. ENABLE PLAYER CONTROL
+        // Turn on player movement and the UI canvas.
+        FindAnyObjectByType<PlayerController>().enabled = true;
+        FindAnyObjectByType<PlayerController>().GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
+        FindAnyObjectByType<PlayerInteraction>().enabled = true;
+        FindAnyObjectByType<InputManager>().enabled = true;
+        canvas.SetActive(true);
+    }
+
+    public void EndCredit() => StartCoroutine(EndCreditsRoutine());
+
+    private IEnumerator EndCreditsRoutine()
+    {
+        // 1. DISABLE PLAYER CONTROL
+        // Turn off player movement, ability inputs, and the UI canvas so the screen is clean.
+        FindAnyObjectByType<PlayerController>().enabled = false;
+        FindAnyObjectByType<PlayerController>().GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
+        FindAnyObjectByType<PlayerInteraction>().enabled = false;
+        FindAnyObjectByType<PlayerAbilities>().enabled = false;
+        FindAnyObjectByType<InputManager>().enabled = false;
+        canvas.SetActive(false);
+
+        // 2. FADE TO BLACK
         fadeToBlackPanel.gameObject.SetActive(true);
+        AudioManager.Instance.FadeOutMusic(2f);
         LeanTween.value(fadeToBlackPanel.gameObject, 0f, 1f, 2f).setOnUpdate((float val) => { fadeToBlackPanel.color = new Color(0, 0, 0, val); });
         yield return new WaitForSeconds(2.5f);
 
-        // 5. ROLL CREDITS
+        // 3. ROLL CREDITS
         // creditsText starts below the screen, tween it upwards
         creditsPanel.gameObject.SetActive(true);
-        LeanTween.moveY(creditsPanel, 3800f, 15f).setEaseLinear();
+        LeanTween.moveY(creditsPanel, 2000f, 15f).setEaseLinear();
         yield return new WaitForSeconds(15f);
 
         // Wipe the save file so the next playthrough starts fresh
-        if (SaveManager.Instance != null) SaveManager.Instance.DeleteSaveFile();
+        if (SaveManager.Instance != null)
+        {
+            SaveManager.Instance.DeleteSaveFile();
+            PlayerPrefs.DeleteKey("TutorialCompleted");
+        }
 
-        // 6. BACK TO MAIN MENU
+        // 4. BACK TO MAIN MENU
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
 }

@@ -5,7 +5,8 @@ public class PlayerController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Rigidbody rb;
-    [SerializeField] private Transform playerCamera;
+    [SerializeField] private Transform playerCameraTransfrom;
+    [SerializeField] private Camera playerCamera;
 
     private InputManager input;
 
@@ -24,6 +25,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float playerHeight = 2f;
 
+    [Header("FOV Settings")]
+    [SerializeField] private float idleFOV = 60f;
+    [SerializeField] private float walkFOV = 62f;
+    [SerializeField] private float sprintFOV = 65f;
+    [SerializeField] private float fovSmoothTime = 0.15f;
+
     [Header("Audio")]
     [SerializeField] private AudioSource playerAudioSource; // <-- Dedicated Source
     [SerializeField] private AudioClip[] footstepClips;
@@ -34,6 +41,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 lookInput;
     private Vector2 moveInput;
 
+    private float fovVelocity;
     private float cameraPitch;
     private float cameraYaw;
     private bool isSprinting, isCrouching, wasCrouching = false;
@@ -72,8 +80,8 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        cameraYaw = playerCamera.eulerAngles.y;
-        cameraPitch = playerCamera.eulerAngles.x;
+        cameraYaw = playerCameraTransfrom.eulerAngles.y;
+        cameraPitch = playerCameraTransfrom.eulerAngles.x;
 
         mouseSensitivity = PlayerPrefs.GetFloat("Sensitivity", mouseSensitivity);
     }
@@ -84,6 +92,7 @@ public class PlayerController : MonoBehaviour
         HandleSprint();
         HandleCrouch();
         HandleFootsteps();
+        HandleFOV();
     }
 
     private void FixedUpdate()
@@ -102,13 +111,13 @@ public class PlayerController : MonoBehaviour
         cameraPitch -= (lookInput.y * PlayerPrefs.GetInt("YInvert", 1)) * mouseSensitivity;
 
         cameraPitch = Mathf.Clamp(cameraPitch, minPitch, maxPitch);
-        playerCamera.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
+        playerCameraTransfrom.rotation = Quaternion.Euler(cameraPitch, cameraYaw, 0f);
     }
 
     private void HandleMovement()
     {
-        Vector3 forward = playerCamera.forward;
-        Vector3 right = playerCamera.right;
+        Vector3 forward = playerCameraTransfrom.forward;
+        Vector3 right = playerCameraTransfrom.right;
 
         forward.y = 0f;
         right.y = 0f;
@@ -180,13 +189,40 @@ public class PlayerController : MonoBehaviour
 
         if (wasCrouching != isCrouching)
         {
-            LeanTween.cancel(playerCamera.gameObject);
-            if (isCrouching) LeanTween.moveLocal(playerCamera.gameObject, crouchedCameraPosition, 0.1f);
-            else LeanTween.moveLocal(playerCamera.gameObject, defaultCameraPosition, 0.1f);
+            LeanTween.cancel(playerCameraTransfrom.gameObject);
+            if (isCrouching) LeanTween.moveLocal(playerCameraTransfrom.gameObject, crouchedCameraPosition, 0.1f);
+            else LeanTween.moveLocal(playerCameraTransfrom.gameObject, defaultCameraPosition, 0.1f);
         }
 
         wasCrouching = isCrouching;
         wasCrouchInputActive = crouchInputActive;
+    }
+
+    private void HandleFOV()
+    {
+        if (playerCamera == null) return;
+
+        float targetFOV = idleFOV;
+
+        // Check horizontal velocity to confirm the player is actually moving
+        Vector3 horizontalVelocity = Vector3.zero;
+        horizontalVelocity.x = rb.linearVelocity.x;
+        horizontalVelocity.z = rb.linearVelocity.z;
+
+        bool isMoving = horizontalVelocity.sqrMagnitude > 0.1f;
+
+        if (isMoving)
+        {
+            targetFOV = isSprinting ? sprintFOV : walkFOV;
+        }
+
+        // Use SmoothDamp instead of Lerp for a natural, spring-like transition
+        playerCamera.fieldOfView = Mathf.SmoothDamp(
+            playerCamera.fieldOfView,
+            targetFOV,
+            ref fovVelocity,
+            fovSmoothTime
+        );
     }
 
     private void HandleFootsteps()

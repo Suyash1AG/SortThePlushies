@@ -72,6 +72,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9134335406066541161}
   - component: {fileID: 3286837880484035005}
+  - component: {fileID: 6887654584962124636}
   - component: {fileID: 3441114185378330981}
   - component: {fileID: 8024382707665639497}
   - component: {fileID: 7281936775778745471}
@@ -116,6 +117,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &6887654584962124636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4056769522774355200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 145b236e1e9444745b58ba93603c9303, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputDeviceTracker
 --- !u!114 &3441114185378330981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129,7 +142,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   rb: {fileID: 4932912074420855632}
-  playerCamera: {fileID: 6634231931859854514}
+  playerCameraTransfrom: {fileID: 6634231931859854514}
+  playerCamera: {fileID: 3196560508373698672}
   defaultCameraPosition: {x: 0, y: 0.8, z: 0}
   crouchedCameraPosition: {x: 0, y: 0.5, z: 0}
   walkSpeed: 4
@@ -143,6 +157,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   playerHeight: 1.85
+  idleFOV: 60
+  walkFOV: 62
+  sprintFOV: 65
+  fovSmoothTime: 0.03
   playerAudioSource: {fileID: 2255065799798895452}
   footstepClips:
   - {fileID: 8300000, guid: 7b7c32eeaca0bf045a19d9bd6a3eb1f5, type: 3}

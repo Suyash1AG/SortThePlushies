@@ -39,6 +39,11 @@ public class PauseUIManager : MonoBehaviour
         if (GameManager.Instance != null) GameManager.Instance.ResumeGame(true);
     }
 
+    public void SaveGame()
+    {
+        SaveManager.Instance.SaveGame();
+    }
+
     public void Settings()
     {
         if(!settingsUIPanel.activeSelf) settingsUIPanel.SetActive(true);
