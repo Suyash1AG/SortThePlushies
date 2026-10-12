@@ -20,7 +20,8 @@ public class MusicManager : MonoBehaviour
 
     [Header("UI References")]
     [SerializeField] private GameObject musicPanel;
-    [SerializeField] private TextMeshProUGUI playPauseButtonText;
+    [SerializeField] private Image playPauseButtonImage;
+    [SerializeField] private Sprite playImage, pauseImage;
 
     [Header("Playlist UI")]
     [SerializeField] private Transform playlistContent; // The 'Content' object of your Scroll View
@@ -265,9 +266,9 @@ public class MusicManager : MonoBehaviour
 
     private void RefreshPlaybackUI()
     {
-        if (playPauseButtonText != null)
+        if (playPauseButtonImage != null)
         {
-            playPauseButtonText.text = AudioManager.Instance.IsMusicPlaying() ? "Pause" : "Play";
+            playPauseButtonImage.sprite = AudioManager.Instance.IsMusicPlaying() ? pauseImage : playImage;
         }
     }
 

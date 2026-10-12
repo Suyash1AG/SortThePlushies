@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MainMenuUIManager : MonoBehaviour
 {
@@ -8,7 +7,7 @@ public class MainMenuUIManager : MonoBehaviour
 
     public void Play()
     {
-        SceneManager.LoadScene(1);
+        SceneTransitionManager.Instance.LoadSceneAsync(1);
     }
 
     public void Settings()

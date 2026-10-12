@@ -113,7 +113,7 @@ public class TutorialManager : MonoBehaviour
         if (isTransitioning || currentStepIndex >= InputPrompts.Length) return;
 
         // Step 8 (Crouch)
-        if (currentStepIndex == 8)
+        if (currentStepIndex == 8 && input)
         {
             AdvanceStep();
         }

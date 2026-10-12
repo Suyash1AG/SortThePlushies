@@ -11,7 +11,11 @@ public class UpgradeUIManager : MonoBehaviour
 
     [Header("Button Colors")]
     [SerializeField] private Color maxedColor = Color.white;
-    [SerializeField] private Color defaultColor = new Color(0.4f, 0.8f, 0.4f, 1f); // Soft Green
+    [SerializeField] private Color defaultColor = new Color(0.4f, 0.8f, 0.4f, 1f);
+
+    [Header("Text Colors")]
+    [SerializeField] private Color maxedTextColor = Color.white;
+    [SerializeField] private Color defaultTextColor = new Color(0.4f, 0.4f, 0.4f, 1f);
 
     [Header("Button Text Elements")]
     [SerializeField] private TextMeshProUGUI sprintText;
@@ -131,6 +135,7 @@ public class UpgradeUIManager : MonoBehaviour
         if (isMaxed)
         {
             textElement.text = "MAX";
+            textElement.color = maxedTextColor;
             btn.interactable = false; // Prevents clicking and hovering
 
             // Apply the custom maxed-out color (e.g., green)
@@ -139,6 +144,7 @@ public class UpgradeUIManager : MonoBehaviour
         else
         {
             textElement.text = $"$ {cost}";
+            textElement.color = defaultTextColor;
 
             // If they can't afford it, set interactable to false (Unity's disabled tint handles graying it out)
             btn.interactable = currentCoins >= cost;

@@ -18,6 +18,7 @@ public class UpgradeManager : MonoBehaviour
 
     [Header("Companion")]
     [SerializeField] private CatCompanion cat;
+    [SerializeField] private CagedCat cagedCat;
     public bool hasCat = false;
     public int feedCatLevel = 0;
 
@@ -92,6 +93,7 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.Scanner: hasScanner = true; break;
             case UpgradeType.Cat:
                 hasCat = true;
+                cagedCat.ReleaseCat();
                 cat.gameObject.SetActive(true);
                 break;
             case UpgradeType.FeedCat:

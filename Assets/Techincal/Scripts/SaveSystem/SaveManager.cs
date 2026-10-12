@@ -135,8 +135,10 @@ public class SaveManager : MonoBehaviour
 
         // Apply Cat Companion state & feed level
         CatCompanion cat = FindAnyObjectByType<CatCompanion>(FindObjectsInactive.Include);
-        if (cat != null)
+        CagedCat cagedCat = FindAnyObjectByType<CagedCat>(FindObjectsInactive.Include);
+        if (cat != null && cagedCat != null)
         {
+            cagedCat.ReleaseCat();
             cat.gameObject.SetActive(um.hasCat);
 
             if (um.hasCat && um.feedCatLevel > 0)
