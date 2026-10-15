@@ -138,7 +138,7 @@ public class SaveManager : MonoBehaviour
         CagedCat cagedCat = FindAnyObjectByType<CagedCat>(FindObjectsInactive.Include);
         if (cat != null && cagedCat != null)
         {
-            cagedCat.ReleaseCat();
+            if (um.hasCat) cagedCat.ReleaseCat();
             cat.gameObject.SetActive(um.hasCat);
 
             if (um.hasCat && um.feedCatLevel > 0)

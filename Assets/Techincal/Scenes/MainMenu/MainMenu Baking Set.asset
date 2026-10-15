@@ -19,7 +19,7 @@ MonoBehaviour:
     - hasProbeVolume: 1
       bakeScene: 1
       bounds:
-        m_Center: {x: 10.125, y: 0, z: -30.375}
+        m_Center: {x: 10.125, y: 0.5, z: -30.375}
         m_Extent: {x: 30.375, y: 20.25, z: 50.625}
   singleSceneMode: 1
   dialogNoProbeVolumeInSetShown: 0
@@ -204,11 +204,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 0, y: 0, z: -3}
       index: 17
-      probeCount: 14528
+      probeCount: 14016
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 2
-      bricksCount: 227
+      bricksCount: 219
       indirectionEntryInfo:
       - positionInBricks: {x: 0, y: 0, z: -27}
         minSubdiv: 0
@@ -218,11 +218,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 0, y: 0, z: -2}
       index: 29
-      probeCount: 13376
+      probeCount: 12736
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 2
-      bricksCount: 209
+      bricksCount: 199
       indirectionEntryInfo:
       - positionInBricks: {x: 0, y: 0, z: -18}
         minSubdiv: 0
@@ -232,11 +232,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 0, y: 0, z: -1}
       index: 41
-      probeCount: 13568
+      probeCount: 12992
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 2
-      bricksCount: 212
+      bricksCount: 203
       indirectionEntryInfo:
       - positionInBricks: {x: 0, y: 0, z: -9}
         minSubdiv: 0
@@ -246,11 +246,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 0, y: 0, z: 0}
       index: 53
-      probeCount: 6528
+      probeCount: 6400
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 102
+      bricksCount: 100
       indirectionEntryInfo:
       - positionInBricks: {x: 0, y: 0, z: 0}
         minSubdiv: 0
@@ -274,11 +274,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 1, y: -1, z: -3}
       index: 14
-      probeCount: 1984
+      probeCount: 2176
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 31
+      bricksCount: 34
       indirectionEntryInfo:
       - positionInBricks: {x: 9, y: -9, z: -27}
         minSubdiv: 0
@@ -288,11 +288,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 1, y: -1, z: -2}
       index: 26
-      probeCount: 1984
+      probeCount: 2176
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 31
+      bricksCount: 34
       indirectionEntryInfo:
       - positionInBricks: {x: 9, y: -9, z: -18}
         minSubdiv: 0
@@ -302,11 +302,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 1, y: -1, z: -1}
       index: 38
-      probeCount: 1984
+      probeCount: 2176
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 31
+      bricksCount: 34
       indirectionEntryInfo:
       - positionInBricks: {x: 9, y: -9, z: -9}
         minSubdiv: 0
@@ -316,11 +316,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 1, y: -1, z: 0}
       index: 50
-      probeCount: 960
+      probeCount: 1024
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 15
+      bricksCount: 16
       indirectionEntryInfo:
       - positionInBricks: {x: 9, y: -9, z: 0}
         minSubdiv: 0
@@ -344,11 +344,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 1, y: 0, z: -3}
       index: 18
-      probeCount: 4352
+      probeCount: 4800
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 68
+      bricksCount: 75
       indirectionEntryInfo:
       - positionInBricks: {x: 9, y: 0, z: -27}
         minSubdiv: 0
@@ -358,11 +358,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 1, y: 0, z: -2}
       index: 30
-      probeCount: 3904
+      probeCount: 4480
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 61
+      bricksCount: 70
       indirectionEntryInfo:
       - positionInBricks: {x: 9, y: 0, z: -18}
         minSubdiv: 0
@@ -372,11 +372,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 1, y: 0, z: -1}
       index: 42
-      probeCount: 3904
+      probeCount: 4480
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 61
+      bricksCount: 70
       indirectionEntryInfo:
       - positionInBricks: {x: 9, y: 0, z: -9}
         minSubdiv: 0
@@ -386,11 +386,11 @@ MonoBehaviour:
         hasOnlyBiggerBricks: 0
     - position: {x: 1, y: 0, z: 0}
       index: 54
-      probeCount: 2304
+      probeCount: 2432
       minSubdiv: 0
       indexChunkCount: 5
       shChunkCount: 1
-      bricksCount: 36
+      bricksCount: 38
       indirectionEntryInfo:
       - positionInBricks: {x: 9, y: 0, z: 0}
         minSubdiv: 0
@@ -463,7 +463,7 @@ MonoBehaviour:
     m_Keys:
     - Default
     m_Values:
-    - sceneHash: 620560878
+    - sceneHash: 2093481327
       cellDataAsset:
         m_AssetGUID: 30158d969d8f51a4a93a856b7a43afdd
         m_StreamableAssetPath: APVStreamingAssets\2e80d659be26f2d41bb6c9520f71d59d\30158d969d8f51a4a93a856b7a43afdd.bytes
@@ -668,33 +668,33 @@ MonoBehaviour:
       - offset: 6752
         elementCount: 22
       - offset: 7104
-        elementCount: 227
-      - offset: 10736
-        elementCount: 209
-      - offset: 14080
-        elementCount: 212
-      - offset: 17472
-        elementCount: 102
-      - offset: 19104
+        elementCount: 219
+      - offset: 10608
+        elementCount: 199
+      - offset: 13792
+        elementCount: 203
+      - offset: 17040
+        elementCount: 100
+      - offset: 18640
         elementCount: 5
-      - offset: 19184
-        elementCount: 31
-      - offset: 19680
-        elementCount: 31
-      - offset: 20176
-        elementCount: 31
-      - offset: 20672
-        elementCount: 15
-      - offset: 20912
+      - offset: 18720
+        elementCount: 34
+      - offset: 19264
+        elementCount: 34
+      - offset: 19808
+        elementCount: 34
+      - offset: 20352
+        elementCount: 16
+      - offset: 20608
         elementCount: 11
-      - offset: 21088
-        elementCount: 68
-      - offset: 22176
-        elementCount: 61
-      - offset: 23152
-        elementCount: 61
-      - offset: 24128
-        elementCount: 36
+      - offset: 20784
+        elementCount: 75
+      - offset: 21984
+        elementCount: 70
+      - offset: 23104
+        elementCount: 70
+      - offset: 24224
+        elementCount: 38
     m_Asset: {fileID: 4900000, guid: 0c3c53b62b72669488da4e6a61678de6, type: 3}
   cellSupportDataAsset:
     m_AssetGUID: 0e020667465c7564889c69fcbf9d807e
@@ -758,14 +758,14 @@ MonoBehaviour:
   maxCellPosition: {x: 2, y: 1, z: 1}
   minCellPosition: {x: -1, y: -1, z: -4}
   globalBounds:
-    m_Center: {x: 10.125, y: 0, z: -30.375}
+    m_Center: {x: 10.125, y: 0.5, z: -30.375}
     m_Extent: {x: 30.375, y: 20.25, z: 50.625}
   bakedSimplificationLevels: 2
   bakedMinDistanceBetweenProbes: 0.75
   bakedProbeOcclusion: 1
   bakedSkyOcclusionValue: 0
   bakedSkyShadingDirectionValue: 0
-  bakedProbeOffset: {x: 0, y: 0, z: 0}
+  bakedProbeOffset: {x: 0, y: 0.5, z: 0}
   bakedMaskCount: 1
   bakedLayerMasks:
     x: 4294967295
@@ -790,7 +790,7 @@ MonoBehaviour:
   lightingScenario: Default
   version: 2
   freezePlacement: 0
-  probeOffset: {x: 0, y: 0, z: 0}
+  probeOffset: {x: 0, y: 0.5, z: 0}
   simplificationLevels: 2
   minDistanceBetweenProbes: 0.75
   renderersLayerMask:

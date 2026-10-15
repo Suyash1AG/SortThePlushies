@@ -5,8 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Networking;
-using SFB;
-using System; // StandaloneFileBrowser
+using System;
 
 [System.Serializable]
 public class SavedMusicData
@@ -174,20 +173,22 @@ public class MusicManager : MonoBehaviour
         RefreshPlaybackUI();
     }
 
-    public void NextTrack()
+    public void ForwardTrackBy15Sec()
     {
-        currentTrackIndex++;
-        int totalTracks = defaultTracks.Count + customTrackPaths.Count;
-        if (currentTrackIndex >= totalTracks) currentTrackIndex = 0;
-        PlayTrack(currentTrackIndex);
+        // Skip Forward 15 Seconds
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SeekMusicForward(15f);
+        }
     }
 
-    public void PreviousTrack()
+    public void BackwardTrackBy15Sec()
     {
-        currentTrackIndex--;
-        int totalTracks = defaultTracks.Count + customTrackPaths.Count;
-        if (currentTrackIndex < 0) currentTrackIndex = totalTracks - 1;
-        PlayTrack(currentTrackIndex);
+        // Skip Backward 15 Seconds
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SeekMusicBackward(15f);
+        }
     }
 
     private void PlayTrack(int index)
@@ -207,30 +208,33 @@ public class MusicManager : MonoBehaviour
             StartCoroutine(LoadAndPlayCustomAudio(customTrackPaths[customIndex], customIndex));
         }
 
-        OnToggleMusicPause.Invoke(false);
+        OnToggleMusicPause?.Invoke(false);
     }
 
     // --- CUSTOM MUSIC LOADING ---
 
     public void OpenNativeFileBrowser()
     {
-        var extensions = new[] { new ExtensionFilter("Audio Files", "mp3", "wav", "ogg") };
-        string[] paths = StandaloneFileBrowser.OpenFilePanel("Select Local Music", "", extensions, false);
+        // 1. Define the filter (Windows expects a very specific format separated by null terminators \0)
+        string filter = "Audio Files (*.mp3, *.wav, *.ogg)\0*.mp3;*.wav;*.ogg\0\0";
 
-        if (paths.Length > 0 && !string.IsNullOrEmpty(paths[0]))
+        // 2. Open the Native Windows Dialog
+        string selectedPath = NativeFileBrowser.OpenSingleFile("Select Custom Music", UnityEngine.Application.dataPath, filter);
+
+        // 3. Process the result
+        if (!string.IsNullOrEmpty(selectedPath))
         {
-            string selectedPath = paths[0].Replace("file:///", "").Replace("file://", "");
-
             if (File.Exists(selectedPath) && !customTrackPaths.Contains(selectedPath))
             {
                 customTrackPaths.Add(selectedPath);
                 SaveCustomPaths();
 
-                RefreshPlaylistUI(); // Rebuild the list to show the new song
+                RefreshPlaylistUI();
                 PlayTrack(defaultTracks.Count + customTrackPaths.Count - 1);
             }
             else if (customTrackPaths.Contains(selectedPath))
             {
+                // Song already exists in playlist, just play it
                 PlayTrack(defaultTracks.Count + customTrackPaths.IndexOf(selectedPath));
             }
         }
@@ -244,7 +248,12 @@ public class MusicManager : MonoBehaviour
             customTrackPaths.RemoveAt(customIndex);
             SaveCustomPaths();
             RefreshPlaylistUI(); // Rebuild the list without the deleted song
-            NextTrack();
+
+            // Play next track
+            currentTrackIndex++;
+            int totalTracks = defaultTracks.Count + customTrackPaths.Count;
+            if (currentTrackIndex >= totalTracks) currentTrackIndex = 0;
+            PlayTrack(currentTrackIndex);
             yield break;
         }
 

@@ -16,6 +16,11 @@ public class GameManager : MonoBehaviour
     public RectTransform creditsPanel;
     public Elevator elevator;
 
+    [Header("Nameplate Materials")]
+    public Material correctIncompleteRowMaterial;
+    public Material incorrectRowMaterial;
+    public Material correctFullRowMaterial;
+
     [Header("Game State"), HideInInspector]
     public bool isPaused = false;
 

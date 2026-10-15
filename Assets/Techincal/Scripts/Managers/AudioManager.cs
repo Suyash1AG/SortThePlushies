@@ -46,7 +46,8 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            Destroy(gameObject);
+            Destroy(Instance.gameObject);
+            Instance = this;
         }
     }
 
@@ -97,6 +98,22 @@ public class AudioManager : MonoBehaviour
 
     public void PauseMusic() { if (bgmSource != null && bgmSource.isPlaying) bgmSource.Pause(); }
     public void ResumeMusic() { if (bgmSource != null && !bgmSource.isPlaying) bgmSource.UnPause(); }
+    public void SeekMusicForward(float seconds)
+    {
+        if (bgmSource != null && bgmSource.clip != null)
+        {
+            // Clamp ensures we don't skip past the end of the song
+            bgmSource.time = Mathf.Clamp(bgmSource.time + seconds, 0f, bgmSource.clip.length - 0.1f);
+        }
+    }
+    public void SeekMusicBackward(float seconds)
+    {
+        if (bgmSource != null && bgmSource.clip != null)
+        {
+            // Clamp ensures we don't skip past the beginning of the song
+            bgmSource.time = Mathf.Clamp(bgmSource.time - seconds, 0f, bgmSource.clip.length - 0.1f);
+        }
+    }
     public void FadeOutMusic(float duration) 
     { 
         if (bgmSource != null && bgmSource.isPlaying)

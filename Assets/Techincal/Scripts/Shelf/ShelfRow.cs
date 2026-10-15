@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 [RequireComponent(typeof(BoxCollider))]
 public class ShelfRow : MonoBehaviour, IInteractable
@@ -17,6 +18,10 @@ public class ShelfRow : MonoBehaviour, IInteractable
     [Header("Visuals")]
     private GameObject currentHighlight;
     private bool isHovered = false;
+
+    [Header("Nameplate UI (3D TMP)")]
+    [SerializeField] private MeshRenderer nameplateRenderer;
+    [SerializeField] private TextMeshPro nameplateText;
 
     private InteractableItem currentlyHoveredRowItem;
     private InteractableItem[] placedItems;
@@ -45,6 +50,8 @@ public class ShelfRow : MonoBehaviour, IInteractable
             currentHighlight = Instantiate(parentShelf.highlightPrefab, transform);
             currentHighlight.SetActive(false);
         }
+
+        UpdateNameplate();
     }
 
     // The player asks the shelf if it can take this specific item
@@ -118,7 +125,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         LeanTween.rotateLocal(item.gameObject, placedItemRot, 0.3f).setEaseOutQuad().setOnComplete(
             () =>
             {
-                if(item.currentState == ItemState.CorrectlyPlacedOnShelf)
+                if (item.currentState == ItemState.CorrectlyPlacedOnShelf)
                 {
                     LeanTween.scale(item.gameObject, item.OriginalScale * 1.25f, 0.15f)
                     .setEaseOutQuad()
@@ -145,6 +152,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
         UpdateHighlightPosition();
         UpdateRowItemHover();
+        UpdateNameplate();
     }
 
     private void CelebrateRowCompletion()
@@ -184,7 +192,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
                 .setLoopPingPong(1)
                 .setDelay(delay);
 
-            // 4. Animate scale (Bsounce)
+            // 4. Animate scale (Bounce)
             LeanTween.scale(item.gameObject, item.OriginalScale * 1.25f, 0.25f)
                 .setEaseOutQuad()
                 .setLoopPingPong(1)
@@ -227,6 +235,8 @@ public class ShelfRow : MonoBehaviour, IInteractable
 
         UpdateHighlightPosition();
         UpdateRowItemHover();
+        UpdateNameplate();
+
         return itemToTake;
     }
 
@@ -317,6 +327,8 @@ public class ShelfRow : MonoBehaviour, IInteractable
         // Snap immediately, no tweens
         item.transform.localPosition = targetLocalPos;
         item.transform.localRotation = Quaternion.Euler(placedItemRot);
+
+        UpdateNameplate();
     }
 
     private void UpdateRowItemHover()
@@ -339,6 +351,47 @@ public class ShelfRow : MonoBehaviour, IInteractable
         {
             currentlyHoveredRowItem.OnHoverExit();
             currentlyHoveredRowItem = null;
+        }
+    }
+
+    private void UpdateNameplate()
+    {
+        if (nameplateRenderer == null || nameplateText == null) return;
+
+        // 1. Empty Row: Completely disable the nameplate object
+        if (currentItemCount == 0)
+        {
+            nameplateRenderer.gameObject.SetActive(false);
+            return;
+        }
+
+        // 2. Populated Row: Enable the object and set text
+        if (!nameplateRenderer.gameObject.activeSelf)
+        {
+            nameplateRenderer.gameObject.SetActive(true);
+        }
+        nameplateText.text = PlacedItems[0].data.itemName;
+
+        // 3. Evaluate State and fetch materials from GameManager
+        bool isCorrectType = parentShelf != null &&
+                             parentShelf.acceptedTypes != null &&
+                             parentShelf.acceptedTypes.Contains(lockedType);
+        bool isFull = currentItemCount == placedItems.Length;
+
+        if (GameManager.Instance != null)
+        {
+            if (!isCorrectType)
+            {
+                nameplateRenderer.sharedMaterial = GameManager.Instance.incorrectRowMaterial; // Red
+            }
+            else if (isFull)
+            {
+                nameplateRenderer.sharedMaterial = GameManager.Instance.correctFullRowMaterial; // Yellow
+            }
+            else
+            {
+                nameplateRenderer.sharedMaterial = GameManager.Instance.correctIncompleteRowMaterial; // White
+            }
         }
     }
 }
