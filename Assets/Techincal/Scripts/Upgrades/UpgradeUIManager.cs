@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System;
 
 public class UpgradeUIManager : MonoBehaviour
 {
@@ -31,6 +32,7 @@ public class UpgradeUIManager : MonoBehaviour
 
     private PlayerInventory inventory;
     public bool IsMenuOpen { get; private set; } = false;
+    public Action OnMenuOpen;
 
     private void Awake()
     {
@@ -52,6 +54,7 @@ public class UpgradeUIManager : MonoBehaviour
         RefreshAllButtonTextsAndUI();
 
         if (GameManager.Instance != null) GameManager.Instance.PauseGame(false);
+        OnMenuOpen?.Invoke();
     }
 
     public void CloseMenu()

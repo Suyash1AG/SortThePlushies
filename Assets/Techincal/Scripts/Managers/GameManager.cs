@@ -10,11 +10,14 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [Header("Ending Sequence References")]
-    public Transform cinematicCamera;
-    public GameObject playerCamera, canvas;
-    public Image fadeToBlackPanel;
-    public RectTransform creditsPanel;
-    public Elevator elevator;
+    [SerializeField] private Transform cinematicCamera;
+    [SerializeField] private GameObject playerCamera, canvas;
+    [SerializeField] private Image fadeToBlackPanel;
+    [SerializeField] private RectTransform creditsPanel;
+    [SerializeField] private Elevator elevator;
+
+    [Header("Demo References")]
+    [SerializeField] private GameObject demoEndCanvas;
 
     [Header("Nameplate Materials")]
     public Material correctIncompleteRowMaterial;
@@ -40,7 +43,9 @@ public class GameManager : MonoBehaviour
     public event Action OnStatsChanged;
     public event Action<bool> OnPauseStateChanged;
     [HideInInspector] public PlayerController playerController;
+
     private InputManager inputManager;
+    private bool hasGameEnded = false;
 
     private void Awake()
     {
@@ -130,10 +135,37 @@ public class GameManager : MonoBehaviour
 
     public void CheckWinCondition()
     {
-        if (placedItems >= totalItems && filledRows >= totalRows)
+        if (hasGameEnded) return;
+        if (PlatformManager.fullGameBuild)
         {
-            StartCoroutine(EndingCinematicRoutine());
+            if (placedItems >= totalItems && filledRows >= totalRows)
+            {
+                hasGameEnded = true;
+                StartCoroutine(EndingCinematicRoutine());
+            }
         }
+        else if (PlatformManager.demoBuild)
+        {
+            if (placedItems >= 20 || filledRows >= 1)
+            {
+                hasGameEnded = true;
+                DemoEnd();
+            }
+        }
+    }
+
+    private void DemoEnd()
+    {
+        FindAnyObjectByType<PlayerController>().enabled = false;
+        FindAnyObjectByType<PlayerController>().GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
+        FindAnyObjectByType<PlayerInteraction>().enabled = false;
+        FindAnyObjectByType<PlayerAbilities>().enabled = false;
+        FindAnyObjectByType<InputManager>().enabled = false;
+        canvas.SetActive(false);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        Instantiate(demoEndCanvas);
     }
 
     private IEnumerator EndingCinematicRoutine()

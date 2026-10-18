@@ -72,7 +72,6 @@ GameObject:
   m_Component:
   - component: {fileID: 9134335406066541161}
   - component: {fileID: 3286837880484035005}
-  - component: {fileID: 6887654584962124636}
   - component: {fileID: 3441114185378330981}
   - component: {fileID: 8024382707665639497}
   - component: {fileID: 7281936775778745471}
@@ -117,18 +116,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
---- !u!114 &6887654584962124636
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4056769522774355200}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 145b236e1e9444745b58ba93603c9303, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputDeviceTracker
 --- !u!114 &3441114185378330981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,18 +180,18 @@ MonoBehaviour:
   magnet: {fileID: 2945546246862410164}
   musicBox: {fileID: 3433108154062444227}
   scanner: {fileID: 2695653004743363510}
-  piperCooldown: 10
+  piperCooldown: 45
   piperDuration: 10
-  magnetCooldown: 10
+  magnetCooldown: 60
   magnetPullSpeed: 0.15
-  tapeCooldown: 10
+  tapeCooldown: 5
   tapeRadius: 1
   tapeMaxItems: 5
   tapeShootDuration: 0.15
   tapePullDuration: 0.35
   tapeLine: {fileID: 8342532957629176264}
   leftHandPoint: {fileID: 2958159100128494004}
-  scannerCooldown: 10
+  scannerCooldown: 30
   scannerDuration: 5
   piperSongClip: {fileID: 8300000, guid: d1bc931fc3aeb80418a16273f53e8203, type: 3}
   magnetHumClip: {fileID: 8300000, guid: 7b6676fb7f8a7f140a0dfe08c218104c, type: 3}
@@ -738,7 +725,7 @@ Camera:
   m_AllowMSAA: 1
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
+  m_OcclusionCulling: 0
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
 --- !u!81 &8421711483374021924

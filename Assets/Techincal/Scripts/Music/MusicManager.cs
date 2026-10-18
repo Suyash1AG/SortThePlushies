@@ -37,6 +37,7 @@ public class MusicManager : MonoBehaviour
     public bool IsMenuOpen { get; private set; } = false;
 
     public Action<bool> OnToggleMusicPause;
+    public Action OnMenuOpen;
 
     private void Awake()
     {
@@ -76,6 +77,7 @@ public class MusicManager : MonoBehaviour
         UpdatePlaylistHighlight();
 
         if (GameManager.Instance != null) GameManager.Instance.PauseGame(false);
+        OnMenuOpen?.Invoke();
     }
 
     public void CloseMenu()

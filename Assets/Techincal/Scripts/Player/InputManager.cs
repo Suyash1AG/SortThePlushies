@@ -82,8 +82,11 @@ public class InputManager : MonoBehaviour
         if (IA_Interact.WasPressedThisFrame()) OnInteractPressed?.Invoke();
         if (IA_Throw.WasPressedThisFrame()) OnThrowPressed?.Invoke();
 
-        float cycleInput = IA_Cycle.ReadValue<float>();
-        if (cycleInput != 0) OnCycleInventory?.Invoke(cycleInput);
+        if (IA_Cycle.WasPressedThisFrame())
+        {
+            float cycleInput = IA_Cycle.ReadValue<float>();
+            OnCycleInventory?.Invoke(cycleInput);
+        }
 
         if (IA_Ability1.WasPressedThisFrame()) OnAbility1Pressed?.Invoke();
         if (IA_Ability2.WasPressedThisFrame()) OnAbility2Pressed?.Invoke();

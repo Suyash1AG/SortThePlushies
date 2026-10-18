@@ -81,7 +81,7 @@
                     "type": "Value",
                     "id": "e5231c5c-cca3-4f74-9d2a-d9c6a3f08df8",
                     "expectedControlType": "Axis",
-                    "processors": "",
+                    "processors": "Invert",
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
@@ -469,7 +469,7 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "negative",
+                    "name": "Negative",
                     "id": "22139037-0c15-4570-be91-e6c898351c32",
                     "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
@@ -480,7 +480,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "positive",
+                    "name": "Positive",
                     "id": "6810d667-fae7-479f-b3a1-d26c1d0f98e6",
                     "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
