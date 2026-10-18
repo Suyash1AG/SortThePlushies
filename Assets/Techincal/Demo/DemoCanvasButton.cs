@@ -14,12 +14,6 @@ public class WhishlistOnSteamButton : MonoBehaviour
 
     public void Exit()
     {
-        if (SaveManager.Instance != null)
-        {
-            SaveManager.Instance.DeleteSaveFile();
-            PlayerPrefs.DeleteKey("TutorialCompleted");
-        }
-
         SceneTransitionManager.Instance.LoadSceneAsync(0);
     }
 }

@@ -217,13 +217,4 @@ public class SaveManager : MonoBehaviour
         // Force the UI to update the ability icons based on the loaded save data
         if (UpgradeUIManager.Instance != null) UpgradeUIManager.Instance.RefreshAllButtonTextsAndUI();
     }
-
-    public void DeleteSaveFile()
-    {
-        if (File.Exists(SavePath))
-        {
-            File.Delete(SavePath);
-            Debug.Log("Save file deleted - Game Completed!");
-        }
-    }
 }

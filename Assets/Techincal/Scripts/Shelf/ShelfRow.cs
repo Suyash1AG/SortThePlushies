@@ -65,20 +65,6 @@ public class ShelfRow : MonoBehaviour, IInteractable
         return typeToPlace == lockedType;
     }
 
-    public bool CanAcceptItemByAutoSort(ItemType typeToPlace)
-    {
-        // Hide if row is full
-        if (currentItemCount >= placedItems.Length) return false;
-
-        // Hide if the item is not in the parent shelf's accepted types
-        if (parentShelf != null && !parentShelf.acceptedTypes.Contains(typeToPlace)) return false;
-
-        // Hide if the row already contains a different item type
-        if (currentItemCount > 0 && typeToPlace != lockedType) return false;
-
-        return true;
-    }
-
     private bool ShouldShowHighlight(ItemType typeToPlace)
     {
         // Hide if row is full
@@ -96,6 +82,9 @@ public class ShelfRow : MonoBehaviour, IInteractable
     // The player forces the shelf to take the item
     public void PlaceItem(InteractableItem item)
     {
+        // Abort if this item is already registered as correctly placed
+        if (item.currentState == ItemState.CorrectlyPlacedOnShelf || item.currentState == ItemState.IncorrectlyPlacedOnShelf) return;
+
         if (currentItemCount == 0) lockedType = item.data.itemType;
 
         Vector3 targetLocalPos = GetSlotPosition(currentItemCount);

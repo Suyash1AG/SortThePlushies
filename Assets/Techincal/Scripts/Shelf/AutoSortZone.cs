@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
 public class AutoSortZone : MonoBehaviour
@@ -42,19 +42,26 @@ public class AutoSortZone : MonoBehaviour
     {
         ShelfRow emptyRowFallback = null;
 
-        foreach (ShelfRow row in managedRows)
+        // Route to the correct shelf instantly
+        foreach (ShelfManager shelf in managedShelves)
         {
-            if (row.CanAcceptItemByAutoSort(type))
+            if (shelf.CanAcceptItem(type))
             {
-                // If it can accept the item AND it's not empty, it already has this type of item in it. Top priority!
-                if (row.CurrentItemCount > 0)
+                foreach (ShelfRow row in shelf.rows)
                 {
-                    return row;
-                }
-                // Keep track of the first empty row we find as a backup
-                else if (emptyRowFallback == null)
-                {
-                    emptyRowFallback = row;
+                    if (row.CanAcceptItem(type))
+                    {
+                        // If it can accept the item AND it's not empty, it already has this type of item in it. Top priority!
+                        if (row.CurrentItemCount > 0)
+                        {
+                            return row;
+                        }
+                        // Keep track of the first empty row we find as a backup
+                        else if (emptyRowFallback == null)
+                        {
+                            emptyRowFallback = row;
+                        }
+                    }
                 }
             }
         }

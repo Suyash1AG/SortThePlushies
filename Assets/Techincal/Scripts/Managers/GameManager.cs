@@ -146,7 +146,7 @@ public class GameManager : MonoBehaviour
         }
         else if (PlatformManager.demoBuild)
         {
-            if (placedItems >= 20 || filledRows >= 1)
+            if (placedItems >= 400 || filledRows >= 40)
             {
                 hasGameEnded = true;
                 DemoEnd();
@@ -249,13 +249,6 @@ public class GameManager : MonoBehaviour
         creditsPanel.gameObject.SetActive(true);
         LeanTween.moveY(creditsPanel, 2000f, 15f).setEaseLinear();
         yield return new WaitForSeconds(15f);
-
-        // Wipe the save file so the next playthrough starts fresh
-        if (SaveManager.Instance != null)
-        {
-            SaveManager.Instance.DeleteSaveFile();
-            PlayerPrefs.DeleteKey("TutorialCompleted");
-        }
 
         // 4. BACK TO MAIN MENU
         SceneTransitionManager.Instance.LoadSceneAsync(1);

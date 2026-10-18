@@ -1,26 +1,27 @@
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
 
 public class UpgradeManager : MonoBehaviour
 {
     public static UpgradeManager Instance { get; private set; }
 
     [Header("Passive Upgrades")]
-    public bool hasSprint = false;
-    public int capacityLevel = 1;
-    public bool hasLongerReach = false;
-    public bool hasThrowAutoSort = false;
+    [HideInInspector] public bool hasSprint = false;
+    [HideInInspector] public int capacityLevel = 1;
+    [HideInInspector] public bool hasLongerReach = false;
+    [HideInInspector] public bool hasThrowAutoSort = false;
 
     [Header("Active Abilities")]
-    public bool hasPiedPiper = false;
-    public bool hasMagnet = false;
-    public bool hasStickyTape = false;
-    public bool hasScanner = false;
+    [HideInInspector] public bool hasPiedPiper = false;
+    [HideInInspector] public bool hasMagnet = false;
+    [HideInInspector] public bool hasStickyTape = false;
+    [HideInInspector] public bool hasScanner = false;
 
     [Header("Companion")]
     [SerializeField] private CatCompanion cat;
     [SerializeField] private CagedCat cagedCat;
-    public bool hasCat = false;
-    public int feedCatLevel = 0;
+    [HideInInspector] public bool hasCat = false;
+    [HideInInspector] public int feedCatLevel = 0;
 
     [Header("Costs")]
     public int sprintCost = 100;

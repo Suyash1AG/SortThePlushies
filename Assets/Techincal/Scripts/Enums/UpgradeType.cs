@@ -9,5 +9,5 @@ public enum UpgradeType
     StickyTape,
     Scanner,
     Cat,
-    FeedCat
+    FeedCat,
 }

@@ -103,6 +103,10 @@ public class InputManager : MonoBehaviour
             {
                 UpgradeUIManager.Instance.CloseMenu();
             }
+            else if (BuffUIManager.Instance != null && BuffUIManager.Instance.IsMenuOpen)
+            {
+                BuffUIManager.Instance.CloseMenu();
+            }
             else if (MusicManager.Instance != null && MusicManager.Instance.IsMenuOpen)
             {
                 MusicManager.Instance.CloseMenu();

@@ -145,4 +145,16 @@ public class PlayerInteraction : MonoBehaviour
             if (AudioManager.Instance != null) AudioManager.Instance.PlayThrowSound();
         }
     }
+
+    public void ApplyTelekinesis(float duration) => StartCoroutine(TelekinesisRoutine(duration));
+
+    private System.Collections.IEnumerator TelekinesisRoutine(float duration)
+    {
+        float oldDist = interactionDistance;
+        interactionDistance = 1000f; // Effectively infinite
+
+        yield return new WaitForSeconds(duration);
+
+        interactionDistance = oldDist;
+    }
 }

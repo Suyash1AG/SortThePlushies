@@ -93,7 +93,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4056769522774355200}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.70710576, z: 0, w: 0.70710784}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 4.616, y: 0.85, z: -1.389}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -184,15 +184,15 @@ MonoBehaviour:
   piperDuration: 10
   magnetCooldown: 60
   magnetPullSpeed: 0.15
-  tapeCooldown: 5
-  tapeRadius: 1
+  tapeCooldown: 15
+  tapeRadius: 5
   tapeMaxItems: 5
   tapeShootDuration: 0.15
   tapePullDuration: 0.35
   tapeLine: {fileID: 8342532957629176264}
   leftHandPoint: {fileID: 2958159100128494004}
   scannerCooldown: 30
-  scannerDuration: 5
+  scannerDuration: 10
   piperSongClip: {fileID: 8300000, guid: d1bc931fc3aeb80418a16273f53e8203, type: 3}
   magnetHumClip: {fileID: 8300000, guid: 7b6676fb7f8a7f140a0dfe08c218104c, type: 3}
   tapeShootClip: {fileID: 8300000, guid: 39581df2a33afd149b7170505d83dea7, type: 3}

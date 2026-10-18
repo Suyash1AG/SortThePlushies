@@ -265,4 +265,19 @@ public class PlayerController : MonoBehaviour
     }
 
     public void UpdateSensitivity(float value) => mouseSensitivity = value;
+
+    public void ApplyEnergyDrink(float duration) => StartCoroutine(EnergyDrinkRoutine(duration));
+
+    private System.Collections.IEnumerator EnergyDrinkRoutine(float duration)
+    {
+        float oldWalk = walkSpeed;
+        float oldSprint = sprintSpeed;
+        walkSpeed *= 2f;
+        sprintSpeed *= 2f;
+
+        yield return new WaitForSeconds(duration);
+
+        walkSpeed = oldWalk;
+        sprintSpeed = oldSprint;
+    }
 }

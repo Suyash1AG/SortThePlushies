@@ -15,7 +15,6 @@ public class CatCompanion : MonoBehaviour
     [SerializeField] private float minCooldown = 1f;
     [SerializeField] private float walkSpeed = 0.325f;
     [SerializeField] private float runSpeed = 1.25f;
-    [SerializeField] private float ignoreDistance = 1f;
 
     [Header("Audio")]
     [SerializeField] private AudioSource catAudioSource;
@@ -120,7 +119,17 @@ public class CatCompanion : MonoBehaviour
                 continue;
             }
 
-            if (FindTask(out InteractableItem targetItem, out ShelfManager targetShelf))
+            InteractableItem targetItem = null;
+            ShelfManager targetShelf = null;
+
+            // Wait for the multi-frame search to finish
+            yield return StartCoroutine(FindTaskRoutine((item, shelf) =>
+            {
+                targetItem = item;
+                targetShelf = shelf;
+            }));
+
+            if (targetItem != null && targetShelf != null)
             {
                 yield return StartCoroutine(FetchRoutine(targetItem, targetShelf));
             }
@@ -131,37 +140,66 @@ public class CatCompanion : MonoBehaviour
         }
     }
 
-    private bool FindTask(out InteractableItem targetItem, out ShelfManager targetShelf)
+    private IEnumerator FindTaskRoutine(System.Action<InteractableItem, ShelfManager> onTaskComplete)
     {
-        targetItem = null;
-        targetShelf = null;
+        InteractableItem bestItem = null;
+        float closestDistanceSqr = float.MaxValue;
 
-        float sqrIgnoreDist = ignoreDistance * ignoreDistance;
+        int itemsProcessedThisFrame = 0;
+        int batchSize = 100;
 
-        foreach (InteractableItem item in GameManager.Instance.groundItems)
+        // 1. Iterate backwards to prevent collection modified errors when the player picks things up
+        for (int i = GameManager.Instance.groundItems.Count - 1; i >= 0; i--)
         {
+            // Safety check in case the player grabbed a ton of items during the yield frame
+            if (i >= GameManager.Instance.groundItems.Count) continue;
+
+            InteractableItem item = GameManager.Instance.groundItems[i];
+
             // Ignore items that are null, not on the ground, or currently blacklisted as unreachable
             if (item == null || item.currentState != ItemState.OnGround || unreachableItems.Contains(item)) continue;
             if (item.activeTweenId != -1 || item.isTaped) continue;
 
+            float sqrDistanceToCat = (item.transform.position - transform.position).sqrMagnitude;
+
+            if (sqrDistanceToCat < closestDistanceSqr)
+            {
+                bestItem = item;
+                closestDistanceSqr = sqrDistanceToCat;
+            }
+
+            // Yield execution to the next frame if we hit the batch limit
+            itemsProcessedThisFrame++;
+            if (itemsProcessedThisFrame >= batchSize)
+            {
+                itemsProcessedThisFrame = 0;
+                yield return null;
+            }
+        }
+
+        ShelfManager bestShelf = null;
+
+        // 2. Once the closest item is locked in, find its matching shelf
+        if (bestItem != null)
+        {
             foreach (ShelfManager shelf in GameManager.Instance.allShelves)
             {
-                if (shelf != null && shelf.CanAcceptItem(item.data.itemType))
+                if (shelf != null && shelf.CanAcceptItem(bestItem.data.itemType))
                 {
-                    float sqrDistanceToShelf = (item.transform.position - shelf.transform.position).sqrMagnitude;
-
-                    if (sqrDistanceToShelf <= sqrIgnoreDist)
+                    foreach (ShelfRow row in shelf.rows)
                     {
-                        break;
+                        if (row.CanAcceptItem(bestItem.data.itemType))
+                        {
+                            bestShelf = shelf;
+                            break;
+                        }
                     }
-
-                    targetItem = item;
-                    targetShelf = shelf;
-                    return true;
                 }
             }
         }
-        return false;
+
+        // 3. Return the results
+        onTaskComplete?.Invoke(bestItem, bestShelf);
     }
 
     private IEnumerator FetchRoutine(InteractableItem targetItem, ShelfManager targetShelf)
@@ -172,7 +210,7 @@ public class CatCompanion : MonoBehaviour
         // PHASE 1: Run to the item
         agent.SetDestination(targetItem.transform.position);
 
-        float timeout = Time.time + 10f;
+        float timeout = Time.time + 60f;
         float stuckTimer = 0f;
         Vector3 lastPos = transform.position;
 
@@ -225,7 +263,6 @@ public class CatCompanion : MonoBehaviour
         Vector3 dropPoint = targetShelf.transform.position + (targetShelf.transform.forward * 2f);
         agent.SetDestination(dropPoint);
 
-        timeout = Time.time + 15f;
         while (agent.pathPending || agent.remainingDistance > agent.stoppingDistance)
         {
             if (Time.time > timeout) break;
@@ -234,15 +271,35 @@ public class CatCompanion : MonoBehaviour
 
         agent.ResetPath();
 
-        // PHASE 4: Drop the item
+        // PHASE 4: Sort or Drop the item
         targetItem.transform.SetParent(null);
-        targetItem.currentState = ItemState.OnGround;
-        GameManager.Instance.RegisterGroundItem(targetItem);
 
-        if (rb != null)
+        ShelfRow targetRow = null;
+        foreach (ShelfRow row in targetShelf.rows)
         {
-            rb.isKinematic = false;
-            rb.WakeUp();
+            if (row.CanAcceptItem(targetItem.data.itemType))
+            {
+                targetRow = row;
+                break;
+            }
+        }
+
+        if (targetRow != null)
+        {
+            // Directly snap it into the shelf's logic array
+            targetRow.PlaceItem(targetItem);
+        }
+        else
+        {
+            // Fallback just in case the player filled the row while the cat was running
+            targetItem.transform.SetParent(null);
+            targetItem.currentState = ItemState.OnGround;
+            GameManager.Instance.RegisterGroundItem(targetItem);
+            if (rb != null)
+            {
+                rb.isKinematic = false;
+                rb.WakeUp();
+            }
         }
 
         // PHASE 5: Rest
@@ -269,5 +326,32 @@ public class CatCompanion : MonoBehaviour
         yield return new WaitForSeconds(Random.Range(3f, 6f));
 
         agent.ResetPath();
+    }
+
+    public void ApplyCatnip(float duration) => StartCoroutine(CatnipRoutine(duration));
+
+    private IEnumerator CatnipRoutine(float duration)
+    {
+        float oldRun = runSpeed;
+        float oldWalk = walkSpeed;
+        float oldCooldown = currentCooldown;
+
+        runSpeed *= 2.5f;
+        walkSpeed *= 2.5f;
+        currentCooldown = 0f;
+        animator.speed *= 2.5f;
+        waitForCatCooldown = new WaitForSeconds(0f);
+        waitForOneSecond = new WaitForSeconds(0f);
+        waitForTwoSeconds = new WaitForSeconds(0f);
+
+        yield return new WaitForSeconds(duration);
+
+        runSpeed = oldRun;
+        walkSpeed = oldWalk;
+        currentCooldown = oldCooldown;
+        animator.speed = 1f;
+        waitForCatCooldown = new WaitForSeconds(currentCooldown);
+        waitForOneSecond = new WaitForSeconds(1f);
+        waitForTwoSeconds = new WaitForSeconds(2f);
     }
 }

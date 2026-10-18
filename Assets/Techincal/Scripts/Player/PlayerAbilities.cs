@@ -278,12 +278,16 @@ public class PlayerAbilities : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, 20f))
         {
+            InteractableItem targetItem = hit.collider.GetComponent<InteractableItem>();
+            if (targetItem == null) return; // Must hit a plushie to establish the target type
+
+            ItemType targetType = targetItem.data.itemType;
             List<InteractableItem> validItems = new List<InteractableItem>();
             float sqrRadius = tapeRadius * tapeRadius;
 
             foreach (InteractableItem item in GameManager.Instance.groundItems)
             {
-                if (item != null && item.currentState == ItemState.OnGround)
+                if (item != null && item.currentState == ItemState.OnGround && item.data.itemType == targetType)
                 {
                     if ((item.transform.position - hit.point).sqrMagnitude <= sqrRadius)
                     {
@@ -337,27 +341,21 @@ public class PlayerAbilities : MonoBehaviour
             if (AudioManager.Instance != null && tapePullClip != null)
                 AudioManager.Instance.PlayPlayerSFX(tapePullClip, 1f, Random.Range(0.9f, 1.1f));
 
+            // Inside StickyTapeRoutine (Phase 2: The Pull)
             int itemsPulled = 0;
+            // Check how much space the player actually has
+            int availableSpace = inventory.maxCapacity - inventory.heldItems.Count;
+
             foreach (InteractableItem item in validItems)
             {
-                if (itemsPulled >= tapeMaxItems) break;
+                if (itemsPulled >= tapeMaxItems || itemsPulled >= availableSpace) break;
 
                 item.UpdatePhysics(ItemState.InHand);
 
-                Vector3 randomOffset = new Vector3(Random.Range(-0.4f, 0.4f), Random.Range(0f, 0.5f), Random.Range(-0.4f, 0.4f));
-                Vector3 itemDropPoint = dropPoint + randomOffset;
-
-                LeanTween.move(item.gameObject, itemDropPoint, tapePullDuration)
+                LeanTween.move(item.gameObject, leftHandPoint.position, tapePullDuration)
                     .setOnComplete(() =>
                     {
-                        item.UpdatePhysics(ItemState.OnGround);
-                        Rigidbody rb = item.GetComponent<Rigidbody>();
-                        if (rb != null)
-                        {
-                            rb.linearVelocity = Vector3.zero;
-                            rb.angularVelocity = Vector3.zero;
-                            rb.AddForce(randomOffset.normalized * 0.5f, ForceMode.Impulse);
-                        }
+                        inventory.AddItem(item);
                     });
 
                 itemsPulled++;
@@ -368,10 +366,10 @@ public class PlayerAbilities : MonoBehaviour
                 {
                     tapeLine.SetPosition(0, leftHandPoint.position);
                     tapeLine.SetPosition(1, val);
-                })
-                .setOnComplete(() => tapeLine.enabled = false);
+                });
 
             yield return waitForTapePullDuration;
+            tapeLine.enabled = false;
         }
 
         yield return waitForTapeCooldown;

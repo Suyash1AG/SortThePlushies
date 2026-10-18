@@ -18,9 +18,10 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip rowCompleteClip;
 
     [Header("Player Action Audio (2D)")]
-    [SerializeField] private AudioClip defaultGrabClip;
-    [SerializeField] private AudioClip defaultThrowClip;
-    [SerializeField] private AudioClip defaultPlaceClip;
+    [SerializeField] private AudioClip grabClip;
+    [SerializeField] private AudioClip throwClip;
+    [SerializeField] private AudioClip placeClip;
+    [SerializeField] private AudioClip consumeClip;
 
     [Header("Item Audio (3D)")]
     [SerializeField] private AudioClip[] defaultImpactClips;
@@ -174,10 +175,11 @@ public class AudioManager : MonoBehaviour
         player2DSource.PlayOneShot(clip, volume);
     }
 
-    public void PlayGrabSound() => PlayPlayerSFX(defaultGrabClip, 1f, Random.Range(0.9f, 1.1f));
-    public void PlayThrowSound() => PlayPlayerSFX(defaultThrowClip, 1f, Random.Range(0.9f, 1.1f));
-    public void PlayPlaceSound(Vector3 position) => PlaySFX(defaultPlaceClip, position, 1f, Random.Range(0.9f, 1.1f));
+    public void PlayGrabSound() => PlayPlayerSFX(grabClip, 1f, Random.Range(0.9f, 1.1f));
+    public void PlayThrowSound() => PlayPlayerSFX(throwClip, 1f, Random.Range(0.9f, 1.1f));
+    public void PlayPlaceSound(Vector3 position) => PlaySFX(placeClip, position, 1f, Random.Range(0.9f, 1.1f));
     public void PlayRowCompleteSound(Vector3 position) => PlaySFX(rowCompleteClip, position, 1f, 1f);
+    public void PlayConsumeSound() => PlayPlayerSFX(consumeClip, 1f, Random.Range(0.9f, 1.1f));
 
     // --- 3D World Audio ---
     public void PlayItemImpact(Vector3 position, float impactForce)
