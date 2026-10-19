@@ -76,9 +76,9 @@ public class BuffManager : MonoBehaviour
 
         if (prefabToSpawn != null && dispensePoint != null)
         {
+            Instantiate(prefabToSpawn, dispensePoint.position, dispensePoint.rotation);
             LeanTween.delayedCall(0.75f, () =>
             {
-                Instantiate(prefabToSpawn, dispensePoint.position, Quaternion.identity);
                 if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(vendingDispenseClip, dispensePoint.position,1f, 1f);
             });
         }
