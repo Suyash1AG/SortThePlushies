@@ -8,9 +8,13 @@ public class PlayerAbilities : MonoBehaviour
     [Header("Ability Visuals")]
     [SerializeField] private Transform leftHiddenPoint;
     [SerializeField] private Transform leftVisiblePoint;
+    [SerializeField] private Transform playerCamera;
     [SerializeField] private Transform magnet;
     [SerializeField] private Transform musicBox;
     [SerializeField] private Transform scanner;
+    [SerializeField] private GameObject magnetVFX;
+    [SerializeField] private GameObject musicBoxVFX;
+    [SerializeField] private GameObject scannerVFX;
 
     [Header("Ability 1: Pied Piper")]
     [SerializeField] private float piperCooldown = 10f;
@@ -142,6 +146,7 @@ public class PlayerAbilities : MonoBehaviour
         musicBox.gameObject.SetActive(true);
         LeanTween.moveLocal(musicBox.gameObject, leftVisiblePoint.localPosition, 0.25f);
         LeanTween.rotateLocal(musicBox.gameObject, leftVisiblePoint.localEulerAngles, 0.25f);
+        Instantiate(musicBoxVFX, transform);
         LeanTween.delayedCall(4f, () =>
         {
             LeanTween.moveLocal(musicBox.gameObject, leftHiddenPoint.localPosition, 0.25f);
@@ -220,6 +225,7 @@ public class PlayerAbilities : MonoBehaviour
         magnet.gameObject.SetActive(true);
         LeanTween.moveLocal(magnet.gameObject, leftVisiblePoint.localPosition, 0.25f);
         LeanTween.rotateLocal(magnet.gameObject, leftVisiblePoint.localEulerAngles, 0.25f);
+        Instantiate(magnetVFX, playerCamera);
         LeanTween.delayedCall(2f, () =>
         {
             LeanTween.moveLocal(magnet.gameObject, leftHiddenPoint.localPosition, 0.25f);
@@ -417,6 +423,7 @@ public class PlayerAbilities : MonoBehaviour
         scanner.gameObject.SetActive(true);
         LeanTween.moveLocal(scanner.gameObject, leftVisiblePoint.localPosition, 0.25f);
         LeanTween.rotateLocal(scanner.gameObject, leftVisiblePoint.localEulerAngles, 0.25f);
+        Instantiate(scannerVFX, transform);
         LeanTween.delayedCall(2f, () =>
         {
             LeanTween.moveLocal(scanner.gameObject, leftHiddenPoint.localPosition, 0.25f);

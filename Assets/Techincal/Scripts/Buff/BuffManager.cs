@@ -87,6 +87,7 @@ public class BuffManager : MonoBehaviour
     // Called by the ConsumableBottle when the player clicks it
     public void ActivateBuff(BuffType type)
     {
+        if (BuffUIManager.Instance != null) BuffUIManager.Instance.NotifyDrinkConsumed(type);
         switch (type)
         {
             case BuffType.Catnip:

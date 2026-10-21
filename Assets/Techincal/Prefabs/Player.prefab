@@ -177,9 +177,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
   leftHiddenPoint: {fileID: 4298343626015558688}
   leftVisiblePoint: {fileID: 1402840865944073175}
+  playerCamera: {fileID: 6634231931859854514}
   magnet: {fileID: 2945546246862410164}
   musicBox: {fileID: 3433108154062444227}
   scanner: {fileID: 2695653004743363510}
+  magnetVFX: {fileID: 8350965899030439073, guid: 05a49ed4713e8184fafd1e5d1974d245, type: 3}
+  musicBoxVFX: {fileID: 5857871794251601146, guid: f6aa22f421501ac4ba448b9493b898a0, type: 3}
+  scannerVFX: {fileID: 7361788580228142159, guid: 3a56cbd5dab7b074e8d019a493dc781f, type: 3}
   piperCooldown: 45
   piperDuration: 10
   magnetCooldown: 60

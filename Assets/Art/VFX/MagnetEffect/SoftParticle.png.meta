@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 972589d4ad2ed4d40b388f70b4a97ad5
+guid: 0187430b78b878a46a3377f9f1272f00
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7868050645796096291
-    second: Company Logo Transparent_0
+      213: 121604900801433246
+    second: SoftParticle_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Company Logo Transparent_0
+      name: SoftParticle_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1600
-        height: 1600
+        width: 512
+        height: 512
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dd67a86df911fc290800000000000000
-      internalID: -7868050645796096291
+      spriteID: e9e4733530700b100800000000000000
+      internalID: 121604900801433246
       vertices: []
       indices: 
       edges: []

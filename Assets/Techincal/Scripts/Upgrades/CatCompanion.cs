@@ -336,10 +336,10 @@ public class CatCompanion : MonoBehaviour
         float oldWalk = walkSpeed;
         float oldCooldown = currentCooldown;
 
-        runSpeed *= 2.5f;
-        walkSpeed *= 2.5f;
+        runSpeed *= 7f;
+        walkSpeed *= 7f;
         currentCooldown = 0f;
-        animator.speed *= 2.5f;
+        animator.speed *= 7f;
         waitForCatCooldown = new WaitForSeconds(0f);
         waitForOneSecond = new WaitForSeconds(0f);
         waitForTwoSeconds = new WaitForSeconds(0f);
