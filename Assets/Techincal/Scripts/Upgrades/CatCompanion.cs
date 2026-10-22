@@ -343,6 +343,7 @@ public class CatCompanion : MonoBehaviour
         waitForCatCooldown = new WaitForSeconds(0f);
         waitForOneSecond = new WaitForSeconds(0f);
         waitForTwoSeconds = new WaitForSeconds(0f);
+        if (agent != null) agent.speed = runSpeed;
 
         yield return new WaitForSeconds(duration);
 
@@ -353,5 +354,6 @@ public class CatCompanion : MonoBehaviour
         waitForCatCooldown = new WaitForSeconds(currentCooldown);
         waitForOneSecond = new WaitForSeconds(1f);
         waitForTwoSeconds = new WaitForSeconds(2f);
+        if (agent != null) agent.speed = walkSpeed;
     }
 }

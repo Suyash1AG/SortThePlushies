@@ -32,6 +32,7 @@ public class PlayerAbilities : MonoBehaviour
     [SerializeField] private int tapeMaxItems = 5;
     [SerializeField] private float tapeShootDuration = 0.15f;
     [SerializeField] private float tapePullDuration = 0.25f;
+    [SerializeField] private LayerMask interactableLayer;
     private bool isTapeOnCooldown = false;
 
     [Header("Tape Visuals")]
@@ -248,7 +249,11 @@ public class PlayerAbilities : MonoBehaviour
 
         foreach (InteractableItem item in validItems)
         {
-            if (itemsPulled >= maxToPull) break;
+            // FIX 1: Dynamically check the ACTUAL inventory space right now, not the old variable
+            if (!inventory.CanAddItem()) break;
+
+            // FIX 2: Ensure it wasn't picked up by something else
+            if (item == null || item.currentState != ItemState.OnGround) continue;
 
             item.UpdatePhysics(ItemState.InHand);
 
@@ -260,8 +265,17 @@ public class PlayerAbilities : MonoBehaviour
                 .setOnComplete(() =>
                 {
                     if (col != null) col.enabled = true;
-                    inventory.AddItem(item);
-                    if (AudioManager.Instance != null) AudioManager.Instance.PlayGrabSound();
+
+                    // FIX 3: Safety check upon arrival. If full, drop it back to the floor.
+                    if (inventory.CanAddItem())
+                    {
+                        inventory.AddItem(item);
+                        if (AudioManager.Instance != null) AudioManager.Instance.PlayGrabSound();
+                    }
+                    else
+                    {
+                        item.UpdatePhysics(ItemState.OnGround);
+                    }
                 });
 
             itemsPulled++;
@@ -277,12 +291,19 @@ public class PlayerAbilities : MonoBehaviour
         if (UpgradeManager.Instance == null || !UpgradeManager.Instance.hasStickyTape) return;
         if (isTapeOnCooldown) return;
 
+        //Abort and warn the player if inventory is full
+        if (!inventory.CanAddItem())
+        {
+            if (UIManager.Instance != null) UIManager.Instance.ShowPrompt("<color=red>Inventory Full!</color>");
+            return;
+        }
+
         Camera cam = Camera.main;
         if (cam == null) return;
 
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 20f))
+        if (Physics.Raycast(ray, out RaycastHit hit, 20f, interactableLayer))
         {
             InteractableItem targetItem = hit.collider.GetComponent<InteractableItem>();
             if (targetItem == null) return; // Must hit a plushie to establish the target type
@@ -349,19 +370,33 @@ public class PlayerAbilities : MonoBehaviour
 
             // Inside StickyTapeRoutine (Phase 2: The Pull)
             int itemsPulled = 0;
-            // Check how much space the player actually has
-            int availableSpace = inventory.maxCapacity - inventory.heldItems.Count;
+            int projectedCount = inventory.heldItems.Count; // Track expected capacity
 
             foreach (InteractableItem item in validItems)
             {
-                if (itemsPulled >= tapeMaxItems || itemsPulled >= availableSpace) break;
+                if (itemsPulled >= tapeMaxItems) break;
+
+                // FIX 1: Stop pulling if our projected count hits max capacity
+                if (projectedCount >= inventory.maxCapacity) break;
+
+                // FIX 2: Ensure it wasn't picked up manually during the shoot animation
+                if (item == null || item.currentState != ItemState.OnGround) continue;
 
                 item.UpdatePhysics(ItemState.InHand);
+                projectedCount++; // Reserve the slot
 
                 LeanTween.move(item.gameObject, leftHandPoint.position, tapePullDuration)
                     .setOnComplete(() =>
                     {
-                        inventory.AddItem(item);
+                        // FIX 3: If you manually filled the inventory while it was flying, drop it.
+                        if (inventory.CanAddItem())
+                        {
+                            inventory.AddItem(item);
+                        }
+                        else
+                        {
+                            item.UpdatePhysics(ItemState.OnGround);
+                        }
                     });
 
                 itemsPulled++;

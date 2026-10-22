@@ -188,11 +188,14 @@ MonoBehaviour:
   piperDuration: 10
   magnetCooldown: 60
   magnetPullSpeed: 0.15
-  tapeCooldown: 15
-  tapeRadius: 5
+  tapeCooldown: 10
+  tapeRadius: 7.5
   tapeMaxItems: 5
   tapeShootDuration: 0.15
   tapePullDuration: 0.35
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 896
   tapeLine: {fileID: 8342532957629176264}
   leftHandPoint: {fileID: 2958159100128494004}
   scannerCooldown: 30

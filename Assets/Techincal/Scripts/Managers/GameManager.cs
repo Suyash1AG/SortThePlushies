@@ -247,7 +247,7 @@ public class GameManager : MonoBehaviour
         // 3. ROLL CREDITS
         // creditsText starts below the screen, tween it upwards
         creditsPanel.gameObject.SetActive(true);
-        LeanTween.moveY(creditsPanel, 2000f, 15f).setEaseLinear();
+        LeanTween.moveY(creditsPanel, 2500f, 15f).setEaseLinear();
         yield return new WaitForSeconds(15f);
 
         // 4. BACK TO MAIN MENU
