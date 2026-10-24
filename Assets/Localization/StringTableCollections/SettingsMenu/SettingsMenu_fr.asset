@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: SettingsMenu_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: d0ed4bf072ce4c94996fc66c1d006389, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 34521403392
+    m_Localized: Reprendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095168
+    m_Localized: Sauvegarder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095169
+    m_Localized: "Faire R\xE9appara\xEEtre les Peluches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095170
+    m_Localized: "Param\xE8tres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095171
+    m_Localized: "R\xE9initialiser"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095172
+    m_Localized: Accueil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095173
+    m_Localized: Jouer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095174
+    m_Localized: Annuler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095175
+    m_Localized: Confirmer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095176
+    m_Localized: Quitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095177
+    m_Localized: Appliquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095178
+    m_Localized: "Jouabilit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095179
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095180
+    m_Localized: Commandes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095181
+    m_Localized: Graphismes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095182
+    m_Localized: "Sensibilit\xE9 de la Souris"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095183
+    m_Localized: Activer le Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095184
+    m_Localized: Activer l'Accroupissement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095185
+    m_Localized: Inverser X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095186
+    m_Localized: Inverser Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095187
+    m_Localized: Principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095188
+    m_Localized: Environnement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095189
+    m_Localized: Interface
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095190
+    m_Localized: Musique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095191
+    m_Localized: "Se D\xE9placer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095192
+    m_Localized: Regarder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095193
+    m_Localized: Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095194
+    m_Localized: S'accroupir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095195
+    m_Localized: Sauter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095196
+    m_Localized: Saisir/Placer/Interagir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095197
+    m_Localized: Jeter/Prendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095198
+    m_Localized: "Faire D\xE9filer les Objets"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095199
+    m_Localized: "Capacit\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095200
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095201
+    m_Localized: "Qualit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095202
+    m_Localized: "R\xE9solution"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095203
+    m_Localized: "Plein \xC9cran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095204
+    m_Localized: Sync. Vert.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095205
+    m_Localized: "Qualit\xE9 (GPU OC)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095206
+    m_Localized: Performance (GPU OC)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095207
+    m_Localized: Performance
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

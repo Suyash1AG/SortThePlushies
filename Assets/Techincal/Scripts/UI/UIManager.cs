@@ -1,8 +1,9 @@
-using UnityEngine;
-using TMPro;
-using System.Text;
-using UnityEngine.UI;
 using System.Collections;
+using System.Text;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
@@ -107,7 +108,8 @@ public class UIManager : MonoBehaviour
             string boldStart = isActive ? "<b>" : "";
             string boldEnd = isActive ? "</b>" : "";
 
-            listBuilder.AppendLine($"<color={hexColor}>{boldStart}{item.data.itemName}{boldEnd}</color>");
+            string localizedName = LocalizationSettings.StringDatabase.GetLocalizedString("ItemNamesTable", item.data.itemName);
+            listBuilder.AppendLine($"<color={hexColor}>{boldStart}{localizedName}{boldEnd}</color>");
         }
 
         inventoryListText.text = listBuilder.ToString();

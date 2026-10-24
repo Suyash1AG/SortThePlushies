@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UpgradeDescriptions_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: b1ccbe7b6d0d3874caca499249ebf221, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 140037509120
+    m_Localized: "D\xE9bloquer le sprint"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115456
+    m_Localized: "Augmenter la capacit\xE9 de l'inventaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115457
+    m_Localized: "Port\xE9e plus longue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115458
+    m_Localized: "Lancez l'objet sur l'\xE9tag\xE8re correspondante pour le trier automatiquement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115459
+    m_Localized: Met en surbrillance toutes les peluches correspondant au type de peluche en main.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115460
+    m_Localized: "Collecte automatiquement les objets correspondant au type d'objet en main jusqu'\xE0 ce que l'inventaire soit plein"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115461
+    m_Localized: "Collez jusqu'\xE0 5 objets les plus proches correspondant \xE0 celui vis\xE9 et placez-les dans l'inventaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115462
+    m_Localized: "Met en surbrillance toutes les \xE9tag\xE8res qui acceptent le type de peluche en main"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115463
+    m_Localized: "Voyant son amie coinc\xE9e \xE0 cause d'elle, le chat aide \xE0 trier les peluches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115464
+    m_Localized: "Nourrissez le chat pour r\xE9duire le temps de recharge entre chaque phase de tri des peluches"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

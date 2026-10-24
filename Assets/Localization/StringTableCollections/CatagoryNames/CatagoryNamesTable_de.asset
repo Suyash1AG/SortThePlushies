@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: CatagoryNamesTable_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: c1f1d7049a76f914f9e2ce8b98e0ad92, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 55811690496
+    m_Localized: Produzieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993664
+    m_Localized: Lebensmittel & Essen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993665
+    m_Localized: Landwirtschaft & Haushalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993666
+    m_Localized: "V\xF6gel und Gefl\xFCgel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993667
+    m_Localized: Wassertiere & Reptilien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993668
+    m_Localized: Monster und Mythen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993669
+    m_Localized: "Wald & Geh\xF6lz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187968
+    m_Localized: Safari, Dschungel & Exoten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187969
+    m_Localized: Umfeld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187970
+    m_Localized: Kissen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187971
+    m_Localized: Alternativ produzieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187972
+    m_Localized: Lebensmittel & Alternativen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187973
+    m_Localized: Landwirtschaft & Haushalt Alternative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187974
+    m_Localized: "V\xF6gel & Gefl\xFCgel Alt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187975
+    m_Localized: Wassertiere & Reptilien Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187976
+    m_Localized: Monster & Mythische Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187977
+    m_Localized: "Wald & Geh\xF6lz Alt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187978
+    m_Localized: Safari, Dschungel & Exoten Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187979
+    m_Localized: Umwelt Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187980
+    m_Localized: Kissen Alt
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

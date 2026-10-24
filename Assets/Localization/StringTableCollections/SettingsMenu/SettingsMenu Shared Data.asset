@@ -1,0 +1,192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: SettingsMenu Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: SettingsMenu
+  m_TableCollectionNameGuidString: d0ed4bf072ce4c94996fc66c1d006389
+  m_Entries:
+  - m_Id: 34521403392
+    m_Key: Pause_Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095168
+    m_Key: Pause_SaveGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095169
+    m_Key: Pause_RespawnPlushies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095170
+    m_Key: Pause_Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095171
+    m_Key: Pause_ResetGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095172
+    m_Key: Settings_UI_Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095173
+    m_Key: Settings_UI_Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095174
+    m_Key: Settings_UI_Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095175
+    m_Key: Settings_UI_Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095176
+    m_Key: Settings_UI_Exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095177
+    m_Key: Settings_UI_Apply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095178
+    m_Key: Settings_Tab_Gameplay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095179
+    m_Key: Settings_Tab_Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095180
+    m_Key: Settings_Tab_Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095181
+    m_Key: Settings_Tab_Graphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095182
+    m_Key: Settings_Gameplay_MouseSensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095183
+    m_Key: Settings_Gameplay_ToggleSprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095184
+    m_Key: Settings_Gameplay_ToggleCrouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095185
+    m_Key: Settings_Gameplay_InvertX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095186
+    m_Key: Settings_Gameplay_InvertY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095187
+    m_Key: Settings_Audio_Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095188
+    m_Key: Settings_Audio_Environment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095189
+    m_Key: Settings_Audio_UI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095190
+    m_Key: Settings_Audio_Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095191
+    m_Key: Settings_Controls_Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095192
+    m_Key: Settings_Controls_Look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095193
+    m_Key: Settings_Controls_Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095194
+    m_Key: Settings_Controls_Crouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095195
+    m_Key: Settings_Controls_Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095196
+    m_Key: Settings_Controls_GrabPlaceInteract
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095197
+    m_Key: Settings_Controls_ThrowTake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095198
+    m_Key: Settings_Controls_CycleItems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095199
+    m_Key: Settings_Controls_Abilities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095200
+    m_Key: Settings_Controls_Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095201
+    m_Key: Settings_Graphics_Quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095202
+    m_Key: Settings_Graphics_Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095203
+    m_Key: Settings_Graphics_Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095204
+    m_Key: Settings_Graphics_VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095205
+    m_Key: Graphics_Option_QualityGPUOC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095206
+    m_Key: Graphics_Option_PerformanceGPUOC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095207
+    m_Key: Graphics_Option_Performance
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3986462483393282152
+  references:
+    version: 2
+    RefIds:
+    - rid: 3986462483393282152
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1792860215477

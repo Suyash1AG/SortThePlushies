@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-Indonesian (id)
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-String-Tables-Indonesian (id)
+  m_GUID: 43a6d7885c8a89542a66e1e8a35fe14f
+  m_SerializeEntries:
+  - m_GUID: 44a9cebb9b20a604988df4a21619593c
+    m_Address: BuffDescriptions_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b36c9cdfc6a0294b89a8f52bb62c7b5
+    m_Address: UpgradeDescriptions_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8519038bea0e4ff47b236dc71c8fca0d
+    m_Address: ItemNamesTable_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e706a62e0d4d1c2408036ee664ca3026
+    m_Address: CatagoryNamesTable_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f371ed049d9a2bf4887e269bafa8c87d
+    m_Address: SettingsMenu_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 5c06cfa9b058c84409d91803d39be284, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 317572dfaef883341846279a8a034a9d, type: 2}
+    - {fileID: 11400000, guid: c181292d04c902d449c387d872567026, type: 2}
+    - {fileID: 11400000, guid: 65bc8b562f9102543942a44651178965, type: 2}

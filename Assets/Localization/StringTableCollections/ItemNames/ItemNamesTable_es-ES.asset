@@ -1,0 +1,823 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: ItemNamesTable_es-ES
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es-ES
+  m_SharedData: {fileID: 11400000, guid: 9f8f4484210f1d64ba1678ed741bd899, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 42590047227904
+    m_Localized: Palta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590047227905
+    m_Localized: Remolacha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590047227906
+    m_Localized: Repollo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590047227907
+    m_Localized: Zanahoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590047227908
+    m_Localized: Pepino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422208
+    m_Localized: Berenjena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422209
+    m_Localized: "mandar\xEDn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422210
+    m_Localized: Papa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422211
+    m_Localized: Calabaza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422212
+    m_Localized: "R\xE1bano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422213
+    m_Localized: Pan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422214
+    m_Localized: Galleta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422215
+    m_Localized: Slim Cookie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422216
+    m_Localized: Cuerno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422217
+    m_Localized: Bola de masa hervida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422218
+    m_Localized: Huevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422219
+    m_Localized: "Jam\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422220
+    m_Localized: Malvavisco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422221
+    m_Localized: "Pi\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422222
+    m_Localized: "S\xE1ndwich"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422223
+    m_Localized: Toro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422224
+    m_Localized: Conejito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422225
+    m_Localized: Conejito mentiroso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422226
+    m_Localized: Fat Bunny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422227
+    m_Localized: Perrito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422228
+    m_Localized: Fornido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422229
+    m_Localized: Gatito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422230
+    m_Localized: Cerdito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422231
+    m_Localized: Poni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422232
+    m_Localized: Gallo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422233
+    m_Localized: "Ping\xFCino beb\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422234
+    m_Localized: Pollo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422235
+    m_Localized: Pato mentiroso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422236
+    m_Localized: Pato sentado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422237
+    m_Localized: Patito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422238
+    m_Localized: Patito Grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422239
+    m_Localized: Flamenco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422240
+    m_Localized: "B\xFAho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422241
+    m_Localized: "Pel\xEDcano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422242
+    m_Localized: Gaviota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422243
+    m_Localized: Cangrejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422244
+    m_Localized: Pez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422245
+    m_Localized: Rana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422246
+    m_Localized: Rana gorda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422247
+    m_Localized: Rana Monstruosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422248
+    m_Localized: pez globo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422249
+    m_Localized: Sad Fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422250
+    m_Localized: Cachorro de foca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422251
+    m_Localized: "Camar\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422252
+    m_Localized: Tortuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422253
+    m_Localized: Extranjero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422254
+    m_Localized: "Beb\xE9 drag\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422255
+    m_Localized: Demonio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422256
+    m_Localized: Slim Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422257
+    m_Localized: "Buen drag\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422258
+    m_Localized: Bad Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422259
+    m_Localized: Fantasma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810816
+    m_Localized: Monstruo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810817
+    m_Localized: Ojo Monstruoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810818
+    m_Localized: Triceratops
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810819
+    m_Localized: Oso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810820
+    m_Localized: Oso Grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810821
+    m_Localized: Castor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810822
+    m_Localized: Zorro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810823
+    m_Localized: Erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810824
+    m_Localized: Alce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810825
+    m_Localized: "Rat\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810826
+    m_Localized: Big Mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810827
+    m_Localized: Mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810828
+    m_Localized: Red Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810829
+    m_Localized: Capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810830
+    m_Localized: "Camale\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810831
+    m_Localized: Elefante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810832
+    m_Localized: "Elefante peque\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810833
+    m_Localized: Jirafa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810834
+    m_Localized: Coala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810835
+    m_Localized: Mono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810836
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810837
+    m_Localized: Ornitorrinco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810838
+    m_Localized: Oso polar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810839
+    m_Localized: Bellota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810840
+    m_Localized: Abeja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810841
+    m_Localized: Baya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810842
+    m_Localized: Cactus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810843
+    m_Localized: Nube oscura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810844
+    m_Localized: Nube de luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005120
+    m_Localized: "Champi\xF1\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005121
+    m_Localized: Estrella
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005122
+    m_Localized: Seta venenosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005123
+    m_Localized: "Toc\xF3n de \xE1rbol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005124
+    m_Localized: Almohada de criatura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005125
+    m_Localized: "Almohada de pl\xE1tano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005126
+    m_Localized: Almohada de pollito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005127
+    m_Localized: Almohada de payaso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005128
+    m_Localized: Almohada de mono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005129
+    m_Localized: Almohada de oso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005130
+    m_Localized: "Almohada para p\xE1jaros"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005131
+    m_Localized: Almohada para perros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005132
+    m_Localized: Almohada Husky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005133
+    m_Localized: "Almohada de pi\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005134
+    m_Localized: Aguacate Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005135
+    m_Localized: Remolacha Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005136
+    m_Localized: Cabbage Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005137
+    m_Localized: Carrot Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005138
+    m_Localized: Pepino Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005139
+    m_Localized: Berenjena Alternativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005140
+    m_Localized: "Mandar\xEDn Alt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005141
+    m_Localized: Potato Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005142
+    m_Localized: Calabaza Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005143
+    m_Localized: Radish Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005144
+    m_Localized: Bread Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199424
+    m_Localized: Cookie Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199425
+    m_Localized: Slim Cookie Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199426
+    m_Localized: Croissant Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199427
+    m_Localized: Dumpling Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199428
+    m_Localized: Egg Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199429
+    m_Localized: Ham Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199430
+    m_Localized: Marshmallow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199431
+    m_Localized: "Pi\xF1a Alternativa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199432
+    m_Localized: "S\xE1ndwich Alternativo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199433
+    m_Localized: Bull Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199434
+    m_Localized: Bunny Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199435
+    m_Localized: Conejito mentiroso alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199436
+    m_Localized: Fat Bunny Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199437
+    m_Localized: Doggy Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199438
+    m_Localized: Husky Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199439
+    m_Localized: Kitten Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199440
+    m_Localized: Piglet Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199441
+    m_Localized: Pony Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199442
+    m_Localized: Gallo Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199443
+    m_Localized: Baby Penguin Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199444
+    m_Localized: Pollo Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199445
+    m_Localized: Pato mentiroso Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199446
+    m_Localized: Sitting Duck Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199447
+    m_Localized: Patito Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199448
+    m_Localized: Big Duckling Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199449
+    m_Localized: Flamingo Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199450
+    m_Localized: Owl Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199451
+    m_Localized: Pelican Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393728
+    m_Localized: Gaviota Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393729
+    m_Localized: Crab Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393730
+    m_Localized: Pescado Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393731
+    m_Localized: Frog Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393732
+    m_Localized: Fat Frog Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393733
+    m_Localized: Monster Frog Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393734
+    m_Localized: Pez globo Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393735
+    m_Localized: Sad Fish Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393736
+    m_Localized: Cachorro de foca alternativo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393737
+    m_Localized: Camarones Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393738
+    m_Localized: Turtle Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393739
+    m_Localized: Alien Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393740
+    m_Localized: Baby Dragon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393741
+    m_Localized: Devil Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393742
+    m_Localized: Slim Dragon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393743
+    m_Localized: Good Dragon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393744
+    m_Localized: Bad Dragon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393745
+    m_Localized: Ghost Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393746
+    m_Localized: Monster Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393747
+    m_Localized: Monster Eye Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393748
+    m_Localized: Triceratops Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393749
+    m_Localized: Oso Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393750
+    m_Localized: Gran Oso Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393751
+    m_Localized: Beaver Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393752
+    m_Localized: Fox Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393753
+    m_Localized: Hedgehog Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393754
+    m_Localized: Alce Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393755
+    m_Localized: Mouse Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588032
+    m_Localized: Big Mouse Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588033
+    m_Localized: Mapache Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588034
+    m_Localized: Red Panda Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588035
+    m_Localized: Capibara Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588036
+    m_Localized: "Camale\xF3n Alt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588037
+    m_Localized: Elefante Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588038
+    m_Localized: "Peque\xF1o Elefante Alt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588039
+    m_Localized: Giraffe Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588040
+    m_Localized: Koala Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588041
+    m_Localized: Monkey Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588042
+    m_Localized: Panda Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588043
+    m_Localized: Platypus Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588044
+    m_Localized: Polar Bear Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588045
+    m_Localized: Acorn Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588046
+    m_Localized: Bee Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588047
+    m_Localized: Berry Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588048
+    m_Localized: Cactus Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588049
+    m_Localized: Dark Cloud Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588050
+    m_Localized: Light Cloud Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588051
+    m_Localized: Mushroom Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588052
+    m_Localized: Star Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588053
+    m_Localized: Toadstool Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588054
+    m_Localized: "Toc\xF3n de \xE1rbol Alt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588055
+    m_Localized: Criatura Almohada Alternativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782336
+    m_Localized: "Almohada de pl\xE1tano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782337
+    m_Localized: Chick Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782338
+    m_Localized: Clown Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782339
+    m_Localized: Monkey Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782340
+    m_Localized: Bear Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782341
+    m_Localized: Bird Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782342
+    m_Localized: Dog Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782343
+    m_Localized: Husky Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782344
+    m_Localized: "Almohada de pi\xF1a alternativa"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UpgradeDescriptions_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: b1ccbe7b6d0d3874caca499249ebf221, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 140037509120
+    m_Localized: Sprint freischalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115456
+    m_Localized: "Inventarkapazit\xE4t erh\xF6hen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115457
+    m_Localized: "Gr\xF6\xDFere Reichweite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115458
+    m_Localized: Wirf den Gegenstand auf das passende Regal, um ihn automatisch zu sortieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115459
+    m_Localized: "Hebt alle Pl\xFCschtiere hervor, die dem Pl\xFCschtier in der Hand entsprechen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115460
+    m_Localized: "Sammelt automatisch Gegenst\xE4nde, die dem Typ in der Hand entsprechen, bis das Inventar voll ist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115461
+    m_Localized: "Klebt bis zu 5 der n\xE4chsten passenden Gegenst\xE4nde an und packt sie ins Inventar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115462
+    m_Localized: "Hebt alle Regale hervor, die den Pl\xFCschtier-Typ in der Hand akzeptieren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115463
+    m_Localized: "Als die Katze sieht, dass ihre Freundin ihretwegen festsitzt, sie hilft beim Sortieren der Pl\xFCschtiere"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115464
+    m_Localized: "F\xFCttere die Katze, um die Abklingzeit zwischen jeder Pl\xFCschtier-Sortierrunde zu verringern"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

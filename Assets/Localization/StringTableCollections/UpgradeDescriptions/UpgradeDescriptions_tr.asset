@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UpgradeDescriptions_tr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: tr
+  m_SharedData: {fileID: 11400000, guid: b1ccbe7b6d0d3874caca499249ebf221, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 140037509120
+    m_Localized: "Depar\u0131 a\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115456
+    m_Localized: "Envanter kapasitesini art\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115457
+    m_Localized: Daha uzun menzil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115458
+    m_Localized: "\xD6\u011Feyi otomatik s\u0131ralamak i\xE7in e\u015Fle\u015Fen rafa at\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115459
+    m_Localized: "Eldeki pelu\u015F t\xFCr\xFCyle e\u015Fle\u015Fen t\xFCm pelu\u015Flar\u0131 vurgular."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115460
+    m_Localized: "Envanter dolana kadar eldeki \xF6\u011Fe t\xFCr\xFCyle e\u015Fle\u015Fen \xF6\u011Feleri otomatik toplar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115461
+    m_Localized: "Hedeftekiyle e\u015Fle\u015Fen en yak\u0131n 5 \xF6\u011Feyi yap\u0131\u015Ft\u0131r\u0131r ve envantere atar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115462
+    m_Localized: "Eldeki pelu\u015F t\xFCr\xFCn\xFC kabul eden t\xFCm raflar\u0131 vurgular"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115463
+    m_Localized: "Arkada\u015F\u0131n\u0131n onun y\xFCz\xFCnden s\u0131k\u0131\u015Ft\u0131\u011F\u0131n\u0131 g\xF6ren kedi, pelu\u015Flar\u0131 s\u0131ralamaya yard\u0131m eder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115464
+    m_Localized: "Her pelu\u015F topla-ve-s\u0131rala turu aras\u0131ndaki bekleme s\xFCresini azaltmak i\xE7in kediyi besleyin"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

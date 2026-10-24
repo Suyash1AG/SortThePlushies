@@ -1,5 +1,6 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 [RequireComponent(typeof(BoxCollider))]
 public class ShelfRow : MonoBehaviour, IInteractable
@@ -359,7 +360,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         {
             nameplateRenderer.gameObject.SetActive(true);
         }
-        nameplateText.text = PlacedItems[0].data.itemName;
+        nameplateText.text = LocalizationSettings.StringDatabase.GetLocalizedString("ItemNamesTable", PlacedItems[0].data.itemName);
 
         // 3. Evaluate State and fetch materials from GameManager
         bool isCorrectType = parentShelf != null &&

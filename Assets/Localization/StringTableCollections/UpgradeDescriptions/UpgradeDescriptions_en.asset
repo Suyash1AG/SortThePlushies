@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UpgradeDescriptions_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: b1ccbe7b6d0d3874caca499249ebf221, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 140037509120
+    m_Localized: Unlock sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115456
+    m_Localized: Increase inventory capacity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115457
+    m_Localized: Longer reach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115458
+    m_Localized: Throw item on matching shelf to auto sort them
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115459
+    m_Localized: Highlights all plushies matching the plushie type in hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115460
+    m_Localized: Auto collects items matching the type of item in hand until inventory is full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115461
+    m_Localized: Stick upto 5 nearest items matching the one at aim and zip them into inventory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115462
+    m_Localized: Highlights all shelves that accepts the plushie type in hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115463
+    m_Localized: Watching her friend stuck because of her, the cat helps sort plushies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140180115464
+    m_Localized: Feed the cat to decrease the cooldown between each plushie pick-n-sort round
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

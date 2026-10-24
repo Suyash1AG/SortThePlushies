@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: SettingsMenu_pl
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: d0ed4bf072ce4c94996fc66c1d006389, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 34521403392
+    m_Localized: "Wzn\xF3w"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095168
+    m_Localized: "Zapisz Gr\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095169
+    m_Localized: Zrespawnuj Pluszaki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095170
+    m_Localized: Ustawienia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095171
+    m_Localized: "Zresetuj Gr\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095172
+    m_Localized: "Strona G\u0142\xF3wna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095173
+    m_Localized: Graj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095174
+    m_Localized: Anuluj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095175
+    m_Localized: "Potwierd\u017A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095176
+    m_Localized: "Wyjd\u017A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095177
+    m_Localized: Zastosuj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095178
+    m_Localized: Rozgrywka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095179
+    m_Localized: "D\u017Awi\u0119k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095180
+    m_Localized: Sterowanie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095181
+    m_Localized: Grafika
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095182
+    m_Localized: "Czu\u0142o\u015B\u0107 Myszy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095183
+    m_Localized: "Prze\u0142\u0105cz Sprint"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095184
+    m_Localized: "Prze\u0142\u0105cz Kucanie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095185
+    m_Localized: "Odwr\xF3\u0107 X"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095186
+    m_Localized: "Odwr\xF3\u0107 Y"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095187
+    m_Localized: "G\u0142\xF3wny"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095188
+    m_Localized: Otoczenie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095189
+    m_Localized: Interfejs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095190
+    m_Localized: Muzyka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095191
+    m_Localized: Ruch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095192
+    m_Localized: "Rozgl\u0105danie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095193
+    m_Localized: Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095194
+    m_Localized: Kucanie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095195
+    m_Localized: Skok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095196
+    m_Localized: "Chwy\u0107/Po\u0142\xF3\u017C/Interakcja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095197
+    m_Localized: "Rzu\u0107/We\u017A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095198
+    m_Localized: "Prze\u0142\u0105czaj Przedmioty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095199
+    m_Localized: "Umiej\u0119tno\u015Bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095200
+    m_Localized: Pauza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095201
+    m_Localized: "Jako\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095202
+    m_Localized: "Rozdzielczo\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095203
+    m_Localized: "Pe\u0142ny Ekran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095204
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095205
+    m_Localized: "Jako\u015B\u0107 (GPU OC)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095206
+    m_Localized: "Wydajno\u015B\u0107 (GPU OC)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095207
+    m_Localized: "Wydajno\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

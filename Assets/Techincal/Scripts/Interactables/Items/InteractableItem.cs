@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 public class InteractableItem : MonoBehaviour, IInteractable
 {
@@ -142,7 +143,11 @@ public class InteractableItem : MonoBehaviour, IInteractable
     }
 
     public void Interact() { }
-    public string GetInteractionPrompt() => $"Grab {data.itemName}";
+    public string GetInteractionPrompt()
+    {
+        string localizedName = LocalizationSettings.StringDatabase.GetLocalizedString("ItemNamesTable", data.itemName);
+        return $"Grab {localizedName}";
+    }
     public void OnHoverEnter()
     {
         if (itemRenderer != null && hoverLayer != -1)

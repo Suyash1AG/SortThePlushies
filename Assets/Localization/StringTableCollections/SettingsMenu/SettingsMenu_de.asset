@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: SettingsMenu_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: d0ed4bf072ce4c94996fc66c1d006389, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 34521403392
+    m_Localized: Fortsetzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095168
+    m_Localized: Spiel Speichern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095169
+    m_Localized: "Pl\xFCschtiere Respawnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095170
+    m_Localized: Einstellungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095171
+    m_Localized: "Spiel Zur\xFCcksetzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095172
+    m_Localized: Startseite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095173
+    m_Localized: Spielen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095174
+    m_Localized: Abbrechen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095175
+    m_Localized: "Best\xE4tigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095176
+    m_Localized: Beenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095177
+    m_Localized: Anwenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095178
+    m_Localized: Spielablauf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095179
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095180
+    m_Localized: Steuerung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095181
+    m_Localized: Grafik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095182
+    m_Localized: Mausempfindlichkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095183
+    m_Localized: Sprint Umschalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095184
+    m_Localized: Ducken Umschalten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095185
+    m_Localized: X Umkehren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095186
+    m_Localized: Y Umkehren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095187
+    m_Localized: Gesamt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095188
+    m_Localized: Umgebung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095189
+    m_Localized: "Benutzeroberfl\xE4che"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095190
+    m_Localized: Musik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095191
+    m_Localized: Bewegen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095192
+    m_Localized: Umsehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095193
+    m_Localized: Sprinten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095194
+    m_Localized: Ducken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095195
+    m_Localized: Springen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095196
+    m_Localized: Greifen/Platzieren/Interagieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095197
+    m_Localized: Werfen/Nehmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095198
+    m_Localized: "Gegenst\xE4nde Durchschalten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095199
+    m_Localized: "F\xE4higkeiten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095200
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095201
+    m_Localized: "Qualit\xE4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095202
+    m_Localized: "Aufl\xF6sung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095203
+    m_Localized: Vollbild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095204
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095205
+    m_Localized: "Qualit\xE4t (GPU OC)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095206
+    m_Localized: Leistung (GPU OC)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095207
+    m_Localized: Leistung
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

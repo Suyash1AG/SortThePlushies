@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: CatagoryNamesTable_it
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: c1f1d7049a76f914f9e2ce8b98e0ad92, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 55811690496
+    m_Localized: Produrre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993664
+    m_Localized: Generi alimentari e prodotti alimentari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993665
+    m_Localized: Agricoltura e prodotti domestici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993666
+    m_Localized: Uccelli e pollame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993667
+    m_Localized: Acquatici e rettili
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993668
+    m_Localized: Mostri e creature mitologiche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993669
+    m_Localized: Foresta e bosco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187968
+    m_Localized: Safari, giungla ed esotici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187969
+    m_Localized: Ambiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187970
+    m_Localized: Cuscini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187971
+    m_Localized: Produci Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187972
+    m_Localized: Generi alimentari e alternative alimentari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187973
+    m_Localized: Agricoltura e domestica alternativa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187974
+    m_Localized: Uccelli e pollame Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187975
+    m_Localized: Acquatico e Rettili Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187976
+    m_Localized: Mostri e miti alternativi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187977
+    m_Localized: Foresta e bosco Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187978
+    m_Localized: Safari, giungla ed esotici Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187979
+    m_Localized: Ambienti Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187980
+    m_Localized: Cuscini Alt
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

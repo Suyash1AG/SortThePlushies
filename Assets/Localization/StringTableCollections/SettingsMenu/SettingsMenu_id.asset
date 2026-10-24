@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: SettingsMenu_id
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: id
+  m_SharedData: {fileID: 11400000, guid: d0ed4bf072ce4c94996fc66c1d006389, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 34521403392
+    m_Localized: Lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095168
+    m_Localized: Simpan Permainan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095169
+    m_Localized: Munculkan Kembali Boneka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095170
+    m_Localized: Pengaturan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095171
+    m_Localized: Atur Ulang Permainan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095172
+    m_Localized: Beranda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095173
+    m_Localized: Main
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095174
+    m_Localized: Batal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095175
+    m_Localized: Konfirmasi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095176
+    m_Localized: Keluar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095177
+    m_Localized: Terapkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095178
+    m_Localized: Aspek Gim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095179
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095180
+    m_Localized: Kontrol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095181
+    m_Localized: Grafis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095182
+    m_Localized: Sensitivitas Mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095183
+    m_Localized: Alihkan Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095184
+    m_Localized: Alihkan Jongkok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095185
+    m_Localized: Balikkan X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095186
+    m_Localized: Balikkan Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095187
+    m_Localized: Utama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095188
+    m_Localized: Lingkungan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095189
+    m_Localized: Antarmuka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095190
+    m_Localized: Musik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095191
+    m_Localized: Gerak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095192
+    m_Localized: Lihat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095193
+    m_Localized: Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095194
+    m_Localized: Jongkok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095195
+    m_Localized: Lompat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095196
+    m_Localized: Ambil/Letakkan/Interaksi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095197
+    m_Localized: Lempar/Ambil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095198
+    m_Localized: Siklus Item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095199
+    m_Localized: Kemampuan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095200
+    m_Localized: Jeda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095201
+    m_Localized: Kualitas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095202
+    m_Localized: Resolusi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095203
+    m_Localized: Layar Penuh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095204
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095205
+    m_Localized: Kualitas (GPU OC)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095206
+    m_Localized: Performa (GPU OC)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34601095207
+    m_Localized: Performa
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

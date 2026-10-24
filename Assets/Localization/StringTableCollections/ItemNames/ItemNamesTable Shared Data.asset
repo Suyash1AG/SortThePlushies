@@ -1,0 +1,828 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: ItemNamesTable Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: ItemNamesTable
+  m_TableCollectionNameGuidString: 9f8f4484210f1d64ba1678ed741bd899
+  m_Entries:
+  - m_Id: 42590047227904
+    m_Key: Avocado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590047227905
+    m_Key: Beet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590047227906
+    m_Key: Cabbage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590047227907
+    m_Key: Carrot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590047227908
+    m_Key: Cucumber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422208
+    m_Key: Eggplant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422209
+    m_Key: Mandarin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422210
+    m_Key: Potato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422211
+    m_Key: Pumpkin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422212
+    m_Key: Radish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422213
+    m_Key: Bread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422214
+    m_Key: Cookie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422215
+    m_Key: Slim Cookie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422216
+    m_Key: Croissant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422217
+    m_Key: Dumpling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422218
+    m_Key: Egg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422219
+    m_Key: Ham
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422220
+    m_Key: Marshmallow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422221
+    m_Key: Pineapple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422222
+    m_Key: Sandwich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422223
+    m_Key: Bull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422224
+    m_Key: Bunny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422225
+    m_Key: Lying Bunny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422226
+    m_Key: Fat Bunny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422227
+    m_Key: Doggy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422228
+    m_Key: Husky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422229
+    m_Key: Kitten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422230
+    m_Key: Piglet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422231
+    m_Key: Pony
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422232
+    m_Key: Rooster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422233
+    m_Key: Baby Penguin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422234
+    m_Key: Chicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422235
+    m_Key: Lying Duck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422236
+    m_Key: Sitting Duck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422237
+    m_Key: Little Duckling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422238
+    m_Key: Big Duckling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422239
+    m_Key: Flamingo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422240
+    m_Key: Owl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422241
+    m_Key: Pelican
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422242
+    m_Key: Seagull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422243
+    m_Key: Crab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422244
+    m_Key: Fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422245
+    m_Key: Frog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422246
+    m_Key: Fat Frog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422247
+    m_Key: Monster Frog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422248
+    m_Key: Pufferfish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422249
+    m_Key: Sad Fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422250
+    m_Key: Seal Pup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422251
+    m_Key: Shrimp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422252
+    m_Key: Turtle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422253
+    m_Key: Alien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422254
+    m_Key: Baby Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422255
+    m_Key: Devil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422256
+    m_Key: Slim Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422257
+    m_Key: Good Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422258
+    m_Key: Bad Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590051422259
+    m_Key: Ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810816
+    m_Key: Monster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810817
+    m_Key: Monster Eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810818
+    m_Key: Triceratops
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810819
+    m_Key: Bear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810820
+    m_Key: Big Bear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810821
+    m_Key: Beaver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810822
+    m_Key: Fox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810823
+    m_Key: Hedgehog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810824
+    m_Key: Moose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810825
+    m_Key: Mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810826
+    m_Key: Big Mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810827
+    m_Key: Raccoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810828
+    m_Key: Red Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810829
+    m_Key: Capybara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810830
+    m_Key: Chameleon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810831
+    m_Key: Elephant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810832
+    m_Key: Little Elephant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810833
+    m_Key: Giraffe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810834
+    m_Key: Koala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810835
+    m_Key: Monkey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810836
+    m_Key: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810837
+    m_Key: Platypus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810838
+    m_Key: Polar Bear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810839
+    m_Key: Acorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810840
+    m_Key: Bee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810841
+    m_Key: Berry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810842
+    m_Key: Cactus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810843
+    m_Key: Dark Cloud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590059810844
+    m_Key: Light Cloud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005120
+    m_Key: Mushroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005121
+    m_Key: Star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005122
+    m_Key: Toadstool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005123
+    m_Key: Tree Stump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005124
+    m_Key: Creature Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005125
+    m_Key: Banana Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005126
+    m_Key: Chick Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005127
+    m_Key: Clown Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005128
+    m_Key: Monkey Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005129
+    m_Key: Bear Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005130
+    m_Key: Bird Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005131
+    m_Key: Dog Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005132
+    m_Key: Husky Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005133
+    m_Key: Pineapple Pillow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005134
+    m_Key: Avocado Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005135
+    m_Key: Beet Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005136
+    m_Key: Cabbage Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005137
+    m_Key: Carrot Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005138
+    m_Key: Cucumber Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005139
+    m_Key: Eggplant Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005140
+    m_Key: Mandarin Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005141
+    m_Key: Potato Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005142
+    m_Key: Pumpkin Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005143
+    m_Key: Radish Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590064005144
+    m_Key: Bread Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199424
+    m_Key: Cookie Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199425
+    m_Key: Slim Cookie Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199426
+    m_Key: Croissant Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199427
+    m_Key: Dumpling Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199428
+    m_Key: Egg Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199429
+    m_Key: Ham Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199430
+    m_Key: Marshmallow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199431
+    m_Key: Pineapple Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199432
+    m_Key: Sandwich Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199433
+    m_Key: Bull Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199434
+    m_Key: Bunny Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199435
+    m_Key: Lying Bunny Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199436
+    m_Key: Fat Bunny Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199437
+    m_Key: Doggy Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199438
+    m_Key: Husky Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199439
+    m_Key: Kitten Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199440
+    m_Key: Piglet Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199441
+    m_Key: Pony Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199442
+    m_Key: Rooster Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199443
+    m_Key: Baby Penguin Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199444
+    m_Key: Chicken Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199445
+    m_Key: Lying Duck Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199446
+    m_Key: Sitting Duck Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199447
+    m_Key: Little Duckling Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199448
+    m_Key: Big Duckling Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199449
+    m_Key: Flamingo Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199450
+    m_Key: Owl Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590068199451
+    m_Key: Pelican Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393728
+    m_Key: Seagull Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393729
+    m_Key: Crab Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393730
+    m_Key: Fish Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393731
+    m_Key: Frog Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393732
+    m_Key: Fat Frog Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393733
+    m_Key: Monster Frog Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393734
+    m_Key: Pufferfish Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393735
+    m_Key: Sad Fish Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393736
+    m_Key: Seal Pup Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393737
+    m_Key: Shrimp Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393738
+    m_Key: Turtle Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393739
+    m_Key: Alien Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393740
+    m_Key: Baby Dragon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393741
+    m_Key: Devil Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393742
+    m_Key: Slim Dragon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393743
+    m_Key: Good Dragon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393744
+    m_Key: Bad Dragon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393745
+    m_Key: Ghost Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393746
+    m_Key: Monster Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393747
+    m_Key: Monster Eye Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393748
+    m_Key: Triceratops Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393749
+    m_Key: Bear Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393750
+    m_Key: Big Bear Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393751
+    m_Key: Beaver Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393752
+    m_Key: Fox Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393753
+    m_Key: Hedgehog Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393754
+    m_Key: Moose Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590072393755
+    m_Key: Mouse Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588032
+    m_Key: Big Mouse Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588033
+    m_Key: Raccoon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588034
+    m_Key: Red Panda Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588035
+    m_Key: Capybara Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588036
+    m_Key: Chameleon Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588037
+    m_Key: Elephant Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588038
+    m_Key: Little Elephant Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588039
+    m_Key: Giraffe Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588040
+    m_Key: Koala Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588041
+    m_Key: Monkey Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588042
+    m_Key: Panda Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588043
+    m_Key: Platypus Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588044
+    m_Key: Polar Bear Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588045
+    m_Key: Acorn Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588046
+    m_Key: Bee Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588047
+    m_Key: Berry Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588048
+    m_Key: Cactus Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588049
+    m_Key: Dark Cloud Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588050
+    m_Key: Light Cloud Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588051
+    m_Key: Mushroom Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588052
+    m_Key: Star Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588053
+    m_Key: Toadstool Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588054
+    m_Key: Tree Stump Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590076588055
+    m_Key: Creature Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782336
+    m_Key: Banana Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782337
+    m_Key: Chick Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782338
+    m_Key: Clown Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782339
+    m_Key: Monkey Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782340
+    m_Key: Bear Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782341
+    m_Key: Bird Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782342
+    m_Key: Dog Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782343
+    m_Key: Husky Pillow Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42590080782344
+    m_Key: Pineapple Pillow Alt
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3986462475873943784
+  references:
+    version: 2
+    RefIds:
+    - rid: 3986462475873943784
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1792834884495

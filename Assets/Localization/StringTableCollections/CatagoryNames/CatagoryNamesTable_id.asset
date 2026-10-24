@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: CatagoryNamesTable_id
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: id
+  m_SharedData: {fileID: 11400000, guid: c1f1d7049a76f914f9e2ce8b98e0ad92, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 55811690496
+    m_Localized: Menghasilkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993664
+    m_Localized: Bahan Makanan & Makanan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993665
+    m_Localized: Pertanian & Domestik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993666
+    m_Localized: Burung & Unggas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993667
+    m_Localized: Hewan Air & Reptil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993668
+    m_Localized: Monster & Makhluk Mitologi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993669
+    m_Localized: Hutan & Lahan Hutan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187968
+    m_Localized: Safari, Hutan & Hewan Eksotis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187969
+    m_Localized: Lingkungan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187970
+    m_Localized: Bantal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187971
+    m_Localized: Produksi Alternatif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187972
+    m_Localized: Bahan Makanan & Alternatif Makanan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187973
+    m_Localized: Alternatif Pertanian & Domestik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187974
+    m_Localized: Burung & Unggas Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187975
+    m_Localized: Akuatik & Reptil Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187976
+    m_Localized: Monster & Makhluk Mitos Alternatif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187977
+    m_Localized: Hutan & Lahan Hutan Alternatif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187978
+    m_Localized: Safari, Hutan & Eksotis Alternatif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187979
+    m_Localized: Lingkungan Alternatif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187980
+    m_Localized: Bantal Alternatif
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

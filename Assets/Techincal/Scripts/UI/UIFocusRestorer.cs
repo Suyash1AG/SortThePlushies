@@ -13,12 +13,16 @@ public class UIFocusRestorer : MonoBehaviour
     [Header("Upgrade Canvas")]
     [SerializeField] private GameObject upgradeSelectedButton, upgradeCanvas;
 
+    [Header("Buff Canvas")]
+    [SerializeField] private GameObject buffSelectedButton, buffCanvas;
+
     private void Start()
     {
         // Subscribe to the event from your tracker
         if (InputDeviceTracker.Instance != null) InputDeviceTracker.Instance.OnDeviceChanged += HandleDeviceChanged;
         if (UpgradeUIManager.Instance != null) UpgradeUIManager.Instance.OnMenuOpen += SetFocus;
         if (MusicManager.Instance != null) MusicManager.Instance.OnMenuOpen += SetFocus;
+        if (BuffUIManager.Instance != null) BuffUIManager.Instance.OnMenuOpen += SetFocus;
         if (GameManager.Instance != null) GameManager.Instance.OnPauseStateChanged += OnPause;
     }
 
@@ -28,6 +32,7 @@ public class UIFocusRestorer : MonoBehaviour
         if (InputDeviceTracker.Instance != null) InputDeviceTracker.Instance.OnDeviceChanged -= HandleDeviceChanged;
         if (UpgradeUIManager.Instance != null) UpgradeUIManager.Instance.OnMenuOpen -= SetFocus;
         if (MusicManager.Instance != null) MusicManager.Instance.OnMenuOpen -= SetFocus;
+        if (BuffUIManager.Instance != null) BuffUIManager.Instance.OnMenuOpen -= SetFocus;
         if (GameManager.Instance != null) GameManager.Instance.OnPauseStateChanged -= OnPause;
     }
 
@@ -62,6 +67,10 @@ public class UIFocusRestorer : MonoBehaviour
         else if (upgradeSelectedButton != null && upgradeCanvas.activeSelf)
         {
             EventSystem.current.SetSelectedGameObject(upgradeSelectedButton);
+        }
+        else if (buffSelectedButton != null && buffCanvas.activeSelf)
+        {
+            EventSystem.current.SetSelectedGameObject(buffSelectedButton);
         }
     }
 }

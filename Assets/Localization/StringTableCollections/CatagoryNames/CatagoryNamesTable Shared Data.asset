@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: CatagoryNamesTable Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: CatagoryNamesTable
+  m_TableCollectionNameGuidString: c1f1d7049a76f914f9e2ce8b98e0ad92
+  m_Entries:
+  - m_Id: 55811690496
+    m_Key: Produce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993664
+    m_Key: Groceries & Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993665
+    m_Key: Farm & Domestic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993666
+    m_Key: Birds & Fowl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993667
+    m_Key: Aquatic & Reptiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993668
+    m_Key: Monsters & Mythical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55882993669
+    m_Key: Forest & Woodland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187968
+    m_Key: Safari, Jungle & Exotics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187969
+    m_Key: Environment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187970
+    m_Key: Pillows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187971
+    m_Key: Produce Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187972
+    m_Key: Groceries & Food Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187973
+    m_Key: Farm & Domestic Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187974
+    m_Key: Birds & Fowl Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187975
+    m_Key: Aquatic & Reptiles Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187976
+    m_Key: Monsters & Mythical Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187977
+    m_Key: Forest & Woodland Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187978
+    m_Key: Safari, Jungle & Exotics Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187979
+    m_Key: Environmens Alt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55887187980
+    m_Key: Pillows Alt
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3986462480864903168
+  references:
+    version: 2
+    RefIds:
+    - rid: 3986462480864903168
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1792845208966
