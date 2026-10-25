@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: Feed the cat to decrease the cooldown between each plushie pick-n-sort round
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: Upgrade Machine
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

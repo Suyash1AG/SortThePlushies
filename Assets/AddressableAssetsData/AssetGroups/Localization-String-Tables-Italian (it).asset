@@ -15,6 +15,24 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Italian (it)
   m_GUID: 072157333b37fd24b94d706348aabb04
   m_SerializeEntries:
+  - m_GUID: 0fa8b86f98d94ed469d6e8eef1fc7abf
+    m_Address: NoteTable_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 31603c9fddca9864d95aef144f722dc7
+    m_Address: MusicTable_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 32d26ce33e92f0e4ea9ee637fcad7387
+    m_Address: ConsumableBottleTable_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4b23b6ed493988c469a719612268592e
     m_Address: CatagoryNamesTable_it
     m_ReadOnly: 1
@@ -41,6 +59,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9fbf688871b66bd4eb45f2ef68de8fe7
     m_Address: SettingsMenu_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ddb5c3f9a0c32ed4cb9bd54609af59fc
+    m_Address: InteractionPromptsTable_it
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-it

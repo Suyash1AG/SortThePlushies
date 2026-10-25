@@ -182,6 +182,14 @@ MonoBehaviour:
     m_Localized: Performa
     m_Metadata:
       m_Items: []
+  - m_Id: 136500819972096
+    m_Localized: Apakah kamu yakin ingin menghapus file simpanan? File ini tidak bisa dikembalikan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 155928135651328
+    m_Localized: Bahasa
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

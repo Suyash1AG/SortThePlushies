@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: Dai da mangiare al gatto per ridurre il tempo di ricarica tra un round di raccolta e smistamento dei peluche e l'altro
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: Macchina dei potenziamenti
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

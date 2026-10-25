@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 public class DJTable : MonoBehaviour, IInteractable
 {
@@ -33,7 +34,7 @@ public class DJTable : MonoBehaviour, IInteractable
         AudioManager.Instance.PlayUIMenuOpen();
     }
 
-    public string GetInteractionPrompt() => "Use DJ Table";
+    public string GetInteractionPrompt() => LocalizationSettings.StringDatabase.GetLocalizedString("InteractionPromptsTable", "Prompt_DJ");
     public void OnHoverEnter()
     {
         foreach (var renderer in renderers)

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 public class ShopTerminal : MonoBehaviour, IInteractable
 {
@@ -19,7 +20,7 @@ public class ShopTerminal : MonoBehaviour, IInteractable
         AudioManager.Instance.PlayUIMenuOpen();
     }
 
-    public string GetInteractionPrompt() => "Open Upgrades PC";
+    public string GetInteractionPrompt() => LocalizationSettings.StringDatabase.GetLocalizedString("InteractionPromptsTable", "Prompt_Shop");
     public void OnHoverEnter()
     {
         if (renderer != null && hoverLayer != -1) renderer.gameObject.layer = hoverLayer;

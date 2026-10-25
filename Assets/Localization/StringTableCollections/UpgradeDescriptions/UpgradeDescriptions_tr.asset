@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: "Her pelu\u015F topla-ve-s\u0131rala turu aras\u0131ndaki bekleme s\xFCresini azaltmak i\xE7in kediyi besleyin"
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: "Y\xFCkseltme Makinesi"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

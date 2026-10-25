@@ -34,6 +34,10 @@ MonoBehaviour:
     m_Localized: 60s oneindig bereik.
     m_Metadata:
       m_Items: []
+  - m_Id: 120725996490752
+    m_Localized: Buff-automaat
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -21,6 +21,30 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-pt-PT
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 394e87644fc52d7408261fe7c2cdf7ad
+    m_Address: ConsumableBottleTable_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b3a089920e85964f838d45002586262
+    m_Address: InteractionPromptsTable_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b23b494a2f97704f8a619d5661521cf
+    m_Address: MusicTable_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7fec1bcb9c886994793f0c6f991bd377
+    m_Address: NoteTable_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 804c2e707ecc0e747847641ba2040b00
     m_Address: UpgradeDescriptions_pt-PT
     m_ReadOnly: 1

@@ -31,6 +31,10 @@ MonoBehaviour:
     m_Key: Telekinesis
     m_Metadata:
       m_Items: []
+  - m_Id: 120725996490752
+    m_Key: Buff Vending Machine
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

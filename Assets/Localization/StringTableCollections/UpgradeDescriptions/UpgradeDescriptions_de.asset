@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: "F\xFCttere die Katze, um die Abklingzeit zwischen jeder Pl\xFCschtier-Sortierrunde zu verringern"
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: Upgrade-Maschine
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

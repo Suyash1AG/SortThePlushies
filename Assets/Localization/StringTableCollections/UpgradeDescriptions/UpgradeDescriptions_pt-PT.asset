@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: "Alimenta a gata para diminuir o tempo de recarga entre cada ronda de recolha e separa\xE7\xE3o de peluches"
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: "M\xE1quina de melhorias"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

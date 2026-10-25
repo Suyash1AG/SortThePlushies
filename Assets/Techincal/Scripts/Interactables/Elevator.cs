@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 public class Elevator : MonoBehaviour, IInteractable
 {
@@ -13,10 +14,7 @@ public class Elevator : MonoBehaviour, IInteractable
 
     public void Interact() => GameManager.Instance.EndCredit();
 
-    public string GetInteractionPrompt()
-    {
-        return "Use Elevator";
-    }
+    public string GetInteractionPrompt() => LocalizationSettings.StringDatabase.GetLocalizedString("InteractionPromptsTable", "Prompt_Elevator");
 
     public void OnHoverEnter() { }
 

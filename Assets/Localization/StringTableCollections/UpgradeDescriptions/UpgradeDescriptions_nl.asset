@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: Voer de kat om de afkoelperiode tussen elke sorteerronde van de knuffels te verlagen
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: Upgrademachine
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

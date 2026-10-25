@@ -15,8 +15,26 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Spanish (Spain) (es-ES)
   m_GUID: 0fc5a54c132e8bc408a717978abccde9
   m_SerializeEntries:
+  - m_GUID: 0cc0c42a447d6974088d96628d028f9a
+    m_Address: ConsumableBottleTable_es-ES
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-ES
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2ac32781657693f438e597c52b2bdd2e
     m_Address: UpgradeDescriptions_es-ES
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-ES
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a4ba1fd8b93c4f48a36a21c73d94555
+    m_Address: InteractionPromptsTable_es-ES
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-ES
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bc6123d1b1fd7846a359075744ae16a
+    m_Address: NoteTable_es-ES
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-ES
@@ -35,6 +53,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d574175f5e8e829469a80274e4a645d7
     m_Address: SettingsMenu_es-ES
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-ES
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f60fc5f2854f4d847bb2113d99953dde
+    m_Address: MusicTable_es-ES
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-ES

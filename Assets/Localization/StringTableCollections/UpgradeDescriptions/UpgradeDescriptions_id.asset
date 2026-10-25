@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: Beri makan kucing untuk mengurangi waktu jeda antara setiap putaran pengambilan dan penyortiran boneka
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: Mesin Peningkatan
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

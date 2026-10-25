@@ -182,6 +182,14 @@ MonoBehaviour:
     m_Localized: Performance
     m_Metadata:
       m_Items: []
+  - m_Id: 136500819972096
+    m_Localized: "\xCAtes-vous s\xFBr de vouloir supprimer le fichier de sauvegarde ? Il sera impossible de le r\xE9cup\xE9rer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 155928135651328
+    m_Localized: Langue
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

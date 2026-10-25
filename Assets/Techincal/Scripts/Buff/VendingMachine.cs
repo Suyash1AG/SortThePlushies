@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 public class VendingMachine : MonoBehaviour, IInteractable
 {
@@ -19,7 +20,7 @@ public class VendingMachine : MonoBehaviour, IInteractable
         if (AudioManager.Instance != null) AudioManager.Instance.PlayUIMenuOpen();
     }
 
-    public string GetInteractionPrompt() => "Use Vending Machine";
+    public string GetInteractionPrompt() => LocalizationSettings.StringDatabase.GetLocalizedString("InteractionPromptsTable", "Prompt_Vending");
 
     public void OnHoverEnter()
     {

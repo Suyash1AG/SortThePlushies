@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: NoteTable_ko
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: ko
+  m_SharedData: {fileID: 11400000, guid: 70a38d276d44cba49b305ef777305dd7, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 11297542144
+    m_Localized: "\uB3D9\uBB3C \uD55C \uB9C8\uB9AC\uAC00 \uC5B4\uB5BB\uAC8C \uC218\uCC9C \uAC1C\uC758 \uC7A5\uB09C\uAC10\uC744 \uC4F0\uB7EC\uB728\uB838\uB294\uC9C0\uB294 \uBAA8\uB974\uACA0\uC9C0\uB9CC, \uB124 \uACE0\uC591\uC774\uAC00 \uC704\uCE35\uC744 \uC644\uC804\uD788 \uB09C\uC7A5\uD310\uC73C\uB85C \uB9CC\uB4E4\uC5C8\uB2E8\uB2E4. \uC774 \uB09C\uC7A5\uD310\uC774 \uB2E4 \uC815\uB9AC\uB420 \uB54C\uAE4C\uC9C0\uB294 \uC774 \uC5D8\uB9AC\uBCA0\uC774\uD130\uB97C \uD0C0\uACE0 \uB0B4\uB824\uAC08 \uC0DD\uAC01 \uD558\uC9C0 \uB9C8. \uADF8 \uC791\uC740 \uACE0\uBE14\uB9B0 \uB140\uC11D\uC740 \uAC00\uB46C\uB1A8\uC5B4. \uB2F9\uC7A5 \uD574\uACB0\uD574.\n\n                                                       \u2014 \uC544\uBE60\uAC00"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -15,6 +15,18 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Indonesian (id)
   m_GUID: 43a6d7885c8a89542a66e1e8a35fe14f
   m_SerializeEntries:
+  - m_GUID: 05934fb8aaaa488488c0642a7384d8b4
+    m_Address: NoteTable_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 167a582d3192eae4db456d47b97d9fae
+    m_Address: InteractionPromptsTable_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 44a9cebb9b20a604988df4a21619593c
     m_Address: BuffDescriptions_id
     m_ReadOnly: 1
@@ -33,8 +45,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-id
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: beb7fa4372eb7124ca38bf25b6f185f7
+    m_Address: MusicTable_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e706a62e0d4d1c2408036ee664ca3026
     m_Address: CatagoryNamesTable_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1fea9f58d7929845aaf5636d48b152b
+    m_Address: ConsumableBottleTable_id
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-id

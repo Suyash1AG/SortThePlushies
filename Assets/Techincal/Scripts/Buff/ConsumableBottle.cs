@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 public class ConsumableBottle : MonoBehaviour, IInteractable
 {
@@ -24,7 +26,14 @@ public class ConsumableBottle : MonoBehaviour, IInteractable
         Destroy(gameObject);
     }
 
-    public string GetInteractionPrompt() => $"Consume {drinkName}";
+    public string GetInteractionPrompt()
+    {
+        string localizedAction = LocalizationSettings.StringDatabase.GetLocalizedString("InteractionPromptsTable", "Prompt_Consume");
+        string localizedDrink = LocalizationSettings.StringDatabase.GetLocalizedString("ConsumableBottleTable", drinkName);
+
+        // Concatenate them together with a space (e.g., "Consume" + " " + "Black Hole")
+        return $"{localizedAction} {localizedDrink}";
+    }
 
     public void OnHoverEnter()
     {

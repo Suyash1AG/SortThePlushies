@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: "Nourrissez le chat pour r\xE9duire le temps de recharge entre chaque phase de tri des peluches"
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: "Machine d'am\xE9lioration"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

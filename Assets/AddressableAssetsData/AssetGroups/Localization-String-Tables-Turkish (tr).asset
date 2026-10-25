@@ -15,8 +15,20 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Turkish (tr)
   m_GUID: 2cd351d0ef158b542bee6df03bab49ea
   m_SerializeEntries:
+  - m_GUID: 3633fa4bde58eb8419bcd35c8b9b8fbf
+    m_Address: ConsumableBottleTable_tr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-tr
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6bc8f27419c957e4a80a5dcc4550c6b9
     m_Address: SettingsMenu_tr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-tr
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78a05c69b82b40a459ebe122094782a8
+    m_Address: NoteTable_tr
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-tr
@@ -35,6 +47,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d80a15fb640ae264f869182dce9f4b8c
     m_Address: CatagoryNamesTable_tr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-tr
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e28530e58db7fef49bcef4164c4651c5
+    m_Address: InteractionPromptsTable_tr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-tr
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3820420669bb9f49bebf63cc9c652ec
+    m_Address: MusicTable_tr
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-tr

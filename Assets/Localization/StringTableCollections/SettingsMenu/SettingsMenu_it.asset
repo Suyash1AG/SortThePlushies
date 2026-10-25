@@ -182,6 +182,14 @@ MonoBehaviour:
     m_Localized: Prestazioni
     m_Metadata:
       m_Items: []
+  - m_Id: 136500819972096
+    m_Localized: "Sei sicuro di voler eliminare il file di salvataggio? Non potr\xE0 essere recuperato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 155928135651328
+    m_Localized: Lingua
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

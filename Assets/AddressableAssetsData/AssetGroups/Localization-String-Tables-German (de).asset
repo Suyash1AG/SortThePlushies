@@ -21,8 +21,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-de
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68fea11bf4fcdda40a76374a9093b8b7
+    m_Address: InteractionPromptsTable_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6cbbe405a8707a64fb373fb8007c05fd
+    m_Address: NoteTable_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 84667a61f54a41e4291895677be56bc9
     m_Address: UpgradeDescriptions_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e3d2da5ab1f29245987b8846c142cc3
+    m_Address: MusicTable_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
@@ -41,6 +59,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bccd3ba336b56e74bb186b7a6c53917d
     m_Address: SettingsMenu_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf9d5afd7d8a988488e9839f1cfb4edd
+    m_Address: ConsumableBottleTable_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de

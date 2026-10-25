@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using UnityEngine.Localization.Settings;
 
 public class SettingsManager : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Toggle crouchToggleUI; // Checked = Toggle, Unchecked = Hold
     [SerializeField] private Toggle InvertXToggleUI; // Checked = Invert, Unchecked = Normal
     [SerializeField] private Toggle InvertYToggleUI; // Checked = Invert, Unchecked = Normal
+    [SerializeField] private TMP_Dropdown languageDropdown;
 
     [Header("Audio UI")]
     [SerializeField] private AudioMixer mainMixer;
@@ -38,6 +40,7 @@ public class SettingsManager : MonoBehaviour
     private void Awake()
     {
         InitializeResolutionDropdown();
+        InitializeLanguageDropdown();
     }
 
     private void Start()
@@ -85,7 +88,33 @@ public class SettingsManager : MonoBehaviour
         }
     }
 
-    // --- Graphics Initialization ---
+    // --- Initialization ---
+
+    private void InitializeLanguageDropdown()
+    {
+        if (languageDropdown == null) return;
+
+        languageDropdown.ClearOptions();
+        List<string> options = new List<string>();
+        int currentLanguageIndex = 0;
+
+        var locales = LocalizationSettings.AvailableLocales.Locales;
+        for (int i = 0; i < locales.Count; i++)
+        {
+            // Extracts the display name of the language
+            options.Add(locales[i].Identifier.CultureInfo != null ? locales[i].Identifier.CultureInfo.NativeName : locales[i].name);
+
+            if (LocalizationSettings.SelectedLocale == locales[i])
+            {
+                currentLanguageIndex = i;
+            }
+        }
+
+        languageDropdown.AddOptions(options);
+
+        // Set the initial value without triggering the onValueChanged event
+        languageDropdown.SetValueWithoutNotify(currentLanguageIndex);
+    }
 
     private void InitializeResolutionDropdown()
     {
@@ -114,6 +143,11 @@ public class SettingsManager : MonoBehaviour
     }
 
     // --- Data Management (Save/Load) ---
+
+    private void SetLanguage(int index)
+    {
+        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[index];
+    }
 
     private void LoadSettings()
     {
@@ -147,6 +181,13 @@ public class SettingsManager : MonoBehaviour
         if (fullscreenToggle != null) fullscreenToggle.isOn = isFullscreen == 1;
         if (vsyncToggle != null) vsyncToggle.isOn = isVsync == 1;
         if (resolutionDropdown != null) resolutionDropdown.value = resIndex;
+
+        int langIndex = PlayerPrefs.GetInt("LanguageIndex", 0);
+        if (languageDropdown != null)
+        {
+            languageDropdown.SetValueWithoutNotify(langIndex);
+            SetLanguage(langIndex);
+        }
 
         ApplyAudio(masterVol, envVol, uiVol, musicVol);
         ApplyGraphics(qualIndex, isFullscreen == 1, isVsync == 1, resIndex);
@@ -198,6 +239,11 @@ public class SettingsManager : MonoBehaviour
         PlayerPrefs.SetInt("Fullscreen", isFullscreen ? 1 : 0);
         PlayerPrefs.SetInt("VSync", isVsync ? 1 : 0);
         PlayerPrefs.SetInt("ResolutionIndex", resIndex);
+
+        // Save Languages
+        int langIndex = languageDropdown != null ? languageDropdown.value : 0;
+        SetLanguage(langIndex);
+        PlayerPrefs.SetInt("LanguageIndex", langIndex);
 
         PlayerPrefs.Save();
 

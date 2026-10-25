@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: "\uACE0\uC591\uC774\uC5D0\uAC8C \uBA39\uC774\uB97C \uC8FC\uC5B4 \uAC01 \uC778\uD615 \uC9D1\uC5B4 \uC815\uB82C\uD558\uB294 \uB77C\uC6B4\uB4DC \uC0AC\uC774\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04\uC744 \uC904\uC774\uC138\uC694"
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: "\uC5C5\uADF8\uB808\uC774\uB4DC \uBA38\uC2E0"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

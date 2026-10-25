@@ -15,8 +15,20 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Dutch (nl)
   m_GUID: 4c24383c9134f6a4ba1e91e8a22952f0
   m_SerializeEntries:
+  - m_GUID: 2da4dc465d32b354ab72e741b3e91cdc
+    m_Address: ConsumableBottleTable_nl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-nl
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3a18bf768e6d89c45a2228c3c8b6605f
     m_Address: ItemNamesTable_nl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-nl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4440e27e50a1db347adf68a60a02fcc1
+    m_Address: InteractionPromptsTable_nl
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-nl
@@ -29,6 +41,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a48be5f7937934d44bea89f21b840cdc
     m_Address: SettingsMenu_nl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-nl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4af5ecb6eb8e0448a383528e057336b
+    m_Address: NoteTable_nl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-nl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be4fe1a5031664149beb797aaee44d56
+    m_Address: MusicTable_nl
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-nl

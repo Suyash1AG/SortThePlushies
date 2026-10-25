@@ -15,6 +15,24 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Polish (pl)
   m_GUID: 7075716143c50c44cbfa14335ef4562f
   m_SerializeEntries:
+  - m_GUID: 1ea64837c2b84014db53080ed01fbcc7
+    m_Address: NoteTable_pl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3cdaad1a92982c8449961e4a4a12d300
+    m_Address: ConsumableBottleTable_pl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 66763444904c1644cb6832ce1928c169
+    m_Address: MusicTable_pl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pl
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 68a64b58d94378b49a68339d9279fa35
     m_Address: UpgradeDescriptions_pl
     m_ReadOnly: 1
@@ -41,6 +59,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a2276d7dac98ddf4f97e72de941b3b2e
     m_Address: CatagoryNamesTable_pl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pl
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c36217e916496564e9903d9bdeb8b41d
+    m_Address: InteractionPromptsTable_pl
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-pl

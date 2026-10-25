@@ -58,6 +58,10 @@ MonoBehaviour:
     m_Localized: "Nakarmi\u0107 kota, aby skr\xF3ci\u0107 czas odnowienia pomi\u0119dzy ka\u017Cd\u0105 rund\u0105 zbierania i sortowania pluszak\xF3w"
     m_Metadata:
       m_Items: []
+  - m_Id: 119402953625600
+    m_Localized: "Maszyna ulepsze\u0144"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

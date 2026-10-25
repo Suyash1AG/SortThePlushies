@@ -182,6 +182,14 @@ MonoBehaviour:
     m_Localized: Performans
     m_Metadata:
       m_Items: []
+  - m_Id: 136500819972096
+    m_Localized: "Kay\u0131t dosyas\u0131n\u0131 silmek istedi\u011Finize emin misiniz? Bu i\u015Flem geri al\u0131namaz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 155928135651328
+    m_Localized: Dil
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

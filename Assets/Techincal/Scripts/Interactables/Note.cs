@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 
 public class Note : MonoBehaviour, IInteractable
 {
@@ -31,10 +32,7 @@ public class Note : MonoBehaviour, IInteractable
         isNoteOpen = false;
     }
 
-    public string GetInteractionPrompt()
-    {
-        return "Read Note";
-    }
+    public string GetInteractionPrompt() => LocalizationSettings.StringDatabase.GetLocalizedString("InteractionPromptsTable", "Prompt_Note");
 
     public void OnHoverEnter()
     {

@@ -301,7 +301,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         ClearRowItemHover(); // Turn off the item outline
     }
 
-    public string GetInteractionPrompt() => "Interact with Row";
+    public string GetInteractionPrompt() => LocalizationSettings.StringDatabase.GetLocalizedString("InteractionPromptsTable", "Prompt_Shelf");
 
     public void LoadItemSilently(InteractableItem item)
     {

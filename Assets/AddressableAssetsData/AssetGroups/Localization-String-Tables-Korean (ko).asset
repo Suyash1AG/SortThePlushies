@@ -15,6 +15,18 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Korean (ko)
   m_GUID: 1d2319cb2b36f194782ca5e52eb97135
   m_SerializeEntries:
+  - m_GUID: 0a8a3126f3af67b479798bcbe9d43e73
+    m_Address: NoteTable_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 148a7894bbf649e429944e4950828d2d
+    m_Address: InteractionPromptsTable_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2ee04d3d0975c2d43bf7f95aba89d9f2
     m_Address: ItemNamesTable_ko
     m_ReadOnly: 1
@@ -41,6 +53,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: af4c75e65d8adca46892b0ccd9231ef1
     m_Address: SettingsMenu_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bced3fff0dfedb44e96589365c38659e
+    m_Address: MusicTable_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e938f86f185d3f34b9799005ca41ff76
+    m_Address: ConsumableBottleTable_ko
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ko

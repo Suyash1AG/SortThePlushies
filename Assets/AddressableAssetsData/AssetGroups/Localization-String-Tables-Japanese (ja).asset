@@ -27,8 +27,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8000fd0208db2fc4f8cd06251bbe45fc
+    m_Address: ConsumableBottleTable_ja
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 84c4be128fb8dcc4aadb3007f0e21555
     m_Address: CatagoryNamesTable_ja
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8ca5121dde5d2764d864853048a9c542
+    m_Address: MusicTable_ja
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ja
@@ -39,8 +51,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ja
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b8e1f1f5692630342901c27e22706807
+    m_Address: NoteTable_ja
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dca72fb828897a34cb14c24185a72997
     m_Address: SettingsMenu_ja
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5085d9fd2ceefd41a0c0810cc582634
+    m_Address: InteractionPromptsTable_ja
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ja

@@ -36,7 +36,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34601095172
-    m_Key: Settings_UI_Home
+    m_Key: Pause_Home
     m_Metadata:
       m_Items: []
   - m_Id: 34601095173
@@ -177,6 +177,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 34601095207
     m_Key: Graphics_Option_Performance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136500819972096
+    m_Key: Confirmation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 155928135651328
+    m_Key: Settings_Gameplay_Language
     m_Metadata:
       m_Items: []
   m_Metadata:
