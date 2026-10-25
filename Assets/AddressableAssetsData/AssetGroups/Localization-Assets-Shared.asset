@@ -60,6 +60,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e5f3813cdc2e47e408f673757d9eed85
+    m_Address: Assets/Localization/StringTableCollections/TutorialsTable/TutorialsTable Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 5c06cfa9b058c84409d91803d39be284, type: 2}
   m_SchemaSet:

@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-it
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1cede71ed4942c94ab8861a569f1f1b7
+    m_Address: TutorialsTable_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 31603c9fddca9864d95aef144f722dc7
     m_Address: MusicTable_it
     m_ReadOnly: 1

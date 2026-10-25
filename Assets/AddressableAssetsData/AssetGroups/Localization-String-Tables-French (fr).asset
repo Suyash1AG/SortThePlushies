@@ -63,6 +63,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-fr
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e028690e6e7e8044d8f4fd834d822688
+    m_Address: TutorialsTable_fr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-fr
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ed45ff5d39c2bb349a4cae935a19973f
     m_Address: SettingsMenu_fr
     m_ReadOnly: 1

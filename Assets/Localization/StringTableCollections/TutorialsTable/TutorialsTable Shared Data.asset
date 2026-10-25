@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: TutorialsTable Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: TutorialsTable
+  m_TableCollectionNameGuidString: e5f3813cdc2e47e408f673757d9eed85
+  m_Entries:
+  - m_Id: 130340278272
+    m_Key: Look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130432552960
+    m_Key: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130432552961
+    m_Key: Grab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130432552962
+    m_Key: Place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130432552963
+    m_Key: Interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130432552964
+    m_Key: Throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130432552965
+    m_Key: Take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130432552966
+    m_Key: Cycle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130432552967
+    m_Key: Crouch
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3986462501135974400
+  references:
+    version: 2
+    RefIds:
+    - rid: 3986462501135974400
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1792922536024

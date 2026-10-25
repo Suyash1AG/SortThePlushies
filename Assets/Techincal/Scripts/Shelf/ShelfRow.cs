@@ -105,6 +105,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         {
             GameManager.Instance.AddCurrency(item.data.currencyValue);
             GameManager.Instance.UpdatePlacedItems(1);
+            GameEvents.OnPlushieSorted?.Invoke();
         }
 
         GameManager.Instance.UnregisterGroundItem(item);

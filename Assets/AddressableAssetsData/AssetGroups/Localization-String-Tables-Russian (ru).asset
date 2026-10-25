@@ -57,6 +57,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ru
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b8f1749bdf570ab40b162cc46ac4a753
+    m_Address: TutorialsTable_ru
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f3c8e1a3ec83162459b6395fb889aecc
     m_Address: NoteTable_ru
     m_ReadOnly: 1

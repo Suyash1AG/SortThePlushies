@@ -50,6 +50,7 @@ public class CatCompanion : MonoBehaviour
     private void OnEnable()
     {
         StartCoroutine(CatBrainRoutine());
+        GameEvents.OnCatDeployed?.Invoke();
     }
 
     private void Update()
@@ -288,6 +289,7 @@ public class CatCompanion : MonoBehaviour
         {
             // Directly snap it into the shelf's logic array
             targetRow.PlaceItem(targetItem);
+            GameEvents.OnCatSortedPlushie?.Invoke();
         }
         else
         {

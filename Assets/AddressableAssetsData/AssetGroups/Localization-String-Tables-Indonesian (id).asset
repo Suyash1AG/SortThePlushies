@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-id
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 24aee0522f355054e8cedb18bd1088a5
+    m_Address: TutorialsTable_id
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-id
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 44a9cebb9b20a604988df4a21619593c
     m_Address: BuffDescriptions_id
     m_ReadOnly: 1

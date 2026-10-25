@@ -33,6 +33,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ko
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 496e79487c07a31479d422e217e33c5d
+    m_Address: TutorialsTable_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4fddec74dae16504c90c54ad4b8d4d5e
     m_Address: CatagoryNamesTable_ko
     m_ReadOnly: 1

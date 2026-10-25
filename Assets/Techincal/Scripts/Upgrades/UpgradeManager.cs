@@ -102,6 +102,7 @@ public class UpgradeManager : MonoBehaviour
                 cat.FeedCat(1f);
                 break;
         }
+        GameEvents.OnUpgradePurchased?.Invoke();
         return true;
     }
 }

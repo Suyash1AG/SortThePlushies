@@ -45,6 +45,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-zh-CN
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c85b5f240beacf9498d6a36fc8e1dcae
+    m_Address: TutorialsTable_zh-CN
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-CN
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d267c5eda1d08ff4a83e11acc5f1fc34
     m_Address: ConsumableBottleTable_zh-CN
     m_ReadOnly: 1

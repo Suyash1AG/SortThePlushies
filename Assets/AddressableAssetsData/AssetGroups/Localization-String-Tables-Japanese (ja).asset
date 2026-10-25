@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Japanese (ja)
   m_GUID: d27181061905a3d4fbcd5d2bcbbfb60a
   m_SerializeEntries:
+  - m_GUID: 11207d669e67d694c8128cf158187f9f
+    m_Address: TutorialsTable_ja
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ja
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6ad07c2fa7acb7c468743f7cf5a4a198
     m_Address: ItemNamesTable_ja
     m_ReadOnly: 1

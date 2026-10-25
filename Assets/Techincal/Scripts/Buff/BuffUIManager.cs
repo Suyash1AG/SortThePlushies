@@ -199,6 +199,29 @@ public class BuffUIManager : MonoBehaviour
             case BuffType.EnergyDrink: isEnergyPending = false; break;
             case BuffType.Telekinesis: isTelekinesisPending = false; break;
         }
+
+        // 1. Check for the Caffeine Driven achievement
+        if (type == BuffType.EnergyDrink)
+        {
+            GameEvents.OnEnergyDrinkConsumed?.Invoke();
+        }
+
+        // 2. Check for the Madness achievement
+        CheckMadnessAchievement();
+    }
+
+    private void CheckMadnessAchievement()
+    {
+        // A buff is "active" if its timer is running AND the player has physically consumed it (not pending on the floor)
+        bool catnipActive = catnipTimer > 0 && !isCatnipPending;
+        bool blackHoleActive = blackHoleTimer > 0 && !isBlackHolePending;
+        bool energyActive = energyTimer > 0 && !isEnergyPending;
+        bool telekinesisActive = telekinesisTimer > 0 && !isTelekinesisPending;
+
+        if (catnipActive && blackHoleActive && energyActive && telekinesisActive)
+        {
+            GameEvents.OnMadnessAchieved?.Invoke();
+        }
     }
 
     public void RefreshPricesUI()

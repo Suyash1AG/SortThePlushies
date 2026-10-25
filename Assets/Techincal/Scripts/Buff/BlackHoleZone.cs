@@ -13,6 +13,7 @@ public class BlackHoleZone : MonoBehaviour
             if (bestRow != null)
             {
                 bestRow.PlaceItem(item);
+                GameEvents.OnBlackHoleSwallowed?.Invoke();
             }
         }
     }

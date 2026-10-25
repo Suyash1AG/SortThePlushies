@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Spanish (Spain) (es-ES)
   m_GUID: 0fc5a54c132e8bc408a717978abccde9
   m_SerializeEntries:
+  - m_GUID: 08b0b9c419d1e7c428601fd395976645
+    m_Address: TutorialsTable_es-ES
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-es-ES
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0cc0c42a447d6974088d96628d028f9a
     m_Address: ConsumableBottleTable_es-ES
     m_ReadOnly: 1

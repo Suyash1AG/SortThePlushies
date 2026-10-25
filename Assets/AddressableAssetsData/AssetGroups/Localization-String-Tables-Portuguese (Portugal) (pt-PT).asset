@@ -33,6 +33,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-pt-PT
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6dbe38a8e537b954fba061508114ebb3
+    m_Address: TutorialsTable_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7b23b494a2f97704f8a619d5661521cf
     m_Address: MusicTable_pt-PT
     m_ReadOnly: 1

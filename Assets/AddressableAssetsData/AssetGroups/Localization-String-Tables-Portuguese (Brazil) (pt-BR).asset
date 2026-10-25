@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-pt-BR
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c161fab9fb62ec42abafe2cf84c48f7
+    m_Address: TutorialsTable_pt-BR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-BR
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5181c5347b7cc8742af2290064c75f1c
     m_Address: SettingsMenu_pt-BR
     m_ReadOnly: 1

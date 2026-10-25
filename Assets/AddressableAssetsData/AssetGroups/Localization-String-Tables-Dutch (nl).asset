@@ -45,6 +45,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-nl
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b1f5099eaf897904988b4cf23a9ee1c6
+    m_Address: TutorialsTable_nl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-nl
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4af5ecb6eb8e0448a383528e057336b
     m_Address: NoteTable_nl
     m_ReadOnly: 1

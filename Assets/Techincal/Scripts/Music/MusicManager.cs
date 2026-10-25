@@ -233,6 +233,7 @@ public class MusicManager : MonoBehaviour
 
                 RefreshPlaylistUI();
                 PlayTrack(defaultTracks.Count + customTrackPaths.Count - 1);
+                GameEvents.OnCustomMusicPlayed?.Invoke();
             }
             else if (customTrackPaths.Contains(selectedPath))
             {
