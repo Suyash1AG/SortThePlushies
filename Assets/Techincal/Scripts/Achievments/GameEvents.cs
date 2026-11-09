@@ -2,7 +2,7 @@ using System;
 
 public static class GameEvents
 {
-    public static Action OnPlushieSorted;
+    public static Action<int> OnPlushieSorted;
     public static Action OnCatDeployed;
     public static Action OnCatSortedPlushie;
     public static Action OnBlackHoleSwallowed;

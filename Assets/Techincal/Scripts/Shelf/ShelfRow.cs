@@ -105,7 +105,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         {
             GameManager.Instance.AddCurrency(item.data.currencyValue);
             GameManager.Instance.UpdatePlacedItems(1);
-            GameEvents.OnPlushieSorted?.Invoke();
+            GameEvents.OnPlushieSorted?.Invoke(1);
         }
 
         GameManager.Instance.UnregisterGroundItem(item);
@@ -210,6 +210,7 @@ public class ShelfRow : MonoBehaviour, IInteractable
         {
             GameManager.Instance.RemoveCurrency(itemToTake.data.currencyValue);
             GameManager.Instance.UpdatePlacedItems(-1);
+            GameEvents.OnPlushieSorted?.Invoke(-1);
         }
 
         placedItems[currentItemCount - 1] = null;

@@ -18,9 +18,12 @@ public class InputDeviceTracker : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
-        else Destroy(gameObject);
+        else
+        {
+            Destroy(Instance.gameObject);
+            Instance = this;
+        }
     }
 
     private void OnEnable()

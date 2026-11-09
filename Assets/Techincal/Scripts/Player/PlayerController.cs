@@ -272,12 +272,15 @@ public class PlayerController : MonoBehaviour
     {
         float oldWalk = walkSpeed;
         float oldSprint = sprintSpeed;
+        float oldJump = jumpForce;
         walkSpeed *= 2f;
         sprintSpeed *= 2f;
+        jumpForce *= 2f;
 
         yield return new WaitForSeconds(duration);
 
         walkSpeed = oldWalk;
         sprintSpeed = oldSprint;
+        jumpForce = oldJump;
     }
 }

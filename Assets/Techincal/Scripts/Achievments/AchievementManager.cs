@@ -58,9 +58,9 @@ public class AchievementManager : MonoBehaviour
         GameEvents.OnUpgradePurchased -= HandleUpgradePurchased;
     }
 
-    private void HandlePlushieSorted()
+    private void HandlePlushieSorted(int sorted)
     {
-        totalSorted++;
+        totalSorted += sorted;
         SaveStatLocally("STAT_TOTAL_SORTED", totalSorted);
 
         if (totalSorted == 1) Unlock("ACH_FIRST_SHIFT");

@@ -234370,7 +234370,7 @@ GameObject:
   - component: {fileID: 1333023392}
   - component: {fileID: 1333023393}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: InputDeviceTracker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -380102,6 +380102,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Note
       objectReference: {fileID: 0}
+    - target: {fileID: 4199405255849246481, guid: a6829e42e2781d24a9e08024b1b07f8d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -380128,6 +380132,10 @@ PrefabInstance:
     - target: {fileID: 564366583229866503, guid: 8bef6da409da2f94c93150c1be5ced6d, type: 3}
       propertyPath: m_Name
       value: BuffVendingMachine
+      objectReference: {fileID: 0}
+    - target: {fileID: 564366583229866503, guid: 8bef6da409da2f94c93150c1be5ced6d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6603708528550817170, guid: 8bef6da409da2f94c93150c1be5ced6d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -380486,6 +380494,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ShopTerminal
       objectReference: {fileID: 0}
+    - target: {fileID: 3825288067939460509, guid: ff7e1de75a736d044aa820e61c1321cf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -380507,6 +380519,10 @@ PrefabInstance:
     - target: {fileID: 4836718245340126716, guid: b0967023f50600e40a0b138a1186e7b5, type: 3}
       propertyPath: m_Name
       value: CagedCat
+      objectReference: {fileID: 0}
+    - target: {fileID: 4836718245340126716, guid: b0967023f50600e40a0b138a1186e7b5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7962325980620485973, guid: b0967023f50600e40a0b138a1186e7b5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -380735,6 +380751,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DJTable
       objectReference: {fileID: 0}
+    - target: {fileID: 1789715405574833475, guid: 168e6c7bee967564cbe5b299dd19110c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3736025777219858393, guid: 168e6c7bee967564cbe5b299dd19110c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.037
@@ -380792,6 +380812,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Elevator
       objectReference: {fileID: 0}
+    - target: {fileID: 5014714162121948595, guid: 523da4dddf9b478489763650f8b52904, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6709491906078783991, guid: 523da4dddf9b478489763650f8b52904, type: 3}
       propertyPath: m_LocalPosition.x
       value: 21.42
@@ -380843,7 +380867,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 410087041}
   - {fileID: 778245141}
-  - {fileID: 1333023392}
   - {fileID: 1863130099}
   - {fileID: 832575519}
   - {fileID: 964109410}
@@ -380854,6 +380877,7 @@ SceneRoots:
   - {fileID: 842891354}
   - {fileID: 291530663}
   - {fileID: 1314707009}
+  - {fileID: 1333023392}
   - {fileID: 1697769163}
   - {fileID: 1458886415}
   - {fileID: 4245783603000287764}
