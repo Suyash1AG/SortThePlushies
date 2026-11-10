@@ -13,6 +13,8 @@ public class SceneTransitionManager : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.5f;
 
     private bool isTransitioning = false;
+    private WaitForSecondsRealtime waitForFadeDuration;
+    private WaitForSecondsRealtime waitForTwoSeconds;
 
     private void Awake()
     {
@@ -29,6 +31,9 @@ public class SceneTransitionManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        waitForFadeDuration = new WaitForSecondsRealtime(fadeDuration);
+        waitForTwoSeconds = new WaitForSecondsRealtime(2f);
     }
 
     /// <summary>
@@ -53,33 +58,50 @@ public class SceneTransitionManager : MonoBehaviour
     {
         isTransitioning = true;
 
-        // 1. Activate the canvas and block raycasts so the player can't click anything mid-transition
+        // 1. Activate canvas and block raycasts
         transitionCanvasGroup.gameObject.SetActive(true);
         transitionCanvasGroup.blocksRaycasts = true;
 
-        // 2. Fade to Black (ignoring time scale in case the game is currently paused)
+        // 2. Fade to Black
         LeanTween.cancel(transitionCanvasGroup.gameObject);
         LeanTween.alphaCanvas(transitionCanvasGroup, 1f, fadeDuration).setIgnoreTimeScale(true);
 
-        yield return new WaitForSecondsRealtime(fadeDuration);
+        yield return waitForFadeDuration;
 
-        // 3. Start asynchronously loading the scene
+        // 3. Load the empty transit scene to dump old memory
+        AsyncOperation asyncLoadEmpty = SceneManager.LoadSceneAsync("LoadingScene");
+
+        // Wait until Unity finishes loading the empty scene
+        while (asyncLoadEmpty != null && !asyncLoadEmpty.isDone)
+        {
+            yield return null;
+        }
+
+        // 4. Force heavy garbage collection to free up physical RAM
+        System.GC.Collect();
+        Resources.UnloadUnusedAssets();
+        yield return null; // Give the Garbage Collector a frame to process
+
+        // Give some time to stablize
+        yield return waitForTwoSeconds;
+
+        // 5. Start asynchronously loading the ACTUAL target scene
         AsyncOperation asyncLoad = !string.IsNullOrEmpty(sceneName)
             ? SceneManager.LoadSceneAsync(sceneName)
             : SceneManager.LoadSceneAsync(sceneIndex);
 
-        // Wait until Unity finishes loading the scene into memory
+        // Wait until Unity finishes loading the heavy scene into memory
         while (asyncLoad != null && !asyncLoad.isDone)
         {
             yield return null;
         }
 
-        // 4. Fade back to clear
+        // 6. Fade back to clear
         LeanTween.alphaCanvas(transitionCanvasGroup, 0f, fadeDuration).setIgnoreTimeScale(true);
 
-        yield return new WaitForSecondsRealtime(fadeDuration);
+        yield return waitForFadeDuration;
 
-        // 5. Cleanup
+        // 7. Cleanup
         transitionCanvasGroup.blocksRaycasts = false;
         transitionCanvasGroup.gameObject.SetActive(false);
         isTransitioning = false;
